@@ -77,6 +77,35 @@ footer{background:#0a1e3f;color:#b9c4d6;padding:30px 24px;font-size:13.5px;line-
 footer .fw{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
 footer b{color:#fff}footer a{color:#b9c4d6;text-decoration:none;display:block;padding:2px 0}
 footer a:hover{color:#ffd968}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+.pkg{border:1px solid #e7ebf1;border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pkg img{width:100%;height:190px;object-fit:contain;background:#fbfbfc}
+.pkg .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pkg h3{margin:0;font-size:17px;color:#0a1e3f}
+.pkg .hl{font-size:13px;color:#66707f;line-height:1.55;margin:0}
+.pkg .total{font-size:20px;font-weight:800;color:#b00020}
+.pkg ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65;color:#26314a}
+.pkg ul .p{color:#66707f;white-space:nowrap}
+.pkg .swap{background:#fdfaf2;border:1px solid #eee5cd;border-radius:10px;padding:8px 10px;font-size:13px;color:#7a5f14;line-height:1.55}
+.pkg .btn{margin-top:auto;text-align:center}
+.pkgband{margin-top:26px}
+.pkgband-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pkgband-head h2{margin:0}
+.pkgband-head a{font-weight:700;font-size:14.5px;white-space:nowrap}
+.pkgtrack-wrap{overflow:hidden;margin-top:14px;padding:4px 2px 10px}
+.pkgtrack{display:flex;width:max-content;animation:pkgmove 55s linear infinite}
+.pkgtrack-wrap:hover .pkgtrack{animation-play-state:paused}
+.pkgset{display:flex;gap:16px;padding-right:16px}
+@keyframes pkgmove{to{transform:translateX(-50%)}}
+.mcard{width:262px;flex:0 0 auto;border:1px solid #e7ebf1;border-radius:16px;background:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s}
+.mcard:hover{box-shadow:0 14px 34px rgba(10,30,63,.14)}
+.mcard img{width:100%;height:128px;object-fit:contain;background:#fbfbfc}
+.mcard .noimg{height:128px;background:linear-gradient(120deg,#0a1e3f,#173a6e);color:#ffd968;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;padding:0 14px;text-align:center;line-height:1.3}
+.mcard .bd{padding:11px 13px 13px}
+.mcard .t{font-weight:800;color:#0a1e3f;font-size:15.5px}
+.mcard .total{color:#b00020;font-weight:800;margin-top:3px}
+.mcard .items{font-size:12.5px;color:#66707f;line-height:1.55;margin-top:4px}
+@media (prefers-reduced-motion: reduce){.pkgtrack{animation:none}.pkgtrack-wrap{overflow-x:auto}}
 </style></head><body>
 
 <div class="topbar"><div>Showroom TOTO chính hãng — 748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên</div><div>Hotline: <b>0912 056 534</b></div></div>
@@ -90,6 +119,7 @@ footer a:hover{color:#ffd968}
 <nav class="main"><button class="burger" onclick="document.getElementById('nwrap').classList.toggle('open')">☰ Menu</button>
 <div class="nwrap" id="nwrap">
 <a class="nl" href="index.html">Trang chủ</a>
+<a class="nl" href="goi-ngan-sach.html">Gói ngân sách</a>
 <div class="hasmega"><a class="nl" href="javascript:void(0)" onclick="this.parentNode.classList.toggle('open')">Danh mục sản phẩm ▾</a>
 <div class="mega"><div><h4>Bàn cầu &amp; Nắp rửa</h4><a href="danh-muc/ban-cau-washlet.html">Bàn cầu nắp rửa WASHLET <span class="cnt">(5)</span></a><a href="danh-muc/ban-cau-mot-khoi.html">Bàn cầu một khối nắp đóng êm</a><a href="danh-muc/ban-cau-hai-khoi.html">Bàn cầu hai khối nắp đóng êm <span class="cnt">(1)</span></a><a href="danh-muc/ban-cau-eco-washer.html">Bàn cầu nắp rửa ECO-WASHER <span class="cnt">(3)</span></a><a href="danh-muc/ban-cau-treo-tuong-neorest.html">Bàn cầu treo tường - NEOREST <span class="cnt">(2)</span></a><a href="danh-muc/nap-cau.html">Nắp cầu <span class="cnt">(5)</span></a></div><div><h4>Chậu rửa</h4><a href="danh-muc/chau-tren-ban.html">Chậu đặt trên bàn <span class="cnt">(2)</span></a><a href="danh-muc/chau-am-ban.html">Chậu đặt âm bàn <span class="cnt">(1)</span></a><a href="danh-muc/chau-ban-am-ban.html">Chậu bán âm bàn <span class="cnt">(1)</span></a><a href="danh-muc/chau-treo-tuong.html">Chậu treo tường <span class="cnt">(1)</span></a><a href="danh-muc/chau-chan-dai-lung.html">Chậu chân dài, chân lửng <span class="cnt">(1)</span></a></div><div><h4>Vòi &amp; Sen</h4><a href="danh-muc/voi-sen.html">Vòi, sen <span class="cnt">(9)</span></a><a href="danh-muc/sen-cay.html">Sen cây <span class="cnt">(2)</span></a><a href="danh-muc/bat-sen.html">Bát sen <span class="cnt">(3)</span></a><a href="danh-muc/voi-cam-ung.html">Vòi cảm ứng <span class="cnt">(2)</span></a><a href="danh-muc/voi-bep.html">Vòi bếp <span class="cnt">(1)</span></a><a href="danh-muc/voi-nuoc-lanh.html">Vòi nước lạnh <span class="cnt">(1)</span></a></div><div><h4>Thiết bị khác</h4><a href="danh-muc/tieu-nam.html">Tiểu nam <span class="cnt">(1)</span></a><a href="danh-muc/van-tieu-nam.html">Van tiểu nam <span class="cnt">(1)</span></a><a href="danh-muc/bon-tam.html">Bồn tắm <span class="cnt">(1)</span></a><a href="danh-muc/guong.html">Gương phòng tắm <span class="cnt">(1)</span></a><a href="danh-muc/may-say-tay.html">Máy sấy tay <span class="cnt">(1)</span></a><a href="danh-muc/phu-kien-theo-bo.html">Phụ kiện theo bộ <span class="cnt">(3)</span></a><a href="danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm <span class="cnt">(2)</span></a></div></div></div>
 <a class="nl" href="danh-muc/ban-cau-washlet.html">Bàn cầu WASHLET</a>
@@ -122,6 +152,127 @@ Tra cứu toàn bộ danh mục TOTO Việt Nam theo mã và tên sản phẩm, 
 <input name="q" type="text" placeholder="Nhập mã hoặc tên sản phẩm… (vd: TCF76311GAA, WASHLET)">
 <button type="submit">Tìm kiếm</button></form></div>
 <div class="stats"><div><b>981</b>sản phẩm TOTO trong danh mục</div><div><b>Hơn 30 năm</b>kinh nghiệm Phú Cường</div><div><b>Chính hãng</b>showroom phân phối TOTO</div></div></div>
+<div class="pkgband"><div class="pkgband-head">
+<h2>Gói thiết bị vệ sinh theo ngân sách</h2>
+<a href="goi-ngan-sach.html">Xem tất cả 19 gói →</a></div>
+<div class="pkgtrack-wrap"><div class="pkgtrack">
+<div class="pkgset"><a class="mcard" href="goi-ngan-sach.html#goi-10"><div class="noimg">10.514.000 ₫</div>
+<div class="bd"><div class="t">Gói 10 triệu — Cơ bản</div>
+<div class="total">10.514.000 ₫</div>
+<div class="items">Bệt 2 khối · Chậu treo tường · Sen tắm thường</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-15"><div class="noimg">15.600.000 ₫</div>
+<div class="bd"><div class="t">Gói 15 triệu — Phổ thông</div>
+<div class="total">15.600.000 ₫</div>
+<div class="items">Bệt 2 khối dòng khá · Sen tắm · Vòi chậu</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-20"><div class="noimg">19.819.000 ₫</div>
+<div class="bd"><div class="t">Gói 20 triệu — Tiêu chuẩn</div>
+<div class="total">19.819.000 ₫</div>
+<div class="items">Bệt 1 khối · Sen cây · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-25"><div class="noimg">26.015.000 ₫</div>
+<div class="bd"><div class="t">Gói 25 triệu — Thoải mái</div>
+<div class="total">26.015.000 ₫</div>
+<div class="items">Bệt 1 khối · Sen cây nhiệt độ · Chậu chân lửng</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-30"><div class="noimg">29.767.000 ₫</div>
+<div class="bd"><div class="t">Gói 30 triệu — Hiện đại</div>
+<div class="total">29.767.000 ₫</div>
+<div class="items">Bệt 1 khối · Sen nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-35"><div class="noimg">34.735.000 ₫</div>
+<div class="bd"><div class="t">Gói 35 triệu — WASHLET khởi đầu</div>
+<div class="total">34.735.000 ₫</div>
+<div class="items">Bệt 1 khối WASHLET · Sen cây nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-40"><div class="noimg">40.506.000 ₫</div>
+<div class="bd"><div class="t">Gói 40 triệu — WASHLET giấu dây</div>
+<div class="total">40.506.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-45"><div class="noimg">45.410.000 ₫</div>
+<div class="bd"><div class="t">Gói 45 triệu — WASHLET nâng cấp</div>
+<div class="total">45.410.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen nhiệt độ vuông · Bát sen rời</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-50"><div class="noimg">50.582.000 ₫</div>
+<div class="bd"><div class="t">Gói 50 triệu — Cao cấp</div>
+<div class="total">50.582.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen cây nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-55"><div class="noimg">54.404.000 ₫</div>
+<div class="bd"><div class="t">Gói 55 triệu — Cao cấp Plus</div>
+<div class="total">54.404.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen cây nhiệt độ dòng G</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-60"><img src="https://drive.google.com/thumbnail?id=1I5HW7wvfK832O3hHRP1FeV84Z9_1qh5u&sz=w1600" alt="TCF33461GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 60 triệu — Treo tường két âm</div>
+<div class="total">62.199.000 ₫</div>
+<div class="items">Bệt treo tường · Két âm · WASHLET rời</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-65"><img src="https://drive.google.com/thumbnail?id=1oXZVUvGiZW1nSxVTX2GK2YUTWGvjA_SP&sz=w1600" alt="MS636CDRW23#XW" loading="lazy">
+<div class="bd"><div class="t">Gói 65 triệu — Thông minh 1 khối</div>
+<div class="total">66.346.000 ₫</div>
+<div class="items">Bàn cầu thông minh 1 khối · Sen cây</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-70"><img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW23#XW" loading="lazy">
+<div class="bd"><div class="t">Gói 70 triệu — Thông minh nhiệt độ</div>
+<div class="total">70.758.000 ₫</div>
+<div class="items">Bàn cầu thông minh 1 khối · Sen cây nhiệt độ</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-75"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 75 triệu — G5A</div>
+<div class="total">73.891.000 ₫</div>
+<div class="items">Bộ G5A · Sen tắm · Chậu chân lửng</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-80"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 80 triệu — G5A nhiệt độ</div>
+<div class="total">82.528.000 ₫</div>
+<div class="items">Bộ G5A · Sen cây nhiệt độ</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-85"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 85 triệu — G5A để bàn</div>
+<div class="total">85.526.000 ₫</div>
+<div class="items">Bộ G5A · Sen nhiệt độ vuông · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-90"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 90 triệu — G5A hoàn thiện</div>
+<div class="total">89.641.000 ₫</div>
+<div class="items">Bộ G5A · Chậu để bàn · Bát sen rời</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-95"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 95 triệu — G5A sang</div>
+<div class="total">93.607.000 ₫</div>
+<div class="items">Bộ G5A · Chậu cao cấp · Bát sen massage</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-100"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 100 triệu — Đỉnh cao</div>
+<div class="total">99.909.000 ₫</div>
+<div class="items">Bộ G5A · Sen cây nhiệt độ dòng G</div></div></a></div>
+<div class="pkgset" aria-hidden="true"><a class="mcard" href="goi-ngan-sach.html#goi-10"><div class="noimg">10.514.000 ₫</div>
+<div class="bd"><div class="t">Gói 10 triệu — Cơ bản</div>
+<div class="total">10.514.000 ₫</div>
+<div class="items">Bệt 2 khối · Chậu treo tường · Sen tắm thường</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-15"><div class="noimg">15.600.000 ₫</div>
+<div class="bd"><div class="t">Gói 15 triệu — Phổ thông</div>
+<div class="total">15.600.000 ₫</div>
+<div class="items">Bệt 2 khối dòng khá · Sen tắm · Vòi chậu</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-20"><div class="noimg">19.819.000 ₫</div>
+<div class="bd"><div class="t">Gói 20 triệu — Tiêu chuẩn</div>
+<div class="total">19.819.000 ₫</div>
+<div class="items">Bệt 1 khối · Sen cây · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-25"><div class="noimg">26.015.000 ₫</div>
+<div class="bd"><div class="t">Gói 25 triệu — Thoải mái</div>
+<div class="total">26.015.000 ₫</div>
+<div class="items">Bệt 1 khối · Sen cây nhiệt độ · Chậu chân lửng</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-30"><div class="noimg">29.767.000 ₫</div>
+<div class="bd"><div class="t">Gói 30 triệu — Hiện đại</div>
+<div class="total">29.767.000 ₫</div>
+<div class="items">Bệt 1 khối · Sen nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-35"><div class="noimg">34.735.000 ₫</div>
+<div class="bd"><div class="t">Gói 35 triệu — WASHLET khởi đầu</div>
+<div class="total">34.735.000 ₫</div>
+<div class="items">Bệt 1 khối WASHLET · Sen cây nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-40"><div class="noimg">40.506.000 ₫</div>
+<div class="bd"><div class="t">Gói 40 triệu — WASHLET giấu dây</div>
+<div class="total">40.506.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-45"><div class="noimg">45.410.000 ₫</div>
+<div class="bd"><div class="t">Gói 45 triệu — WASHLET nâng cấp</div>
+<div class="total">45.410.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen nhiệt độ vuông · Bát sen rời</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-50"><div class="noimg">50.582.000 ₫</div>
+<div class="bd"><div class="t">Gói 50 triệu — Cao cấp</div>
+<div class="total">50.582.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen cây nhiệt độ · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-55"><div class="noimg">54.404.000 ₫</div>
+<div class="bd"><div class="t">Gói 55 triệu — Cao cấp Plus</div>
+<div class="total">54.404.000 ₫</div>
+<div class="items">WASHLET giấu dây · Sen cây nhiệt độ dòng G</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-60"><img src="https://drive.google.com/thumbnail?id=1I5HW7wvfK832O3hHRP1FeV84Z9_1qh5u&sz=w1600" alt="TCF33461GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 60 triệu — Treo tường két âm</div>
+<div class="total">62.199.000 ₫</div>
+<div class="items">Bệt treo tường · Két âm · WASHLET rời</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-65"><img src="https://drive.google.com/thumbnail?id=1oXZVUvGiZW1nSxVTX2GK2YUTWGvjA_SP&sz=w1600" alt="MS636CDRW23#XW" loading="lazy">
+<div class="bd"><div class="t">Gói 65 triệu — Thông minh 1 khối</div>
+<div class="total">66.346.000 ₫</div>
+<div class="items">Bàn cầu thông minh 1 khối · Sen cây</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-70"><img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW23#XW" loading="lazy">
+<div class="bd"><div class="t">Gói 70 triệu — Thông minh nhiệt độ</div>
+<div class="total">70.758.000 ₫</div>
+<div class="items">Bàn cầu thông minh 1 khối · Sen cây nhiệt độ</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-75"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 75 triệu — G5A</div>
+<div class="total">73.891.000 ₫</div>
+<div class="items">Bộ G5A · Sen tắm · Chậu chân lửng</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-80"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 80 triệu — G5A nhiệt độ</div>
+<div class="total">82.528.000 ₫</div>
+<div class="items">Bộ G5A · Sen cây nhiệt độ</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-85"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 85 triệu — G5A để bàn</div>
+<div class="total">85.526.000 ₫</div>
+<div class="items">Bộ G5A · Sen nhiệt độ vuông · Chậu để bàn</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-90"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 90 triệu — G5A hoàn thiện</div>
+<div class="total">89.641.000 ₫</div>
+<div class="items">Bộ G5A · Chậu để bàn · Bát sen rời</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-95"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 95 triệu — G5A sang</div>
+<div class="total">93.607.000 ₫</div>
+<div class="items">Bộ G5A · Chậu cao cấp · Bát sen massage</div></div></a><a class="mcard" href="goi-ngan-sach.html#goi-100"><img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+<div class="bd"><div class="t">Gói 100 triệu — Đỉnh cao</div>
+<div class="total">99.909.000 ₫</div>
+<div class="items">Bộ G5A · Sen cây nhiệt độ dòng G</div></div></a></div>
+</div></div></div>
 <h2>Sản phẩm gợi ý</h2><p class="sub">Các mẫu nổi bật đang được khách quan tâm tại showroom.</p>
 <div class="grid"><a class="card" href="san-pham/TCF76311GAA-NW1.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp tự động xả xả xoáy tornado" data-badges="New Sale" data-price="66508000"
