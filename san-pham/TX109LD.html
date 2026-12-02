@@ -1,52 +1,127 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>TX109LD | TOTO Phú Cường</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Be Vietnam Pro',Arial,Helvetica,sans-serif;color:#111;background:#fff}
-a{color:#111}header{background:#000;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-header .brand{font-weight:bold;letter-spacing:.5px}header .brand span{color:#c8a24a}
-header .hot{font-size:15px}header .hot b{color:#ffd968}
-nav.crumb{padding:10px 24px;background:#f4f4f4;font-size:13px;color:#555}
-nav.crumb a{color:#555;text-decoration:none}
-.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:26px;margin:8px 0 4px}h2{font-size:20px;border-bottom:2px solid #111;padding-bottom:6px;margin-top:32px}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
-.cat{border:1px solid #ddd;padding:14px;text-decoration:none;display:block}
-.cat:hover{border-color:#111}.cat .n{font-weight:bold}.cat .c{color:#777;font-size:13px;margin-top:4px}
-.cat.empty{opacity:.55}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px}
-.card{border:1px solid #e3e3e3;text-decoration:none;display:block;background:#fff}
-.card:hover{border-color:#111}.card img{width:100%;height:220px;object-fit:contain;background:#fafafa}
-.card .bd{padding:10px 12px}.card .code{font-weight:bold}.card .nm{font-size:13px;color:#444;min-height:34px}
-.price{color:#b00020;font-weight:bold;margin-top:6px}.price.contact{color:#555}
-.badge{display:inline-block;background:#111;color:#fff;font-size:11px;padding:2px 7px;margin-right:5px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Be Vietnam Pro',Arial,Helvetica,sans-serif;color:#1c2430;background:#fff}
+a{color:#0a1e3f}
+.topbar{background:#0a1e3f;color:#cfd8e6;font-size:12.5px;padding:7px 24px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topbar b{color:#ffd968}
+header.main{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 14px rgba(10,30,63,.10)}
+.hwrap{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:800;letter-spacing:.3px;color:#0a1e3f;text-decoration:none;line-height:1.25}
+.brand span{color:#c9a24b}.brand small{display:block;font-size:11.5px;font-weight:600;color:#7a8699;letter-spacing:1.6px}
+.search{flex:1;min-width:240px;position:relative}
+.search form{display:flex;border:2px solid #0a1e3f;border-radius:999px;overflow:hidden;background:#fff}
+.search input{flex:1;border:0;padding:11px 18px;font-size:14.5px;font-family:inherit;outline:none}
+.search button{border:0;background:#0a1e3f;color:#fff;padding:0 22px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid #e4e8ef;border-radius:14px;box-shadow:0 18px 40px rgba(10,30,63,.18);overflow:hidden;display:none;z-index:70}
+.suggest a{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;text-decoration:none;border-bottom:1px solid #f0f2f6}
+.suggest a:last-child{border-bottom:0}.suggest a:hover{background:#f6f8fc}
+.suggest .c{font-weight:700;font-size:13.5px}.suggest .n{font-size:12.5px;color:#66707f}
+.suggest .p{font-weight:700;color:#b00020;font-size:13.5px;white-space:nowrap}
+.hotbtn{background:#b00020;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+nav.main{background:#0a1e3f}
+.nwrap{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:stretch;gap:2px}
+nav.main a.nl{color:#e8edf5;text-decoration:none;padding:13px 16px;font-size:14.5px;font-weight:600;display:block}
+nav.main a.nl:hover{background:#12294f;color:#ffd968}
+.hasmega{position:relative}
+.mega{position:absolute;left:0;top:100%;background:#fff;box-shadow:0 24px 50px rgba(10,30,63,.22);border-radius:0 0 16px 16px;padding:22px 26px;display:none;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 30px;min-width:min(860px,92vw);z-index:65}
+.hasmega:hover .mega,.hasmega.open .mega{display:grid}
+.mega h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:#c9a24b}
+.mega a{display:block;padding:5px 0;color:#26314a;text-decoration:none;font-size:14px}
+.mega a:hover{color:#b00020}
+.mega a .cnt{color:#98a2b3;font-size:12px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:22px;padding:8px 14px;cursor:pointer}
+@media(max-width:860px){.nwrap{flex-wrap:wrap}.burger{display:block}nav.main .nwrap{display:none}nav.main .nwrap.open{display:flex;flex-direction:column;padding-bottom:12px}.mega{position:static;box-shadow:none;display:none;grid-template-columns:1fr 1fr;min-width:0;padding:8px 16px}.hasmega.open .mega{display:grid}}
+nav.crumb{max-width:1240px;margin:0 auto;padding:12px 20px 0;font-size:13px;color:#7a8699}
+nav.crumb a{color:#7a8699;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 46px}
+.hero{background:linear-gradient(120deg,#0a1e3f 55%,#173a6e);color:#fff;border-radius:22px;padding:44px 42px;margin-top:6px}
+.hero h1{font-size:34px;margin:0 0 10px;line-height:1.25}.hero h1 span{color:#ffd968}
+.hero p{color:#cfd8e6;max-width:640px;line-height:1.7;margin:0 0 22px}
+.hero .search{max-width:620px}.hero .search form{border-color:#ffd968}
+.hero .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:26px}
+.hero .stats div b{display:block;font-size:21px;color:#ffd968}.hero .stats div{font-size:13px;color:#cfd8e6}
+h1{font-size:27px;margin:10px 0 6px;color:#0a1e3f}
+h2{font-size:21px;color:#0a1e3f;border-bottom:2px solid #c9a24b;padding-bottom:8px;margin:36px 0 4px}
+.sub{color:#66707f;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;margin-top:18px}
+.card{border:1px solid #e7ebf1;border-radius:16px;text-decoration:none;display:block;background:#fff;overflow:hidden;transition:box-shadow .18s,transform .18s}
+.card:hover{box-shadow:0 14px 34px rgba(10,30,63,.14);transform:translateY(-3px)}
+.card img{width:100%;height:224px;object-fit:contain;background:#fbfbfc}
+.card .bd{padding:12px 14px 14px}.card .code{font-weight:800;color:#0a1e3f}
+.card .nm{font-size:13px;color:#55606f;min-height:34px;margin-top:2px}
+.price{color:#b00020;font-weight:800;margin-top:6px}.price.contact{color:#66707f}
+.badge{display:inline-block;background:#0a1e3f;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin:0 5px 6px 0}
 .badge.sale{background:#b00020}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:820px){.layout{grid-template-columns:1fr}}
-.gal img.main{width:100%;max-height:520px;object-fit:contain;background:#fafafa;border:1px solid #eee}
-.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.thumbs img{width:74px;height:74px;object-fit:contain;border:1px solid #ddd;cursor:pointer;background:#fafafa}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{border:1px solid #999;border-radius:20px;padding:3px 10px;font-size:12px}
-.tabs{margin-top:26px}.tabbtns button{border:1px solid #111;background:#fff;padding:8px 18px;cursor:pointer;font-size:14px}
-.tabbtns button.on{background:#111;color:#fff}
-.tabpane{border:1px solid #ddd;border-top:none;padding:16px;display:none}.tabpane.on{display:block}
-table.spec{border-collapse:collapse;width:100%}table.spec td{border-bottom:1px solid #eee;padding:7px 8px;font-size:14px}
-table.spec td:first-child{width:220px;color:#555}
-.filters{border:1px solid #ddd;padding:14px;margin:16px 0;background:#fafafa}
-.filters h3{margin:10px 0 6px;font-size:14px;text-transform:uppercase}
-.filters label{display:inline-block;margin:3px 10px 3px 0;font-size:13px}
-footer{background:#111;color:#ccc;padding:22px 24px;font-size:13px;line-height:1.7}footer b{color:#fff}
-.src{font-size:12px;color:#777;margin-top:22px}
-.btn{display:inline-block;background:#b00020;color:#fff;padding:11px 22px;text-decoration:none;font-weight:bold;margin-top:12px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.trust div{border:1px solid #eee5cd;background:#fdfaf2;border-radius:16px;padding:18px}
+.trust b{color:#0a1e3f;display:block;margin-bottom:5px}.trust p{margin:0;font-size:13.5px;color:#66707f;line-height:1.6}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.gal img.main{width:100%;max-height:540px;object-fit:contain;background:#fbfbfc;border:1px solid #eef0f4;border-radius:16px}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.thumbs img{width:76px;height:76px;object-fit:contain;border:1px solid #e1e6ee;border-radius:10px;cursor:pointer;background:#fbfbfc}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{border:1px solid #c9a24b;color:#7a5f14;border-radius:999px;padding:4px 11px;font-size:12px;background:#fdfaf2}
+.tabs{margin-top:28px}.tabbtns button{border:1px solid #0a1e3f;background:#fff;padding:9px 20px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:600;color:#0a1e3f}
+.tabbtns button.on{background:#0a1e3f;color:#fff}
+.tabpane{border:1px solid #e4e8ef;border-top:none;padding:18px;display:none}.tabpane.on{display:block}
+table.spec{border-collapse:collapse;width:100%}table.spec td{border-bottom:1px solid #eef0f4;padding:8px;font-size:14px}
+table.spec td:first-child{width:230px;color:#66707f}
+.filters{border:1px solid #e4e8ef;border-radius:16px;padding:16px 18px;margin:16px 0;background:#f8fafc}
+.filters h3{margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:#0a1e3f}
+.filters label{display:inline-block;margin:3px 12px 3px 0;font-size:13.5px}
+.btn{display:inline-block;background:#b00020;color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:14px}
 .dl a{display:block;padding:6px 0;font-size:14px}
+.src{font-size:12px;color:#98a2b3;margin-top:24px}
+.empty-note{border:1px dashed #c9a24b;background:#fdfaf2;border-radius:16px;padding:22px;margin-top:18px;line-height:1.7}
+footer{background:#0a1e3f;color:#b9c4d6;padding:30px 24px;font-size:13.5px;line-height:1.75;margin-top:10px}
+footer .fw{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+footer b{color:#fff}footer a{color:#b9c4d6;text-decoration:none;display:block;padding:2px 0}
+footer a:hover{color:#ffd968}
 </style></head><body>
-<header><div class="brand">SHOWROOM NỘI THẤT <span>PHÚ CƯỜNG</span> — TOTO</div>
-<div class="hot">Hotline: <b>0912 056 534</b></div></header>
-<nav class="crumb"><a href="../index.html">TOTO</a> &gt; <a href="../danh-muc/voi-nuoc-lanh.html">Vòi nước lạnh</a> &gt; TX109LD</nav><div class="wrap"><div class="layout"><div class="gal">
+
+<div class="topbar"><div>Showroom TOTO chính hãng — 748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên</div><div>Hotline: <b>0912 056 534</b></div></div>
+<header class="main"><div class="hwrap">
+<a class="brand" href="../index.html">SHOWROOM NỘI THẤT <span>PHÚ CƯỜNG</span><small>SIÊU THỊ NỘI THẤT — TOTO CHÍNH HÃNG</small></a>
+<div class="search"><form action="../tim-kiem.html" method="get">
+<input id="q" name="q" type="text" placeholder="Tìm theo tên hoặc mã sản phẩm… (vd: WASHLET, MS636)" autocomplete="off">
+<button type="submit">Tìm kiếm</button></form><div class="suggest" id="suggest"></div></div>
+<a class="hotbtn" href="tel:0912056534">Gọi 0912 056 534</a>
+</div></header>
+<nav class="main"><button class="burger" onclick="document.getElementById('nwrap').classList.toggle('open')">☰ Menu</button>
+<div class="nwrap" id="nwrap">
+<a class="nl" href="../index.html">Trang chủ</a>
+<div class="hasmega"><a class="nl" href="javascript:void(0)" onclick="this.parentNode.classList.toggle('open')">Danh mục sản phẩm ▾</a>
+<div class="mega"><div><h4>Bàn cầu &amp; Nắp rửa</h4><a href="../danh-muc/ban-cau-washlet.html">Bàn cầu nắp rửa WASHLET <span class="cnt">(5)</span></a><a href="../danh-muc/ban-cau-mot-khoi.html">Bàn cầu một khối nắp đóng êm</a><a href="../danh-muc/ban-cau-hai-khoi.html">Bàn cầu hai khối nắp đóng êm <span class="cnt">(1)</span></a><a href="../danh-muc/ban-cau-eco-washer.html">Bàn cầu nắp rửa ECO-WASHER <span class="cnt">(3)</span></a><a href="../danh-muc/ban-cau-treo-tuong-neorest.html">Bàn cầu treo tường - NEOREST <span class="cnt">(2)</span></a><a href="../danh-muc/nap-cau.html">Nắp cầu <span class="cnt">(5)</span></a></div><div><h4>Chậu rửa</h4><a href="../danh-muc/chau-tren-ban.html">Chậu đặt trên bàn <span class="cnt">(2)</span></a><a href="../danh-muc/chau-am-ban.html">Chậu đặt âm bàn <span class="cnt">(1)</span></a><a href="../danh-muc/chau-ban-am-ban.html">Chậu bán âm bàn <span class="cnt">(1)</span></a><a href="../danh-muc/chau-treo-tuong.html">Chậu treo tường <span class="cnt">(1)</span></a><a href="../danh-muc/chau-chan-dai-lung.html">Chậu chân dài, chân lửng <span class="cnt">(1)</span></a></div><div><h4>Vòi &amp; Sen</h4><a href="../danh-muc/voi-sen.html">Vòi, sen <span class="cnt">(9)</span></a><a href="../danh-muc/sen-cay.html">Sen cây <span class="cnt">(2)</span></a><a href="../danh-muc/bat-sen.html">Bát sen <span class="cnt">(3)</span></a><a href="../danh-muc/voi-cam-ung.html">Vòi cảm ứng <span class="cnt">(2)</span></a><a href="../danh-muc/voi-bep.html">Vòi bếp <span class="cnt">(1)</span></a><a href="../danh-muc/voi-nuoc-lanh.html">Vòi nước lạnh <span class="cnt">(1)</span></a></div><div><h4>Thiết bị khác</h4><a href="../danh-muc/tieu-nam.html">Tiểu nam <span class="cnt">(1)</span></a><a href="../danh-muc/van-tieu-nam.html">Van tiểu nam <span class="cnt">(1)</span></a><a href="../danh-muc/bon-tam.html">Bồn tắm <span class="cnt">(1)</span></a><a href="../danh-muc/guong.html">Gương phòng tắm <span class="cnt">(1)</span></a><a href="../danh-muc/may-say-tay.html">Máy sấy tay <span class="cnt">(1)</span></a><a href="../danh-muc/phu-kien-theo-bo.html">Phụ kiện theo bộ <span class="cnt">(3)</span></a><a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm <span class="cnt">(2)</span></a></div></div></div>
+<a class="nl" href="../danh-muc/ban-cau-washlet.html">Bàn cầu WASHLET</a>
+<a class="nl" href="../danh-muc/ban-cau-treo-tuong-neorest.html">NEOREST</a>
+<a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
+<a class="nl" href="../tim-kiem.html">Tìm kiếm</a>
+</div></nav>
+<script>
+var PC_INDEX=[{"c": "MS625DE4#XW", "n": "Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa", "p": "26.666.000 ₫", "u": "../san-pham/MS625DE4-XW.html"}, {"c": "MS823DRE4#XW", "n": "Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa", "p": "29.327.000 ₫", "u": "../san-pham/MS823DRE4-XW.html"}, {"c": "TCW1211A", "n": "Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa", "p": "24.840.000 ₫", "u": "../san-pham/TCW1211A.html"}, {"c": "CS986GT9#XW", "n": "Bàn cầu hai khối, nắp đóng êm", "p": "12.135.000 ₫", "u": "../san-pham/CS986GT9-XW.html"}, {"c": "CW822RA/TC600VS/WH172A/MB170P#SS", "n": "CW822RA/TC600VS/WH172A/MB170P#SS", "p": "Giá liên hệ", "u": "../san-pham/CW822RA-TC600VS-WH172A-MB170P-SS.html"}, {"c": "CW822RFVA1/TREF35L2A/WH005A/TC600VS", "n": "CW822RFVA1/TREF35L2A/WH005A/TC600VS", "p": "Giá liên hệ", "u": "../san-pham/CW822RFVA1-TREF35L2A-WH005A-TC600VS.html"}, {"c": "MS625CDW23#XW", "n": "Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử", "p": "52.144.000 ₫", "u": "../san-pham/MS625CDW23-XW.html"}, {"c": "MS636CDRW23#XW", "n": "Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử", "p": "56.926.000 ₫", "u": "../san-pham/MS636CDRW23-XW.html"}, {"c": "MS823CDRW23#XW", "n": "Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử", "p": "54.461.000 ₫", "u": "../san-pham/MS823CDRW23-XW.html"}, {"c": "TCF47360GAA", "n": "Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET", "p": "50.603.000 ₫", "u": "../san-pham/TCF47360GAA.html"}, {"c": "TCF76311GAA#NW1", "n": "NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương", "p": "66.508.000 ₫", "u": "../san-pham/TCF76311GAA-NW1.html"}, {"c": "TBW01035V", "n": "Bát sen cầm tay dòng G — Bát sen massage 3 chế độ", "p": "4.330.000 ₫", "u": "../san-pham/TBW01035V.html"}, {"c": "TBW07008A", "n": "Bát sen cầm tay dòng L dáng tròn 1 chế độ", "p": "1.640.000 ₫", "u": "../san-pham/TBW07008A.html"}, {"c": "TBW07009A", "n": "Bát sen cầm tay dòng L dáng tròn 3 chế độ", "p": "1.885.000 ₫", "u": "../san-pham/TBW07009A.html"}, {"c": "TVBF411", "n": "Bộ xả nhấn kèm ống thải bồn tắm Đóng gói tại 8%", "p": "3.937.000 ₫", "u": "../san-pham/TVBF411.html"}, {"c": "LT505T#XW", "n": "Chậu đặt âm bàn", "p": "3.593.000 ₫", "u": "../san-pham/LT505T-XW.html"}, {"c": "LW1315CBVN#XW", "n": "Chậu bán âm bàn", "p": "4.500.000 ₫", "u": "../san-pham/LW1315CBVN-XW.html"}, {"c": "LHT766CR#XW", "n": "Chậu chân lửng", "p": "4.821.000 ₫", "u": "../san-pham/LHT766CR-XW.html"}, {"c": "LT5615C#XW", "n": "Chậu đặt trên bàn", "p": "4.968.000 ₫", "u": "../san-pham/LT5615C-XW.html"}, {"c": "LT5616C#XW", "n": "Chậu đặt trên bàn", "p": "5.213.000 ₫", "u": "../san-pham/LT5616C-XW.html"}, {"c": "LT328CHR#XW", "n": "Chậu treo tường", "p": "2.160.000 ₫", "u": "../san-pham/LT328CHR-XW.html"}, {"c": "YM6090A", "n": "Gương phòng tắm chống mốc", "p": "5.223.000 ₫", "u": "../san-pham/YM6090A.html"}, {"c": "TYC322M", "n": "Máy sấy tay tốc độ cao (220V)", "p": "10.663.000 ₫", "u": "../san-pham/TYC322M.html"}, {"c": "TC393VS#W", "n": "Nắp đóng êm Trắng", "p": "1.551.000 ₫", "u": "../san-pham/TC393VS-W.html"}, {"c": "TC600VS#W", "n": "Nắp đóng êm mỏng Trắng", "p": "1.551.000 ₫", "u": "../san-pham/TC600VS-W.html"}, {"c": "TCF33320GAA#NW1", "n": "Nắp rửa điện tử WASHLET dòng S2 (220V)", "p": "24.526.000 ₫", "u": "../san-pham/TCF33320GAA-NW1.html"}, {"c": "TCF33461GAA#NW1", "n": "Nắp rửa điện tử WASHLET dòng S2 (220V)", "p": "17.192.000 ₫", "u": "../san-pham/TCF33461GAA-NW1.html"}, {"c": "TCF34461GAA#NW1", "n": "Nắp rửa điện tử WASHLET dòng S5 (220V)", "p": "25.282.000 ₫", "u": "../san-pham/TCF34461GAA-NW1.html"}, {"c": "TVBA407", "n": "TVBA407", "p": "1.443.000 ₫", "u": "../san-pham/TVBA407.html"}, {"c": "TVBA413", "n": "TVBA413", "p": "1.640.000 ₫", "u": "../san-pham/TVBA413.html"}, {"c": "YH902V", "n": "YH902V", "p": "2.140.000 ₫", "u": "../san-pham/YH902V.html"}, {"c": "YT902S4V", "n": "YT902S4V", "p": "1.924.000 ₫", "u": "../san-pham/YT902S4V.html"}, {"c": "YTT902V", "n": "YTT902V", "p": "1.767.000 ₫", "u": "../san-pham/YTT902V.html"}, {"c": "TBS03302V", "n": "Bộ sen cây nóng lạnh — Thân sen cây 8%", "p": "11.409.000 ₫", "u": "../san-pham/TBS03302V.html"}, {"c": "TBW01002BA", "n": "Thân sen cây dòng G — Bát sen dáng tròn 2 chế độ", "p": "15.316.000 ₫", "u": "../san-pham/TBW01002BA.html"}, {"c": "UT901H#XW", "n": "UT901H", "p": "12.135.000 ₫", "u": "../san-pham/UT901H-XW.html"}, {"c": "DUE126UEA", "n": "Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với", "p": "12.157.000 ₫", "u": "../san-pham/DUE126UEA.html"}, {"c": "TTKC301FV", "n": "Vòi bếp nóng lạnh CRES Lắp ráp tại 8%", "p": "3.593.000 ₫", "u": "../san-pham/TTKC301FV.html"}, {"c": "TLE01502V", "n": "Vòi cảm ứng nước lạnh — Vòi cảm ứng Lắp ráp tại 8%", "p": "11.929.000 ₫", "u": "../san-pham/TLE01502V.html"}, {"c": "TLE27002V", "n": "Vòi cảm ứng nhiệt độ — Vòi cảm ứng Lắp ráp tại 8%", "p": "17.358.000 ₫", "u": "../san-pham/TLE27002V.html"}, {"c": "TX109LD", "n": "Vòi chậu gật gù nước lạnh DONNA", "p": "2.641.000 ₫", "u": "../san-pham/TX109LD.html"}, {"c": "TBG02302VA", "n": "Bộ sen vòi nóng lạnh GR — Bát sen massage 4 chế độ", "p": "10.390.000 ₫", "u": "../san-pham/TBG02302VA.html"}, {"c": "TBG03302VA", "n": "Bộ sen vòi nóng lạnh GS — Bát sen massage 4 chế độ", "p": "9.860.000 ₫", "u": "../san-pham/TBG03302VA.html"}, {"c": "TBG04302VA", "n": "Bộ sen vòi nóng lạnh GA — Bát sen massage 4 chế độ", "p": "9.055.000 ₫", "u": "../san-pham/TBG04302VA.html"}, {"c": "TBG08302VA", "n": "Bộ sen vòi nóng lạnh GC — Bát sen massage 4 chế độ", "p": "14.661.000 ₫", "u": "../san-pham/TBG08302VA.html"}, {"c": "TBG09302VA", "n": "Bộ sen vòi nóng lạnh GM — Bát sen massage 4 chế độ", "p": "11.735.000 ₫", "u": "../san-pham/TBG09302VA.html"}, {"c": "TBG10302VA", "n": "Bộ sen vòi nóng lạnh GB — Bát sen massage 4 chế độ", "p": "11.519.000 ₫", "u": "../san-pham/TBG10302VA.html"}, {"c": "TBS03302V", "n": "Bộ sen tắm nóng lạnh LC, bát sen mạ — Van sen vòi nóng lạnh LC 8%", "p": "6.353.000 ₫", "u": "../san-pham/TBS03302V.html"}, {"c": "TLG10301V", "n": "Vòi chậu gật gù nóng lạnh GB", "p": "6.490.000 ₫", "u": "../san-pham/TLG10301V.html"}, {"c": "TLG13301A", "n": "Vòi chậu gật gù nóng lạnh GT", "p": "5.900.000 ₫", "u": "../san-pham/TLG13301A.html"}];
+function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+(function(){
+  var inp=document.getElementById('q'), box=document.getElementById('suggest');
+  if(!inp||!box) return;
+  inp.addEventListener('input',function(){
+    var q=pcNorm(inp.value).trim();
+    if(q.length<2){box.style.display='none';return;}
+    var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n).includes(q);}).slice(0,8);
+    if(!hit.length){box.style.display='none';return;}
+    box.innerHTML=hit.map(function(x){return '<a href="'+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
+    box.style.display='block';
+  });
+  document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+})();
+</script>
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/voi-nuoc-lanh.html">Vòi nước lạnh</a> &gt; TX109LD</nav><div class="wrap"><div class="layout"><div class="gal">
  <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1ZRkhp2a2beJBBqpkdmz9qwTjoP5Qhv5B&sz=w1600">
  <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1ZRkhp2a2beJBBqpkdmz9qwTjoP5Qhv5B&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1DzRkc8qBWAaV_QLO3rRJNqHBjZDQXvOd&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1CJA0AVP5JTTMRtav7hRXD3VP9qkbjL5Q&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
  <div><div></div><h1>TX109LD</h1>
  <p><b>Mã sản phẩm:</b> TX109LD</p>
  
- <p class="price" style="font-size:22px">Giá niêm yết Phú Cường: 2.641.000 ₫</p>
- <p style="color:#777;font-size:13px">Giá đề xuất của hãng: 2.641.000 ₫ — Giá KM đề xuất: 2.641.000 ₫ (đã gồm VAT, chỉ để tham khảo)</p>
+ <p class="price" style="font-size:23px">Giá niêm yết Phú Cường: 2.641.000 ₫</p>
+ <p style="color:#7a8699;font-size:13px">Giá đề xuất của hãng: 2.641.000 ₫ — Giá KM đề xuất: 2.641.000 ₫ (đã gồm VAT, chỉ để tham khảo)</p>
  <a class="btn" href="tel:0912056534">Gọi 0912 056 534 để được tư vấn</a>
  
  <h3>Bộ sản phẩm bao gồm</h3><ul><li>1 Vòi chậu</li><li>1 Gioăng</li><li>1 Vòng đệm + đai ốc</li><li>1 Hướng dẫn sử dụng</li><li>1 Hướng dẫn lắp đặt</li></ul>
@@ -62,8 +137,22 @@ footer{background:#111;color:#ccc;padding:22px 24px;font-size:13px;line-height:1
  
  <p class="src">Nguồn dữ liệu: trang sản phẩm TOTO Việt Nam (https://vn.toto.com/tx109ld/), thu thập ngày 2026-12-02. Giá niêm yết theo bảng giá Phú Cường (Sheet PC_RINO).</p>
  <script>function tab(i){document.querySelectorAll('.tabpane').forEach((p,j)=>p.classList.toggle('on',i==j));
-document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('on',i==j));}</script></div>
-<footer><b>Showroom Nội thất Phú Cường</b> — Showroom TOTO chính thức tại Hưng Yên<br>
-Địa chỉ: 748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên &nbsp;|&nbsp; Hotline: 0912 056 534<br>
-Thông số kỹ thuật và hình ảnh: TOTO Việt Nam — Phú Cường là showroom phân phối chính hãng.</footer>
+document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('on',i==j));}</script><script>
+(function(){
+  try{
+    var item={c:"TX109LD",n:"Vòi chậu gật gù nước lạnh DONNA",
+      p:"2.641.000 ₫",u:"TX109LD.html",
+      i:(document.getElementById('mainimg')||{}).src||''};
+    var r=JSON.parse(localStorage.getItem('pc_recent')||'[]').filter(function(x){return x.c!==item.c;});
+    r.unshift(item); localStorage.setItem('pc_recent', JSON.stringify(r.slice(0,8)));
+  }catch(e){}
+})();
+</script></div>
+
+<footer><div class="fw">
+<div><b>Showroom Nội thất Phú Cường</b><br>Showroom TOTO chính thức tại Hưng Yên<br>748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên<br>Hotline: 0912 056 534</div>
+<div><b>Danh mục nổi bật</b><a href="../danh-muc/ban-cau-washlet.html">Bàn cầu nắp rửa WASHLET</a><a href="../danh-muc/ban-cau-mot-khoi.html">Bàn cầu một khối nắp đóng êm</a><a href="../danh-muc/ban-cau-hai-khoi.html">Bàn cầu hai khối nắp đóng êm</a><a href="../danh-muc/ban-cau-eco-washer.html">Bàn cầu nắp rửa ECO-WASHER</a><a href="../danh-muc/ban-cau-treo-tuong-neorest.html">Bàn cầu treo tường - NEOREST</a><a href="../danh-muc/nap-cau.html">Nắp cầu</a><a href="../danh-muc/tieu-nam.html">Tiểu nam</a><a href="../danh-muc/van-tieu-nam.html">Van tiểu nam</a></div>
+<div><b>Hỗ trợ khách hàng</b><a href="tel:0912056534">Gọi 0912 056 534 để được tư vấn</a><a href="../tim-kiem.html">Tìm kiếm sản phẩm</a><a href="../index.html">Trang chủ</a></div>
+<div><b>Nguồn dữ liệu</b><br>Thông số kỹ thuật và hình ảnh: TOTO Việt Nam — Phú Cường là showroom phân phối chính hãng. Giá niêm yết theo bảng giá Phú Cường.</div>
+</div></footer>
 </body></html>
