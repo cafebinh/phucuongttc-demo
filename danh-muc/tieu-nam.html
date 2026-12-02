@@ -77,6 +77,35 @@ footer{background:#0a1e3f;color:#b9c4d6;padding:30px 24px;font-size:13.5px;line-
 footer .fw{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
 footer b{color:#fff}footer a{color:#b9c4d6;text-decoration:none;display:block;padding:2px 0}
 footer a:hover{color:#ffd968}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+.pkg{border:1px solid #e7ebf1;border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pkg img{width:100%;height:190px;object-fit:contain;background:#fbfbfc}
+.pkg .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pkg h3{margin:0;font-size:17px;color:#0a1e3f}
+.pkg .hl{font-size:13px;color:#66707f;line-height:1.55;margin:0}
+.pkg .total{font-size:20px;font-weight:800;color:#b00020}
+.pkg ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65;color:#26314a}
+.pkg ul .p{color:#66707f;white-space:nowrap}
+.pkg .swap{background:#fdfaf2;border:1px solid #eee5cd;border-radius:10px;padding:8px 10px;font-size:13px;color:#7a5f14;line-height:1.55}
+.pkg .btn{margin-top:auto;text-align:center}
+.pkgband{margin-top:26px}
+.pkgband-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pkgband-head h2{margin:0}
+.pkgband-head a{font-weight:700;font-size:14.5px;white-space:nowrap}
+.pkgtrack-wrap{overflow:hidden;margin-top:14px;padding:4px 2px 10px}
+.pkgtrack{display:flex;width:max-content;animation:pkgmove 55s linear infinite}
+.pkgtrack-wrap:hover .pkgtrack{animation-play-state:paused}
+.pkgset{display:flex;gap:16px;padding-right:16px}
+@keyframes pkgmove{to{transform:translateX(-50%)}}
+.mcard{width:262px;flex:0 0 auto;border:1px solid #e7ebf1;border-radius:16px;background:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s}
+.mcard:hover{box-shadow:0 14px 34px rgba(10,30,63,.14)}
+.mcard img{width:100%;height:128px;object-fit:contain;background:#fbfbfc}
+.mcard .noimg{height:128px;background:linear-gradient(120deg,#0a1e3f,#173a6e);color:#ffd968;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;padding:0 14px;text-align:center;line-height:1.3}
+.mcard .bd{padding:11px 13px 13px}
+.mcard .t{font-weight:800;color:#0a1e3f;font-size:15.5px}
+.mcard .total{color:#b00020;font-weight:800;margin-top:3px}
+.mcard .items{font-size:12.5px;color:#66707f;line-height:1.55;margin-top:4px}
+@media (prefers-reduced-motion: reduce){.pkgtrack{animation:none}.pkgtrack-wrap{overflow-x:auto}}
 </style></head><body>
 
 <div class="topbar"><div>Showroom TOTO chính hãng — 748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên</div><div>Hotline: <b>0912 056 534</b></div></div>
@@ -90,6 +119,7 @@ footer a:hover{color:#ffd968}
 <nav class="main"><button class="burger" onclick="document.getElementById('nwrap').classList.toggle('open')">☰ Menu</button>
 <div class="nwrap" id="nwrap">
 <a class="nl" href="../index.html">Trang chủ</a>
+<a class="nl" href="../goi-ngan-sach.html">Gói ngân sách</a>
 <div class="hasmega"><a class="nl" href="javascript:void(0)" onclick="this.parentNode.classList.toggle('open')">Danh mục sản phẩm ▾</a>
 <div class="mega"><div><h4>Bàn cầu &amp; Nắp rửa</h4><a href="../danh-muc/ban-cau-washlet.html">Bàn cầu nắp rửa WASHLET <span class="cnt">(5)</span></a><a href="../danh-muc/ban-cau-mot-khoi.html">Bàn cầu một khối nắp đóng êm</a><a href="../danh-muc/ban-cau-hai-khoi.html">Bàn cầu hai khối nắp đóng êm <span class="cnt">(1)</span></a><a href="../danh-muc/ban-cau-eco-washer.html">Bàn cầu nắp rửa ECO-WASHER <span class="cnt">(3)</span></a><a href="../danh-muc/ban-cau-treo-tuong-neorest.html">Bàn cầu treo tường - NEOREST <span class="cnt">(2)</span></a><a href="../danh-muc/nap-cau.html">Nắp cầu <span class="cnt">(5)</span></a></div><div><h4>Chậu rửa</h4><a href="../danh-muc/chau-tren-ban.html">Chậu đặt trên bàn <span class="cnt">(2)</span></a><a href="../danh-muc/chau-am-ban.html">Chậu đặt âm bàn <span class="cnt">(1)</span></a><a href="../danh-muc/chau-ban-am-ban.html">Chậu bán âm bàn <span class="cnt">(1)</span></a><a href="../danh-muc/chau-treo-tuong.html">Chậu treo tường <span class="cnt">(1)</span></a><a href="../danh-muc/chau-chan-dai-lung.html">Chậu chân dài, chân lửng <span class="cnt">(1)</span></a></div><div><h4>Vòi &amp; Sen</h4><a href="../danh-muc/voi-sen.html">Vòi, sen <span class="cnt">(9)</span></a><a href="../danh-muc/sen-cay.html">Sen cây <span class="cnt">(2)</span></a><a href="../danh-muc/bat-sen.html">Bát sen <span class="cnt">(3)</span></a><a href="../danh-muc/voi-cam-ung.html">Vòi cảm ứng <span class="cnt">(2)</span></a><a href="../danh-muc/voi-bep.html">Vòi bếp <span class="cnt">(1)</span></a><a href="../danh-muc/voi-nuoc-lanh.html">Vòi nước lạnh <span class="cnt">(1)</span></a></div><div><h4>Thiết bị khác</h4><a href="../danh-muc/tieu-nam.html">Tiểu nam <span class="cnt">(1)</span></a><a href="../danh-muc/van-tieu-nam.html">Van tiểu nam <span class="cnt">(1)</span></a><a href="../danh-muc/bon-tam.html">Bồn tắm <span class="cnt">(1)</span></a><a href="../danh-muc/guong.html">Gương phòng tắm <span class="cnt">(1)</span></a><a href="../danh-muc/may-say-tay.html">Máy sấy tay <span class="cnt">(1)</span></a><a href="../danh-muc/phu-kien-theo-bo.html">Phụ kiện theo bộ <span class="cnt">(3)</span></a><a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm <span class="cnt">(2)</span></a></div></div></div>
 <a class="nl" href="../danh-muc/ban-cau-washlet.html">Bàn cầu WASHLET</a>
