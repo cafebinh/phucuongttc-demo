@@ -1,0 +1,23 @@
+name: Unzip site
+on:
+  push:
+    paths:
+      - 'site.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and deploy site.zip
+        run: |
+          if [ ! -f site.zip ]; then echo "no zip, skip"; exit 0; fi
+          mkdir -p _tmp_extract
+          unzip -o site.zip -d _tmp_extract
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude 'site.zip' _tmp_extract/demo-toto-htmldrive/ ./
+          rm -rf _tmp_extract site.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Deploy site from site.zip" && git push; fi
