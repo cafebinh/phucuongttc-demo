@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'site.zip'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -13,10 +14,10 @@ jobs:
       - name: Extract and deploy site.zip
         run: |
           if [ ! -f site.zip ]; then echo "no zip, skip"; exit 0; fi
-          mkdir -p _tmp_extract
-          unzip -o site.zip -d _tmp_extract
-          rsync -a --delete --exclude '.git' --exclude '.github' --exclude 'site.zip' _tmp_extract/demo-toto-htmldrive/ ./
-          rm -rf _tmp_extract site.zip
+          rm -rf /tmp/site_extract && mkdir -p /tmp/site_extract
+          unzip -o site.zip -d /tmp/site_extract
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude 'site.zip' /tmp/site_extract/demo-toto-htmldrive/ ./
+          rm -rf /tmp/site_extract site.zip
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
