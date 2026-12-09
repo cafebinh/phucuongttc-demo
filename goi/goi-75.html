@@ -92,7 +92,7 @@ function pcApplySwaps(){
     if(card){ var cd = card.querySelector('.code'), nm = card.querySelector('.nm'), pr = card.querySelector('.price'), im = card.querySelector('img');
       if(cd) cd.textContent = sl.ma; if(nm) nm.textContent = sl.ten || ''; if(pr) pr.textContent = fmtVND(sl.gia);
       if(sl.dir) card.setAttribute('href', '../san-pham/' + sl.dir + '.html');
-      if(im && (sl.imgsrc || (sl.dir && sl.img))) im.src = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img); }
+      if(im && sw[i] && (sl.imgsrc || (sl.dir && sl.img))) im.src = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img); }
     if(sw[i] && (sl.imgsrc || (sl.dir && sl.img))){
       var newSrc = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img);
       document.querySelectorAll('.galwrap .thumbs img[data-slot="' + i + '"]').forEach(function(t, j){
