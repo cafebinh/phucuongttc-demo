@@ -38,30 +38,85 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
 })();
 </script>
-<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../goi-ngan-sach.html">Gói ngân sách</a> &gt; Gói 55 triệu</nav><div class="wrap"><div class="layout"><div><div class="galwrap"><div class="gmain">
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../goi-ngan-sach.html">Gói ngân sách</a> &gt; Gói 55 triệu</nav><div class="wrap"><div id="pkgmain-wrap"><div class="layout"><div><div class="galwrap"><div class="gmain">
 <img class="main" id="pkgmain" src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW">
 <button class="galnav prev" onclick="pkgStep(-1)" aria-label="Ảnh trước">‹</button>
 <button class="galnav next" onclick="pkgStep(1)" aria-label="Ảnh sau">›</button>
 <div class="gcap" id="pkgcap">Ảnh: CS838CDW24#XW — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.</div>
-</div><div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" data-cap="CS838CDW24#XW" onclick="pkgShow(this,0)" class="on"><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" data-cap="LT328CTR#XW" onclick="pkgShow(this,1)" class=""><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" data-cap="TVLM102NSR" onclick="pkgShow(this,2)" class=""><img src="https://drive.google.com/thumbnail?id=1tAqMGgkZ_sBglqvbf7AwnKS1R_kbKatM&sz=w1600" data-cap="TBW07401A" onclick="pkgShow(this,3)" class=""></div></div>
-<script>
-var PKG_I=0;
-function pkgShow(el,i){PKG_I=i;var m=document.getElementById('pkgmain');m.src=el.src;
-document.getElementById('pkgcap').textContent='Ảnh: '+el.dataset.cap+' — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.';
-document.querySelectorAll('.galwrap .thumbs img').forEach(function(t){t.classList.remove('on');});el.classList.add('on');}
-function pkgStep(d){var ts=document.querySelectorAll('.galwrap .thumbs img');if(!ts.length)return;
-var n=(PKG_I+d+ts.length)%ts.length;pkgShow(ts[n],n);ts[n].scrollIntoView({block:'nearest',inline:'nearest'});}
-</script></div><div class="pkginfo"><h1 style="margin-top:0">Gói 55 triệu — Cao cấp Plus</h1>
+</div><div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" data-cap="CS838CDW24#XW" data-slot="0" onclick="pkgShow(this,0)" class="on"><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" data-cap="LT328CTR#XW" data-slot="1" onclick="pkgShow(this,1)" class=""><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" data-cap="TVLM102NSR" data-slot="2" onclick="pkgShow(this,2)" class=""><img src="https://drive.google.com/thumbnail?id=1tAqMGgkZ_sBglqvbf7AwnKS1R_kbKatM&sz=w1600" data-cap="TBW07401A" data-slot="3" onclick="pkgShow(this,3)" class=""></div></div></div><div class="pkginfo"><h1 style="margin-top:0">Gói 55 triệu — Cao cấp Plus</h1>
 <p class="sub">Sen cây nhiệt độ DÒNG G cao cấp nhất trong bảng giá.</p>
-<div class="total" style="font-size:24px;font-weight:800;color:#b00020;margin:12px 0 4px">Tổng gói: 54.404.000 ₫</div>
-<p class="sub" style="margin:0 0 8px">Combo gồm 4 mã sản phẩm:</p>
-<div class="prow"><div><span class="pc">CS838CDW24#XW</span><span class="pn">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</span></div><div class="pp">22.277.000 ₫</div></div><div class="prow"><div><span class="pc">LT328CTR#XW</span><span class="pn">Chậu đặt trên bàn</span></div><div class="pp">2.250.000 ₫</div></div><div class="prow"><div><span class="pc">TVLM102NSR</span><span class="pn">Vòi chậu gật gù nóng lạnh NEW STANDARD</span></div><div class="pp">2.268.000 ₫</div></div><div class="prow"><div><span class="pc">TBW07401A</span><span class="pn">Sen cây nhiệt độ kèm vòi xả bồn dòng G — bát sen dáng tròn 1 chế độ</span></div><div class="pp">27.609.000 ₫</div></div>
-<a class="btn" href="tel:0912056534">Alo tư vấn gói 55 — 0912 056 534</a>
-<p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn tại showroom.</p></div></div>
+<div class="total" id="pkgtotal" style="font-size:24px;font-weight:800;color:#b00020;margin:12px 0 4px">Tổng gói: 54.404.000 ₫</div>
+<p class="sub" style="margin:0 0 8px">Combo gồm 4 mã sản phẩm — bấm <b>Thay mã</b> ở từng món để mở đúng danh mục và chọn mã khác, tổng gói tự cập nhật:</p>
+<div class="prow" data-slot="0"><div><span class="pc">CS838CDW24#XW</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</span><a class="btnswap" href="../danh-muc/ban-cau-washlet.html" onclick="pcStartPick(0)">Thay mã</a></div><div class="pp">22.277.000 ₫</div></div><div class="prow" data-slot="1"><div><span class="pc">LT328CTR#XW</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Chậu đặt trên bàn</span><a class="btnswap" href="../danh-muc/chau-tren-ban.html" onclick="pcStartPick(1)">Thay mã</a></div><div class="pp">2.250.000 ₫</div></div><div class="prow" data-slot="2"><div><span class="pc">TVLM102NSR</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Vòi chậu gật gù nóng lạnh NEW STANDARD</span><a class="btnswap" href="../danh-muc/voi-sen.html" onclick="pcStartPick(2)">Thay mã</a></div><div class="pp">2.268.000 ₫</div></div><div class="prow" data-slot="3"><div><span class="pc">TBW07401A</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Sen cây nhiệt độ kèm vòi xả bồn dòng G — bát sen dáng tròn 1 chế độ</span><a class="btnswap" href="../danh-muc/sen-cay.html" onclick="pcStartPick(3)">Thay mã</a></div><div class="pp">27.609.000 ₫</div></div>
+<div class="pkgbtns"><button class="btnprint" onclick="pcPrintQuote()">In báo giá combo (PDF)</button>
+<button class="btnreset" id="btnreset" style="display:none" onclick="pcResetPkg()">Đặt lại gói gốc</button>
+<a class="btn" href="tel:0912056534">Alo tư vấn gói 55 — 0912 056 534</a></div>
+<p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn tại showroom. Báo giá in ra dùng để gửi chốt combo với showroom.</p></div></div>
 <h2>Từng sản phẩm trong gói — xem chi tiết</h2>
 <p class="sub">Bấm vào từng món để xem thông số, bản vẽ và tài liệu của món đó.</p>
-<div class="grid"><a class="card" href="../san-pham/CS838CDW24-XW.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW" loading="lazy"><div class="bd"><div class="code">CS838CDW24#XW</div><div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div><div class="price">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/LT328CTR-XW.html"><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" alt="LT328CTR#XW" loading="lazy"><div class="bd"><div class="code">LT328CTR#XW</div><div class="nm">Chậu đặt trên bàn</div><div class="price">2.250.000 ₫</div></div></a><a class="card" href="../san-pham/TVLM102NSR.html"><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" alt="TVLM102NSR" loading="lazy"><div class="bd"><div class="code">TVLM102NSR</div><div class="nm">Vòi chậu gật gù nóng lạnh NEW STANDARD</div><div class="price">2.268.000 ₫</div></div></a><a class="card" href="../san-pham/TBW07401A.html"><img src="https://drive.google.com/thumbnail?id=1tAqMGgkZ_sBglqvbf7AwnKS1R_kbKatM&sz=w1600" alt="TBW07401A" loading="lazy"><div class="bd"><div class="code">TBW07401A</div><div class="nm">Sen cây nhiệt độ kèm vòi xả bồn dòng G — bát sen dáng tròn 1 chế độ</div><div class="price">27.609.000 ₫</div></div></a></div>
+<div class="grid"><a class="card" data-slot="0" href="../san-pham/CS838CDW24-XW.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW" loading="lazy"><div class="bd"><div class="code">CS838CDW24#XW</div><div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div><div class="price">22.277.000 ₫</div></div></a><a class="card" data-slot="1" href="../san-pham/LT328CTR-XW.html"><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" alt="LT328CTR#XW" loading="lazy"><div class="bd"><div class="code">LT328CTR#XW</div><div class="nm">Chậu đặt trên bàn</div><div class="price">2.250.000 ₫</div></div></a><a class="card" data-slot="2" href="../san-pham/TVLM102NSR.html"><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" alt="TVLM102NSR" loading="lazy"><div class="bd"><div class="code">TVLM102NSR</div><div class="nm">Vòi chậu gật gù nóng lạnh NEW STANDARD</div><div class="price">2.268.000 ₫</div></div></a><a class="card" data-slot="3" href="../san-pham/TBW07401A.html"><img src="https://drive.google.com/thumbnail?id=1tAqMGgkZ_sBglqvbf7AwnKS1R_kbKatM&sz=w1600" alt="TBW07401A" loading="lazy"><div class="bd"><div class="code">TBW07401A</div><div class="nm">Sen cây nhiệt độ kèm vòi xả bồn dòng G — bát sen dáng tròn 1 chế độ</div><div class="price">27.609.000 ₫</div></div></a></div>
 <p class="src"><a href="../goi-ngan-sach.html">Xem tất cả các gói theo ngân sách</a></p></div>
+<div id="quote"></div>
+
+<script>
+var PKG_MUC = 55, PKG_TEN = "Cao cấp Plus", PKG_SLOTS = [{"ma": "CS838CDW24#XW", "ten": "Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử", "gia": 22277000, "cat": "ban-cau-washlet", "dir": "CS838CDW24-XW", "img": "img/anh-01.png"}, {"ma": "LT328CTR#XW", "ten": "Chậu đặt trên bàn", "gia": 2250000, "cat": "chau-tren-ban", "dir": "LT328CTR-XW", "img": "img/anh-01.jpg"}, {"ma": "TVLM102NSR", "ten": "Vòi chậu gật gù nóng lạnh NEW STANDARD", "gia": 2268000, "cat": "voi-sen", "dir": "TVLM102NSR", "img": "img/anh-01.png"}, {"ma": "TBW07401A", "ten": "Sen cây nhiệt độ kèm vòi xả bồn dòng G — bát sen dáng tròn 1 chế độ", "gia": 27609000, "cat": "sen-cay", "dir": "TBW07401A", "img": "img/anh-01.jpg"}];
+var PKG_CUR = PKG_SLOTS.map(function(x){ return Object.assign({}, x); });
+var PKG_I = 0;
+function fmtVND(n){ return n == null ? 'Giá liên hệ' : n.toLocaleString('vi-VN') + ' ₫'; }
+function pcStartPick(i){ localStorage.setItem('pc_pick', JSON.stringify({pkg: PKG_MUC, slot: i, ret: '/goi/goi-' + PKG_MUC + '.html'})); }
+function pkgShow(el, i){ PKG_I = i; var m = document.getElementById('pkgmain'); m.src = el.src;
+  document.getElementById('pkgcap').textContent = 'Ảnh: ' + el.dataset.cap + ' — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.';
+  document.querySelectorAll('.galwrap .thumbs img').forEach(function(t){ t.classList.remove('on'); }); el.classList.add('on'); }
+function pkgStep(d){ var ts = document.querySelectorAll('.galwrap .thumbs img'); if(!ts.length) return;
+  var n = (PKG_I + d + ts.length) % ts.length; pkgShow(ts[n], n); ts[n].scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+function pcApplySwaps(){
+  var sw = {}; try{ sw = JSON.parse(localStorage.getItem('pc_swap_' + PKG_MUC) || '{}'); }catch(e){}
+  var has = false, total = 0, lienHe = [];
+  PKG_CUR = PKG_SLOTS.map(function(x){ return Object.assign({}, x); });
+  Object.keys(sw).forEach(function(k){ var i = parseInt(k); if(PKG_CUR[i] && sw[k] && sw[k].ma){ PKG_CUR[i] = sw[k]; has = true; } });
+  PKG_CUR.forEach(function(sl, i){
+    if(sl.gia == null) lienHe.push(sl.ma); else total += sl.gia;
+    var row = document.querySelector('.prow[data-slot="' + i + '"]');
+    if(row){ row.querySelector('.pc').textContent = sl.ma; row.querySelector('.pn').textContent = sl.ten || '';
+      row.querySelector('.pp').textContent = fmtVND(sl.gia);
+      row.querySelector('.swaptag').style.display = (sw[i] ? '' : 'none'); }
+    var card = document.querySelector('.grid .card[data-slot="' + i + '"]');
+    if(card){ var cd = card.querySelector('.code'), nm = card.querySelector('.nm'), pr = card.querySelector('.price'), im = card.querySelector('img');
+      if(cd) cd.textContent = sl.ma; if(nm) nm.textContent = sl.ten || ''; if(pr) pr.textContent = fmtVND(sl.gia);
+      if(sl.dir) card.setAttribute('href', '../san-pham/' + sl.dir + '.html');
+      if(im && sl.dir && sl.img) im.src = '../assets/' + sl.dir + '/' + sl.img; }
+    if(sw[i] && sl.dir && sl.img){
+      document.querySelectorAll('.galwrap .thumbs img[data-slot="' + i + '"]').forEach(function(t, j){
+        if(j === 0){ t.src = '../assets/' + sl.dir + '/' + sl.img; t.dataset.cap = sl.ma; } });
+      var main = document.getElementById('pkgmain');
+      if(main && document.querySelector('.galwrap .thumbs img.on') && document.querySelector('.galwrap .thumbs img.on').dataset.slot == String(i)){
+        main.src = '../assets/' + sl.dir + '/' + sl.img; }
+    }
+  });
+  document.getElementById('pkgtotal').textContent = 'Tổng gói: ' + fmtVND(total) + (lienHe.length ? ' (+ giá liên hệ: ' + lienHe.join(', ') + ')' : '');
+  document.getElementById('btnreset').style.display = has ? '' : 'none';
+  return total;
+}
+function pcResetPkg(){ localStorage.removeItem('pc_swap_' + PKG_MUC); location.reload(); }
+function pcPrintQuote(){
+  var total = pcApplySwaps();
+  var lienHeQ = PKG_CUR.filter(function(sl){ return sl.gia == null; }).map(function(sl){ return sl.ma; });
+  var rows = PKG_CUR.map(function(sl, i){ return '<tr><td>' + (i + 1) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + '</td><td class="n">' + fmtVND(sl.gia) + '</td></tr>'; }).join('');
+  var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
+  document.getElementById('quote').innerHTML =
+    '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SHOWROOM NỘI THẤT PHÚ CƯỜNG</div>' +
+    '<div>Đại lý TOTO chính hãng — Hotline: 0912 056 534</div></div>' +
+    '<h1 style="text-align:center;margin-top:16px">BÁO GIÁ COMBO THIẾT BỊ VỆ SINH TOTO</h1>' +
+    '<div>Gói: <b>' + PKG_MUC + ' triệu — ' + PKG_TEN + '</b> &nbsp;|&nbsp; Ngày báo giá: ' + ds + '</div>' +
+    '<table><tr><th style="width:36px">STT</th><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th class="n" style="width:140px">Giá niêm yết</th></tr>' + rows +
+    '<tr><td colspan="3" class="tot">TỔNG GIÁ TRỊ COMBO</td><td class="n tot">' + fmtVND(total) + '</td></tr></table>' +
+    (lienHeQ.length ? '<p style="font-size:12px;margin-top:10px">Lưu ý: ' + lienHeQ.join(', ') + ' chưa có giá niêm yết — tổng trên chưa gồm giá các mã này, liên hệ showroom để được báo giá.</p>' : '') +
+    '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 để chốt combo và nhận ưu đãi hiện hành.</p>' +
+    '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>';
+  window.print();
+}
+pcApplySwaps();
+</script></div>
 
 <footer><div class="fw">
 <div><b>Showroom Nội thất Phú Cường</b><br>Showroom TOTO chính thức tại Hưng Yên<br>748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên<br>Hotline: 0912 056 534</div>
@@ -69,4 +124,37 @@ var n=(PKG_I+d+ts.length)%ts.length;pkgShow(ts[n],n);ts[n].scrollIntoView({block
 <div><b>Hỗ trợ khách hàng</b><a href="tel:0912056534">Gọi 0912 056 534 để được tư vấn</a><a href="../tim-kiem.html">Tìm kiếm sản phẩm</a><a href="../index.html">Trang chủ</a></div>
 <div><b>Nguồn dữ liệu</b><br>Thông số kỹ thuật và hình ảnh: TOTO Việt Nam — Phú Cường là showroom phân phối chính hãng. Giá niêm yết theo bảng giá Phú Cường.</div>
 </div></footer>
+
+<script>
+(function(){
+  var pick=null; try{ pick=JSON.parse(localStorage.getItem('pc_pick')||'null'); }catch(e){}
+  if(!pick) return;
+  var bar=document.createElement('div'); bar.id='pickbar';
+  bar.innerHTML='<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
+  window.pcChoose=function(d){
+    var all={}; try{ all=JSON.parse(localStorage.getItem('pc_swap_'+pick.pkg)||'{}'); }catch(e){}
+    all[pick.slot]=d; localStorage.setItem('pc_swap_'+pick.pkg, JSON.stringify(all));
+    localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret;
+  };
+  document.querySelectorAll('.card').forEach(function(c){
+    var code=c.querySelector('.code'), nm=c.querySelector('.nm'), img=c.querySelector('img');
+    if(!code) return;
+    var href=c.getAttribute('href')||''; var dir=href.split('/').pop().replace('.html','');
+    var b=document.createElement('button'); b.className='pickbtn'; b.textContent='✓ Chọn mã này cho gói';
+    b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation();
+      pcChoose({ma:code.textContent.trim(), ten:nm?nm.textContent.trim():'', gia:c.dataset.price?parseInt(c.dataset.price):null,
+        dir:dir, img:img?img.getAttribute('src').split('/').pop():''}); });
+    c.appendChild(b);
+  });
+  if(window.PROD){
+    var h1=document.querySelector('.layout h1');
+    if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
+      b2.textContent='✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
+      b2.addEventListener('click', function(){ pcChoose(window.PROD); });
+      h1.parentNode.insertBefore(b2, h1.nextSibling); }
+  }
+})();
+</script>
 </body></html>

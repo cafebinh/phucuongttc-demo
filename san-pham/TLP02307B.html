@@ -38,7 +38,7 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
 })();
 </script>
-<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/chau-tren-ban.html">Chậu đặt trên bàn</a> &gt; TLP02307B</nav><div class="wrap"><div class="layout"><div class="gal">
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/chau-tren-ban.html">Chậu đặt trên bàn</a> &gt; TLP02307B</nav><div class="wrap"><script>window.PROD={ma:"TLP02307B",ten:"TLP02307B",gia:null,dir:"TLP02307B",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
  <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1TSnydfdxDhWjmIajGy3UG7aY18sNzzyC&sz=w1600">
  <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1TSnydfdxDhWjmIajGy3UG7aY18sNzzyC&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1SE27yoN2zx68puC0VDFZXKnAVJbVYSqb&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1g18pEy1bxRougdwm9cAhTDqmQttanzkU&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1ns-kp2C-fvSj8W_R2VsUhpddZq4hTBGm&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1GHNNNE4aoB3HAubkVcroMfEP0TLv1iDJ&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1TsilQq3-G_zRIXLC1j4eMyTRB_WzWFd7&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1qpDFx0p14mOKP1v0WEjUnO9jkDFyncq4&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1iOZpcWCIYh1vfxVc3SpIjoTzjsji5CYO&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1J1uJT-21jIHOL_klx3-cBIXE7mi8rg0C&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1pNteUq3ai3PvSUoH8gqgCqrU0bkT-adk&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
  <div><div></div><h1>TLP02307B</h1>
@@ -103,4 +103,37 @@ document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('
 <div><b>Hỗ trợ khách hàng</b><a href="tel:0912056534">Gọi 0912 056 534 để được tư vấn</a><a href="../tim-kiem.html">Tìm kiếm sản phẩm</a><a href="../index.html">Trang chủ</a></div>
 <div><b>Nguồn dữ liệu</b><br>Thông số kỹ thuật và hình ảnh: TOTO Việt Nam — Phú Cường là showroom phân phối chính hãng. Giá niêm yết theo bảng giá Phú Cường.</div>
 </div></footer>
+
+<script>
+(function(){
+  var pick=null; try{ pick=JSON.parse(localStorage.getItem('pc_pick')||'null'); }catch(e){}
+  if(!pick) return;
+  var bar=document.createElement('div'); bar.id='pickbar';
+  bar.innerHTML='<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
+  window.pcChoose=function(d){
+    var all={}; try{ all=JSON.parse(localStorage.getItem('pc_swap_'+pick.pkg)||'{}'); }catch(e){}
+    all[pick.slot]=d; localStorage.setItem('pc_swap_'+pick.pkg, JSON.stringify(all));
+    localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret;
+  };
+  document.querySelectorAll('.card').forEach(function(c){
+    var code=c.querySelector('.code'), nm=c.querySelector('.nm'), img=c.querySelector('img');
+    if(!code) return;
+    var href=c.getAttribute('href')||''; var dir=href.split('/').pop().replace('.html','');
+    var b=document.createElement('button'); b.className='pickbtn'; b.textContent='✓ Chọn mã này cho gói';
+    b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation();
+      pcChoose({ma:code.textContent.trim(), ten:nm?nm.textContent.trim():'', gia:c.dataset.price?parseInt(c.dataset.price):null,
+        dir:dir, img:img?img.getAttribute('src').split('/').pop():''}); });
+    c.appendChild(b);
+  });
+  if(window.PROD){
+    var h1=document.querySelector('.layout h1');
+    if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
+      b2.textContent='✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
+      b2.addEventListener('click', function(){ pcChoose(window.PROD); });
+      h1.parentNode.insertBefore(b2, h1.nextSibling); }
+  }
+})();
+</script>
 </body></html>
