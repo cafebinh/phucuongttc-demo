@@ -48,8 +48,11 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="total" id="pkgtotal" style="font-size:24px;font-weight:800;color:#b00020;margin:12px 0 4px">Tổng gói: 85.526.000 ₫</div>
 <p class="sub" style="margin:0 0 8px">Combo gồm 4 mã sản phẩm — bấm <b>Thay mã</b> ở từng món để mở đúng danh mục và chọn mã khác, tổng gói tự cập nhật:</p>
 <div class="prow" data-slot="0"><div><span class="pc">TCF76311GAA#NW1</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp</span><a class="btnswap" href="../danh-muc/ban-cau-washlet.html" onclick="pcStartPick(0)">Thay mã</a></div><div class="pp">66.508.000 ₫</div></div><div class="prow" data-slot="1"><div><span class="pc">LT328CTR#XW</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Chậu đặt trên bàn</span><a class="btnswap" href="../danh-muc/chau-tren-ban.html" onclick="pcStartPick(1)">Thay mã</a></div><div class="pp">2.250.000 ₫</div></div><div class="prow" data-slot="2"><div><span class="pc">TVLM102NSR</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Vòi chậu gật gù nóng lạnh NEW STANDARD</span><a class="btnswap" href="../danh-muc/voi-sen.html" onclick="pcStartPick(2)">Thay mã</a></div><div class="pp">2.268.000 ₫</div></div><div class="prow" data-slot="3"><div><span class="pc">TBW12400V</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ</span><a class="btnswap" href="../danh-muc/sen-cay.html" onclick="pcStartPick(3)">Thay mã</a></div><div class="pp">14.500.000 ₫</div></div><div class="swap" style="background:#fdfaf2;border:1px solid #eee5cd;border-radius:10px;padding:10px 12px;color:#7a5f14;margin-top:12px">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
+<div id="pkgextra"></div>
+<div class="total" id="pkggrand" style="display:none;font-size:19px;font-weight:800;color:#b00020;margin-top:10px"></div>
 <div class="pkgbtns"><button class="btnprint" onclick="pcPrintQuote()">In báo giá combo (PDF)</button>
-<button class="btnreset" id="btnreset" style="display:none" onclick="pcResetPkg()">Đặt lại gói gốc</button>
+<a class="btnadd" href="../tim-kiem.html" onclick="pcStartAdd()">＋ Thêm sản phẩm ngoài combo</a>
+<button class="btnreset" id="btnreset" style="display:none" onclick="pcResetPkg()">Đặt lại từ đầu</button>
 <a class="btn" href="tel:0912056534">Alo tư vấn gói 85 — 0912 056 534</a></div>
 <p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn tại showroom. Báo giá in ra dùng để gửi chốt combo với showroom.</p></div></div>
 <h2>Từng sản phẩm trong gói — xem chi tiết</h2>
@@ -64,6 +67,11 @@ var PKG_CUR = PKG_SLOTS.map(function(x){ return Object.assign({}, x); });
 var PKG_I = 0;
 function fmtVND(n){ return n == null ? 'Giá liên hệ' : n.toLocaleString('vi-VN') + ' ₫'; }
 function pcStartPick(i){ localStorage.setItem('pc_pick', JSON.stringify({pkg: PKG_MUC, slot: i, ret: '/goi/goi-' + PKG_MUC + '.html'})); }
+function pcStartAdd(){ localStorage.setItem('pc_pick', JSON.stringify({mode: 'add', pkg: PKG_MUC, ret: '/goi/goi-' + PKG_MUC + '.html'})); }
+function pcExtras(){ try{ return JSON.parse(localStorage.getItem('pc_extra_' + PKG_MUC) || '[]'); }catch(e){ return []; } }
+function pcSaveExtras(ex){ localStorage.setItem('pc_extra_' + PKG_MUC, JSON.stringify(ex)); }
+function pcExtraQty(i, d){ var ex = pcExtras(); if(!ex[i]) return; ex[i].qty = Math.max(1, (ex[i].qty || 1) + d); pcSaveExtras(ex); pcApplySwaps(); }
+function pcExtraRemove(i){ var ex = pcExtras(); ex.splice(i, 1); pcSaveExtras(ex); pcApplySwaps(); }
 function pkgShow(el, i){ PKG_I = i; var m = document.getElementById('pkgmain'); m.src = el.src;
   document.getElementById('pkgcap').textContent = 'Ảnh: ' + el.dataset.cap + ' — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.';
   document.querySelectorAll('.galwrap .thumbs img').forEach(function(t){ t.classList.remove('on'); }); el.classList.add('on'); }
@@ -84,35 +92,73 @@ function pcApplySwaps(){
     if(card){ var cd = card.querySelector('.code'), nm = card.querySelector('.nm'), pr = card.querySelector('.price'), im = card.querySelector('img');
       if(cd) cd.textContent = sl.ma; if(nm) nm.textContent = sl.ten || ''; if(pr) pr.textContent = fmtVND(sl.gia);
       if(sl.dir) card.setAttribute('href', '../san-pham/' + sl.dir + '.html');
-      if(im && sl.dir && sl.img) im.src = '../assets/' + sl.dir + '/' + sl.img; }
-    if(sw[i] && sl.dir && sl.img){
+      if(im && (sl.imgsrc || (sl.dir && sl.img))) im.src = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img); }
+    if(sw[i] && (sl.imgsrc || (sl.dir && sl.img))){
+      var newSrc = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img);
       document.querySelectorAll('.galwrap .thumbs img[data-slot="' + i + '"]').forEach(function(t, j){
-        if(j === 0){ t.src = '../assets/' + sl.dir + '/' + sl.img; t.dataset.cap = sl.ma; } });
+        if(j === 0){ t.src = newSrc; t.dataset.cap = sl.ma; } });
       var main = document.getElementById('pkgmain');
       if(main && document.querySelector('.galwrap .thumbs img.on') && document.querySelector('.galwrap .thumbs img.on').dataset.slot == String(i)){
-        main.src = '../assets/' + sl.dir + '/' + sl.img; }
+        main.src = newSrc; }
     }
   });
   document.getElementById('pkgtotal').textContent = 'Tổng gói: ' + fmtVND(total) + (lienHe.length ? ' (+ giá liên hệ: ' + lienHe.join(', ') + ')' : '');
-  document.getElementById('btnreset').style.display = has ? '' : 'none';
+  var ex = pcExtras(), exTotal = 0, exLH = [];
+  ex.forEach(function(x){ if(x.gia == null) exLH.push(x.ma); else exTotal += x.gia * (x.qty || 1); });
+  var box = document.getElementById('pkgextra');
+  if(ex.length){
+    var rowsHtml = ex.map(function(x, i){
+      var lt = x.gia == null ? 'Giá liên hệ' : fmtVND(x.gia * (x.qty || 1));
+      return '<div class="extrarow">' + (x.imgsrc ? '<img src="' + x.imgsrc + '" alt="">' : '') +
+        '<div class="ex"><b>' + x.ma + '</b> — ' + (x.ten || '') + '<br><span style="color:#b00020;font-weight:700">' + lt + '</span></div>' +
+        '<div class="qty"><button onclick="pcExtraQty(' + i + ',-1)" aria-label="Giảm">−</button><span>' + (x.qty || 1) + '</span><button onclick="pcExtraQty(' + i + ',1)" aria-label="Tăng">+</button></div>' +
+        '<button class="rm" onclick="pcExtraRemove(' + i + ')" aria-label="Xóa">✕</button></div>';
+    }).join('');
+    box.innerHTML = '<h3 style="margin:16px 0 4px">Sản phẩm chọn thêm ngoài combo</h3>' + rowsHtml +
+      '<div style="font-weight:800;margin-top:8px">Tổng chọn thêm: ' + fmtVND(exTotal) + (exLH.length ? ' (+ giá liên hệ: ' + exLH.join(', ') + ')' : '') + '</div>';
+  } else box.innerHTML = '';
+  var grand = document.getElementById('pkggrand');
+  if(ex.length){ grand.style.display = ''; grand.textContent = 'Tổng báo giá (combo + chọn thêm): ' + fmtVND(total + exTotal); }
+  else grand.style.display = 'none';
+  document.getElementById('btnreset').style.display = (has || ex.length) ? '' : 'none';
   return total;
 }
-function pcResetPkg(){ localStorage.removeItem('pc_swap_' + PKG_MUC); location.reload(); }
+function pcResetPkg(){ localStorage.removeItem('pc_swap_' + PKG_MUC); localStorage.removeItem('pc_extra_' + PKG_MUC); location.reload(); }
 function pcPrintQuote(){
-  var total = pcApplySwaps();
-  var lienHeQ = PKG_CUR.filter(function(sl){ return sl.gia == null; }).map(function(sl){ return sl.ma; });
-  var rows = PKG_CUR.map(function(sl, i){ return '<tr><td>' + (i + 1) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + '</td><td class="n">' + fmtVND(sl.gia) + '</td></tr>'; }).join('');
+  var comboTotal = pcApplySwaps();
+  var sw = {}; try{ sw = JSON.parse(localStorage.getItem('pc_swap_' + PKG_MUC) || '{}'); }catch(e){}
+  var ex = pcExtras();
+  var customized = Object.keys(sw).length > 0 || ex.length > 0;
+  var exTotal = 0;
+  ex.forEach(function(x){ if(x.gia != null) exTotal += x.gia * (x.qty || 1); });
+  var lienHeQ = PKG_CUR.concat(ex).filter(function(sl){ return sl.gia == null; }).map(function(sl){ return sl.ma; });
+  function cardImg(i){ var c = document.querySelector('.grid .card[data-slot="' + i + '"] img'); return c ? c.src : ''; }
+  var imgCell = function(src){ return src ? '<img src="' + src + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
+  var rows = PKG_CUR.map(function(sl, i){ return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(cardImg(i)) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + (sw[i] ? '<br><i>(đã thay mã theo lựa chọn)</i>' : '') + '</td><td class="n">' + fmtVND(sl.gia) + '</td></tr>'; }).join('');
   var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
-  document.getElementById('quote').innerHTML =
+  var qcode = 'BG-' + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_MUC;
+  var title = customized ? 'BÁO GIÁ THIẾT BỊ VỆ SINH TOTO THEO LỰA CHỌN CỦA QUÝ KHÁCH' : 'BÁO GIÁ COMBO THIẾT BỊ VỆ SINH TOTO';
+  var sub = customized ? ('Điều chỉnh từ Gói ' + PKG_MUC + ' triệu — ' + PKG_TEN) : ('Gói ' + PKG_MUC + ' triệu — ' + PKG_TEN + ' (nguyên bản)');
+  var html =
     '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SHOWROOM NỘI THẤT PHÚ CƯỜNG</div>' +
     '<div>Đại lý TOTO chính hãng — Hotline: 0912 056 534</div></div>' +
-    '<h1 style="text-align:center;margin-top:16px">BÁO GIÁ COMBO THIẾT BỊ VỆ SINH TOTO</h1>' +
-    '<div>Gói: <b>' + PKG_MUC + ' triệu — ' + PKG_TEN + '</b> &nbsp;|&nbsp; Ngày báo giá: ' + ds + '</div>' +
-    '<table><tr><th style="width:36px">STT</th><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th class="n" style="width:140px">Giá niêm yết</th></tr>' + rows +
-    '<tr><td colspan="3" class="tot">TỔNG GIÁ TRỊ COMBO</td><td class="n tot">' + fmtVND(total) + '</td></tr></table>' +
-    (lienHeQ.length ? '<p style="font-size:12px;margin-top:10px">Lưu ý: ' + lienHeQ.join(', ') + ' chưa có giá niêm yết — tổng trên chưa gồm giá các mã này, liên hệ showroom để được báo giá.</p>' : '') +
-    '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 để chốt combo và nhận ưu đãi hiện hành.</p>' +
+    '<h1 style="text-align:center;margin-top:16px">' + title + '</h1>' +
+    '<div>' + sub + ' &nbsp;|&nbsp; Mã báo giá: <b>' + qcode + '</b> &nbsp;|&nbsp; Ngày báo giá: ' + ds + '</div>' +
+    '<h3 style="margin:14px 0 4px">I. Sản phẩm trong combo</h3>' +
+    '<table><tr><th style="width:36px">STT</th><th style="width:76px">Hình ảnh</th><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th class="n" style="width:130px">Giá niêm yết</th></tr>' + rows +
+    '<tr><td colspan="4" class="tot">Tổng combo</td><td class="n tot">' + fmtVND(comboTotal) + '</td></tr></table>';
+  if(ex.length){
+    var erows = ex.map(function(x, i){ var lt = x.gia == null ? 'Giá liên hệ' : fmtVND(x.gia * (x.qty || 1));
+      return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(x.imgsrc || '') + '</td><td>' + x.ma + '</td><td>' + (x.ten || '') + '</td><td class="n">' + (x.qty || 1) + '</td><td class="n">' + fmtVND(x.gia) + '</td><td class="n">' + lt + '</td></tr>'; }).join('');
+    html += '<h3 style="margin:14px 0 4px">II. Sản phẩm chọn thêm ngoài combo</h3>' +
+      '<table><tr><th style="width:36px">STT</th><th style="width:76px">Hình ảnh</th><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th class="n" style="width:44px">SL</th><th class="n" style="width:120px">Đơn giá</th><th class="n" style="width:120px">Thành tiền</th></tr>' + erows +
+      '<tr><td colspan="6" class="tot">Tổng chọn thêm</td><td class="n tot">' + fmtVND(exTotal) + '</td></tr></table>';
+  }
+  html += '<p style="font-size:16px;font-weight:800;margin-top:14px">TỔNG GIÁ TRỊ BÁO GIÁ: ' + fmtVND(comboTotal + exTotal) + '</p>' +
+    (lienHeQ.length ? '<p style="font-size:12px;margin-top:6px">Lưu ý: ' + lienHeQ.join(', ') + ' chưa có giá niêm yết — tổng trên chưa gồm giá các mã này, liên hệ showroom để được báo giá.</p>' : '') +
+    '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 và đọc mã báo giá để chốt đúng bản này.</p>' +
     '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>';
+  document.getElementById('quote').innerHTML = html;
   window.print();
 }
 pcApplySwaps();
@@ -129,30 +175,41 @@ pcApplySwaps();
 (function(){
   var pick=null; try{ pick=JSON.parse(localStorage.getItem('pc_pick')||'null'); }catch(e){}
   if(!pick) return;
+  var isAdd = pick.mode==='add';
   var bar=document.createElement('div'); bar.id='pickbar';
-  bar.innerHTML='<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+  bar.innerHTML= isAdd
+    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
+    : '<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
   document.body.insertBefore(bar, document.body.firstChild);
   window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
   window.pcChoose=function(d){
-    var all={}; try{ all=JSON.parse(localStorage.getItem('pc_swap_'+pick.pkg)||'{}'); }catch(e){}
-    all[pick.slot]=d; localStorage.setItem('pc_swap_'+pick.pkg, JSON.stringify(all));
+    if(pick.mode==='add'){
+      var ex=[]; try{ ex=JSON.parse(localStorage.getItem('pc_extra_'+pick.pkg)||'[]'); }catch(e){}
+      var found=null; ex.forEach(function(x){ if(x.ma===d.ma) found=x; });
+      if(found) found.qty=(found.qty||1)+1; else { d.qty=1; ex.push(d); }
+      localStorage.setItem('pc_extra_'+pick.pkg, JSON.stringify(ex));
+    } else {
+      var all={}; try{ all=JSON.parse(localStorage.getItem('pc_swap_'+pick.pkg)||'{}'); }catch(e){}
+      all[pick.slot]=d; localStorage.setItem('pc_swap_'+pick.pkg, JSON.stringify(all));
+    }
     localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret;
   };
   document.querySelectorAll('.card').forEach(function(c){
     var code=c.querySelector('.code'), nm=c.querySelector('.nm'), img=c.querySelector('img');
     if(!code) return;
     var href=c.getAttribute('href')||''; var dir=href.split('/').pop().replace('.html','');
-    var b=document.createElement('button'); b.className='pickbtn'; b.textContent='✓ Chọn mã này cho gói';
+    var b=document.createElement('button'); b.className='pickbtn'; b.textContent= isAdd ? '✓ Thêm vào báo giá' : '✓ Chọn mã này cho gói';
     b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation();
       pcChoose({ma:code.textContent.trim(), ten:nm?nm.textContent.trim():'', gia:c.dataset.price?parseInt(c.dataset.price):null,
-        dir:dir, img:img?img.getAttribute('src').split('/').pop():''}); });
+        dir:dir, img:img?img.getAttribute('src').split('/').pop():'', imgsrc:img?img.src:''}); });
     c.appendChild(b);
   });
   if(window.PROD){
     var h1=document.querySelector('.layout h1');
     if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
-      b2.textContent='✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
-      b2.addEventListener('click', function(){ pcChoose(window.PROD); });
+      b2.textContent= isAdd ? '✓ Thêm vào báo giá Gói '+pick.pkg+' triệu' : '✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
+      b2.addEventListener('click', function(){ var d=Object.assign({}, window.PROD);
+        var mi=document.getElementById('mainimg'); d.imgsrc= mi?mi.src:''; pcChoose(d); });
       h1.parentNode.insertBefore(b2, h1.nextSibling); }
   }
 })();
