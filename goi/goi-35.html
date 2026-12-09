@@ -117,6 +117,8 @@ function pcApplySwaps(){
     box.innerHTML = '<h3 style="margin:16px 0 4px">Sản phẩm chọn thêm ngoài combo</h3>' + rowsHtml +
       '<div style="font-weight:800;margin-top:8px">Tổng chọn thêm: ' + fmtVND(exTotal) + (exLH.length ? ' (+ giá liên hệ: ' + exLH.join(', ') + ')' : '') + '</div>';
   } else box.innerHTML = '';
+  PKG_CUR.forEach(function(sl, i){ var ci = document.querySelector('.grid .card[data-slot="' + i + '"] img'); if(ci && ci.src){ var pi = new Image(); pi.src = ci.src.replace('sz=w1600', 'sz=w400'); } });
+  ex.forEach(function(x){ if(x.imgsrc){ var pi2 = new Image(); pi2.src = x.imgsrc.replace('sz=w1600', 'sz=w400'); } });
   var grand = document.getElementById('pkggrand');
   if(ex.length){ grand.style.display = ''; grand.textContent = 'Tổng báo giá (combo + chọn thêm): ' + fmtVND(total + exTotal); }
   else grand.style.display = 'none';
@@ -133,7 +135,7 @@ function pcPrintQuote(){
   ex.forEach(function(x){ if(x.gia != null) exTotal += x.gia * (x.qty || 1); });
   var lienHeQ = PKG_CUR.concat(ex).filter(function(sl){ return sl.gia == null; }).map(function(sl){ return sl.ma; });
   function cardImg(i){ var c = document.querySelector('.grid .card[data-slot="' + i + '"] img'); return c ? c.src : ''; }
-  var imgCell = function(src){ return src ? '<img src="' + src + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
+  var imgCell = function(src){ return src ? '<img src="' + src.replace('sz=w1600', 'sz=w400') + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
   var rows = PKG_CUR.map(function(sl, i){ return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(cardImg(i)) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + (sw[i] ? '<br><i>(đã thay mã theo lựa chọn)</i>' : '') + '</td><td class="n">' + fmtVND(sl.gia) + '</td></tr>'; }).join('');
   var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
   var qcode = 'BG-' + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_MUC;
@@ -159,7 +161,11 @@ function pcPrintQuote(){
     '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 và đọc mã báo giá để chốt đúng bản này.</p>' +
     '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>';
   document.getElementById('quote').innerHTML = html;
-  window.print();
+  var qimgs = document.querySelectorAll('#quote img'), pending = [];
+  qimgs.forEach(function(im){ if(!im.complete){ pending.push(new Promise(function(res){ im.onload = im.onerror = res; })); } });
+  if(pending.length){
+    Promise.race([Promise.all(pending), new Promise(function(r){ setTimeout(r, 3500); })]).then(function(){ window.print(); });
+  } else window.print();
 }
 pcApplySwaps();
 </script></div>
