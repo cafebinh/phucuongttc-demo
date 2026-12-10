@@ -11,8 +11,8 @@ a{color:var(--ink)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 header.main{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(10,30,63,.06)}
 .hwrap{max-width:1240px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;line-height:1.2}
-.brand span{color:var(--gold)}.brand small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:1.6px;margin-top:3px}
+.brand{font-size:clamp(17px,4.4vw,25px);font-weight:800;letter-spacing:-.01em;color:var(--ink);text-decoration:none;line-height:1.15;white-space:nowrap}
+.brand span{color:var(--gold)}
 .search{flex:1;min-width:240px;position:relative}
 .search form{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
 .search input{flex:1;border:0;padding:11px 18px;font-size:var(--t-b);font-family:inherit;outline:none}
@@ -157,8 +157,8 @@ footer a:hover{color:#ffd968}
 #quotebar{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(10,30,63,.35)}
 #quotebar:hover{background:var(--ink-2)}
 .qpanel{border:1px solid #e3e7ee;border-radius:12px;padding:16px 18px;margin-top:18px;background:#fbfbfc}
-.qpanel label{display:block;margin:8px 0;font-size:var(--t-b)}
-.qpanel input[type=text],.qpanel input[type=tel]{width:100%;padding:10px 12px;border:1px solid #d5dde9;border-radius:8px;margin-top:4px;font-size:var(--t-b)}
+.qpanel label{display:block;margin:10px 0;font-size:var(--t-b);font-weight:600;color:var(--ink)}.qpanel .tplrow{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 2px}.qpanel .tplrow label{display:inline-flex;align-items:center;gap:7px;margin:4px 0;cursor:pointer}.qpanel .tplrow input{width:18px;height:18px;accent-color:var(--ink)}.qpanel .req{color:var(--red);font-weight:800}
+.qpanel input[type=text],.qpanel input[type=tel]{width:100%;padding:13px 14px;border:1.5px solid #b9c4d6;border-radius:10px;margin-top:5px;font-size:16px;font-family:inherit;background:#fff;box-sizing:border-box}.qpanel input[type=text]:focus,.qpanel input[type=tel]:focus{border-color:var(--ink);outline:2px solid rgba(10,30,63,.18);outline-offset:1px}
 .qtotal{font-size:20px;font-weight:800;color:#b00020;margin-top:12px}
 .qtyin{width:54px;padding:5px 6px;border:1px solid #d5dde9;border-radius:7px;text-align:center;font-size:var(--t-b)}
 .prow .qty{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:4px}
