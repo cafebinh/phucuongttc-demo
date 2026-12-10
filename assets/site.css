@@ -109,6 +109,8 @@ footer a:hover{color:#ffd968}
 .pkgtrack-wrap::-webkit-scrollbar{display:none}
 .pkgtrack-wrap.dragging{cursor:grabbing}
 .pkgtrack-wrap.dragging a{pointer-events:none}
+.pkg h3 a{color:inherit;text-decoration:none}
+.pkg h3 a:hover{text-decoration:underline}
 .pkgtrack{display:flex;width:max-content}
 .pkgset{display:flex;gap:16px;padding-right:16px}
 }
