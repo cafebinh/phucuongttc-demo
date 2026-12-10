@@ -55,7 +55,7 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div id="dl_err" style="color:#b00020;display:none;font-weight:700">Vui lòng nhập số điện thoại liên hệ để xuất báo giá theo mẫu đại lý.</div>
 </div>
 <div class="pkgbtns"><button class="btnprint" onclick="pcPrintQuotePage()">Xuất báo giá (PDF)</button>
-<button class="btnreset" onclick="pcClearQuote()">Xóa toàn bộ báo giá</button></div>
+<button class="btnreset" onclick="pcClearQuote(this)">Xóa toàn bộ báo giá</button></div>
 </div>
 </div>
 <div id="quote"></div>
@@ -67,7 +67,10 @@ function pcSaveQuote(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); if
 function pcQty(i, d){ var q = pcQuote(); if(!q[i]) return; q[i].qty = Math.max(1, (q[i].qty||1) + d); pcSaveQuote(q); pcRenderQuote(); }
 function pcQtySet(i, v){ var q = pcQuote(); if(!q[i]) return; var n = parseInt(v); q[i].qty = (n && n > 0) ? n : 1; pcSaveQuote(q); pcRenderQuote(); }
 function pcRemoveItem(i){ var q = pcQuote(); q.splice(i, 1); pcSaveQuote(q); pcRenderQuote(); }
-function pcClearQuote(){ if(!pcQuote().length) return; if(confirm('Xóa toàn bộ sản phẩm trong báo giá?')){ pcSaveQuote([]); pcRenderQuote(); } }
+function pcClearQuote(btn){ if(!pcQuote().length) return;
+  if(btn && btn.dataset.arm){ pcSaveQuote([]); pcRenderQuote(); return; }
+  if(btn){ btn.dataset.arm = '1'; btn.textContent = 'Bấm lần nữa để xác nhận xóa';
+    setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.arm; btn.textContent = 'Xóa toàn bộ báo giá'; } }, 3000); } }
 function pcRenderQuote(){
   var q = pcQuote(), box = document.getElementById('qlist'), emp = document.getElementById('qempty');
   var panel = document.getElementById('qpanel');
