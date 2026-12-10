@@ -49,11 +49,23 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="prow" data-slot="0"><div><span class="pc">MS625CDW23#XW</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</span><a class="btnswap" href="../danh-muc/ban-cau-washlet.html" onclick="pcStartPick(0)">Thay mã</a></div><div style="text-align:right"><div class="pp">52.144.000 ₫</div><div class="qty"><button onclick="pcQtyRow(0,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq0" type="number" min="1" value="1" onchange="pcQtySet(0,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(0,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="1"><div><span class="pc">LHT300CR#W</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Chậu chân lửng</span><a class="btnswap" href="../danh-muc/chau-chan-dai-lung.html" onclick="pcStartPick(1)">Thay mã</a></div><div style="text-align:right"><div class="pp">1.846.000 ₫</div><div class="qty"><button onclick="pcQtyRow(1,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq1" type="number" min="1" value="1" onchange="pcQtySet(1,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(1,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="2"><div><span class="pc">TVLM102NSR</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Vòi chậu gật gù nóng lạnh NEW STANDARD</span><a class="btnswap" href="../danh-muc/voi-sen.html" onclick="pcStartPick(2)">Thay mã</a></div><div style="text-align:right"><div class="pp">2.268.000 ₫</div><div class="qty"><button onclick="pcQtyRow(2,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq2" type="number" min="1" value="1" onchange="pcQtySet(2,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(2,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="3"><div><span class="pc">TBW12400V</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ</span><a class="btnswap" href="../danh-muc/sen-cay.html" onclick="pcStartPick(3)">Thay mã</a></div><div style="text-align:right"><div class="pp">14.500.000 ₫</div><div class="qty"><button onclick="pcQtyRow(3,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq3" type="number" min="1" value="1" onchange="pcQtySet(3,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(3,1)" aria-label="Tăng">+</button></div></div></div>
 <div id="pkgextra"></div>
 <div class="total" id="pkggrand" style="display:none;font-size:19px;font-weight:800;color:#b00020;margin-top:10px"></div>
+<div class="qpanel" style="margin-top:14px">
+<h3 style="margin:0 0 6px">Mẫu in báo giá combo</h3>
+<label><input type="radio" name="qtpl" value="pc" checked> Mẫu Phú Cường — có thông tin showroom Phú Cường</label>
+<label><input type="radio" name="qtpl" value="dl"> Mẫu đại lý — không có thông tin Phú Cường, dành cho đại lý gửi khách của mình</label>
+<div id="dlrform" style="display:none">
+<label>Tên đại lý (không bắt buộc)<input id="dl_ten" type="text" placeholder="VD: Đại lý Thiết bị vệ sinh Minh Anh"></label>
+<label>Địa chỉ đại lý (không bắt buộc)<input id="dl_dc" type="text" placeholder="VD: 123 Đường ABC, TP. Hưng Yên"></label>
+<label>Số điện thoại liên hệ (bắt buộc)<input id="dl_sdt" type="tel" placeholder="VD: 0912 345 678"></label>
+<div id="dl_err" style="color:#b00020;display:none;font-weight:700">Vui lòng nhập số điện thoại liên hệ để xuất báo giá theo mẫu đại lý.</div>
+<div style="font-size:12.5px;color:#66707f;margin-top:6px">Thông tin đại lý được nhớ trên máy này và dùng chung với trang Tạo báo giá — nhập một lần là dùng cho cả hai nơi. Mẹo in sạch: trên Chrome, bản in tự ẩn dòng tiêu đề và địa chỉ web của trình duyệt; nếu vẫn thấy hai dòng đó, bỏ tick "Đầu trang và chân trang" (Headers and footers) trong cửa sổ in.</div>
+</div>
+</div>
 <div class="pkgbtns"><button class="btnprint" onclick="pcPrintQuote()">In báo giá combo (PDF)</button>
 <a class="btnadd" href="../tim-kiem.html" onclick="pcStartAdd()">＋ Thêm sản phẩm ngoài combo</a>
 <button class="btnreset" id="btnreset" style="display:none" onclick="pcResetPkg()">Đặt lại từ đầu</button>
 <a class="btn" href="tel:0912056534">Alo tư vấn gói 70 — 0912 056 534</a></div>
-<p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn tại showroom. Báo giá in ra dùng để gửi chốt combo với showroom.</p></div></div>
+<p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn khi chốt đơn. In mẫu Phú Cường để chốt combo với showroom, hoặc mẫu đại lý để đại lý gửi khách của mình.</p></div></div>
 <h2>Từng sản phẩm trong gói — xem chi tiết</h2>
 <p class="sub">Bấm vào từng món để xem thông số, bản vẽ và tài liệu của món đó.</p>
 <div class="grid"><a class="card" data-slot="0" href="../san-pham/MS625CDW23-XW.html"><img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW23#XW" loading="lazy"><div class="bd"><div class="code">MS625CDW23#XW</div><div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div><div class="price">52.144.000 ₫</div></div></a><a class="card" data-slot="1" href="../san-pham/LHT300CR-W.html"><img src="https://drive.google.com/thumbnail?id=1gsUaVwDuxb0dKFkcl0gbCQKk5cNuCjo1&sz=w1600" alt="LHT300CR#W" loading="lazy"><div class="bd"><div class="code">LHT300CR#W</div><div class="nm">Chậu chân lửng</div><div class="price">1.846.000 ₫</div></div></a><a class="card" data-slot="2" href="../san-pham/TVLM102NSR.html"><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" alt="TVLM102NSR" loading="lazy"><div class="bd"><div class="code">TVLM102NSR</div><div class="nm">Vòi chậu gật gù nóng lạnh NEW STANDARD</div><div class="price">2.268.000 ₫</div></div></a><a class="card" data-slot="3" href="../san-pham/TBW12400V.html"><img src="https://drive.google.com/thumbnail?id=1fWERjMka5LQKjO1fOLZKj1E2NGxg6c-e&sz=w1600" alt="TBW12400V" loading="lazy"><div class="bd"><div class="code">TBW12400V</div><div class="nm">Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ</div><div class="price">14.500.000 ₫</div></div></a></div>
@@ -131,7 +143,17 @@ function pcApplySwaps(){
   return total;
 }
 function pcResetPkg(){ localStorage.removeItem('pc_swap_' + PKG_MUC); localStorage.removeItem('pc_extra_' + PKG_MUC); localStorage.removeItem('pc_qty_' + PKG_MUC); location.reload(); }
+function pcDealer(){ try{ return JSON.parse(localStorage.getItem('pc_dealer')||'{}'); }catch(e){ return {}; } }
+function pcSaveDealer(){ var d = { ten: document.getElementById('dl_ten').value.trim(), dc: document.getElementById('dl_dc').value.trim(), sdt: document.getElementById('dl_sdt').value.trim() }; localStorage.setItem('pc_dealer', JSON.stringify(d)); return d; }
+function pcTplChange(){
+  var dl = document.querySelector('input[name=qtpl]:checked').value === 'dl';
+  document.getElementById('dlrform').style.display = dl ? '' : 'none';
+}
 function pcPrintQuote(){
+  var tpl = document.querySelector('input[name=qtpl]:checked').value;
+  var d = pcSaveDealer();
+  if(tpl === 'dl' && !d.sdt){ document.getElementById('dl_err').style.display = ''; document.getElementById('dl_sdt').focus(); return; }
+  document.getElementById('dl_err').style.display = 'none';
   var comboTotal = pcApplySwaps();
   var sw = {}; try{ sw = JSON.parse(localStorage.getItem('pc_swap_' + PKG_MUC) || '{}'); }catch(e){}
   var ex = pcExtras();
@@ -143,12 +165,14 @@ function pcPrintQuote(){
   var imgCell = function(src){ return src ? '<img src="' + src.replace('sz=w1600', 'sz=w400') + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
   var rows = PKG_CUR.map(function(sl, i){ var qn = pcQtyOf(i); var lt = sl.gia == null ? 'Giá liên hệ' : fmtVND(sl.gia * qn); return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(cardImg(i)) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + (sw[i] ? '<br><i>(đã thay mã theo lựa chọn)</i>' : '') + '</td><td class="n">' + qn + '</td><td class="n">' + fmtVND(sl.gia) + '</td><td class="n">' + lt + '</td></tr>'; }).join('');
   var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
-  var qcode = 'BG-' + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_MUC;
+  var qcode = (tpl === 'dl' ? 'BGDL-' : 'BG-') + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_MUC;
   var title = customized ? 'BÁO GIÁ THIẾT BỊ VỆ SINH TOTO THEO LỰA CHỌN CỦA QUÝ KHÁCH' : 'BÁO GIÁ COMBO THIẾT BỊ VỆ SINH TOTO';
   var sub = customized ? ('Điều chỉnh từ Gói ' + PKG_MUC + ' triệu — ' + PKG_TEN) : ('Gói ' + PKG_MUC + ' triệu — ' + PKG_TEN + ' (nguyên bản)');
-  var html =
-    '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SHOWROOM NỘI THẤT PHÚ CƯỜNG</div>' +
-    '<div>Đại lý TOTO chính hãng — Hotline: 0912 056 534</div></div>' +
+  var headHtml = tpl === 'dl'
+    ? '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px">' + (d.ten ? '<div style="font-size:22px;font-weight:800;color:#0a1e3f">' + d.ten + '</div>' : '') + (d.dc ? '<div>' + d.dc + '</div>' : '') + '<div>Điện thoại: <b>' + d.sdt + '</b></div></div>'
+    : '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SHOWROOM NỘI THẤT PHÚ CƯỜNG</div>' +
+      '<div>Đại lý TOTO chính hãng — Hotline: 0912 056 534</div></div>';
+  var html = headHtml +
     '<h1 style="text-align:center;margin-top:16px">' + title + '</h1>' +
     '<div>' + sub + ' &nbsp;|&nbsp; Mã báo giá: <b>' + qcode + '</b> &nbsp;|&nbsp; Ngày báo giá: ' + ds + '</div>' +
     '<h3 style="margin:14px 0 4px">I. Sản phẩm trong combo</h3>' +
@@ -162,9 +186,12 @@ function pcPrintQuote(){
       '<tr><td colspan="6" class="tot">Tổng chọn thêm</td><td class="n tot">' + fmtVND(exTotal) + '</td></tr></table>';
   }
   html += '<p style="font-size:16px;font-weight:800;margin-top:14px">TỔNG GIÁ TRỊ BÁO GIÁ: ' + fmtVND(comboTotal + exTotal) + '</p>' +
-    (lienHeQ.length ? '<p style="font-size:12px;margin-top:6px">Lưu ý: ' + lienHeQ.join(', ') + ' chưa có giá niêm yết — tổng trên chưa gồm giá các mã này, liên hệ showroom để được báo giá.</p>' : '') +
-    '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 và đọc mã báo giá để chốt đúng bản này.</p>' +
-    '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>';
+    (lienHeQ.length ? '<p style="font-size:12px;margin-top:6px">Lưu ý: ' + lienHeQ.join(', ') + ' chưa có giá niêm yết — tổng trên chưa gồm giá các mã này, ' + (tpl === 'dl' ? 'liên hệ để được báo giá.' : 'liên hệ showroom để được báo giá.') + '</p>' : '') +
+    (tpl === 'dl'
+      ? '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo thỏa thuận giữa hai bên. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ số điện thoại trên và đọc mã báo giá để chốt đúng bản này.</p>' +
+        '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">ĐƠN VỊ BÁO GIÁ<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>'
+      : '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 và đọc mã báo giá để chốt đúng bản này.</p>' +
+        '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>');
   document.getElementById('quote').innerHTML = html;
   var oldTitle = document.title;
   if(tpl === 'dl'){ document.title = 'Báo giá thiết bị vệ sinh TOTO'; }
@@ -177,6 +204,14 @@ function pcPrintQuote(){
     Promise.race([Promise.all(pending), new Promise(function(r){ setTimeout(r, 3500); })]).then(function(){ window.print(); });
   } else window.print();
 }
+(function(){
+  var d = pcDealer();
+  if(d.ten) document.getElementById('dl_ten').value = d.ten;
+  if(d.dc) document.getElementById('dl_dc').value = d.dc;
+  if(d.sdt) document.getElementById('dl_sdt').value = d.sdt;
+  ['dl_ten','dl_dc','dl_sdt'].forEach(function(id){ document.getElementById(id).addEventListener('input', pcSaveDealer); });
+  document.querySelectorAll('input[name=qtpl]').forEach(function(r){ r.addEventListener('change', pcTplChange); });
+})();
 pcApplySwaps();
 </script></div>
 
