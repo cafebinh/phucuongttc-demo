@@ -128,7 +128,8 @@ function pcApplySwaps(){
   var grand = document.getElementById('pkggrand');
   if(ex.length){ grand.style.display = ''; grand.textContent = 'Tổng báo giá (combo + chọn thêm): ' + fmtVND(total + exTotal); }
   else grand.style.display = 'none';
-  document.getElementById('btnreset').style.display = (has || ex.length) ? '' : 'none';
+  var anyQty = PKG_CUR.some(function(_s, i){ return pcQtyOf(i) !== 1; });
+  document.getElementById('btnreset').style.display = (has || ex.length || anyQty) ? '' : 'none';
   return total;
 }
 function pcResetPkg(){ localStorage.removeItem('pc_swap_' + PKG_MUC); localStorage.removeItem('pc_extra_' + PKG_MUC); localStorage.removeItem('pc_qty_' + PKG_MUC); location.reload(); }
