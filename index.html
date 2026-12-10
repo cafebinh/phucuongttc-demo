@@ -40,22 +40,26 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 })();
 </script>
 <div class="wrap">
-<div class="hero"><div class="htext"><h1>TOTO chính hãng tại <span>Phú Cường</span></h1>
-<p>Showroom phân phối TOTO chính thức tại Hưng Yên. Tra cứu toàn bộ danh mục TOTO Việt Nam theo mã và tên sản phẩm, xem mẫu thật tại showroom, giá niêm yết công khai.</p>
-<div class="search"><form action="tim-kiem.html" method="get">
-<input name="q" type="text" placeholder="Nhập mã hoặc tên sản phẩm… (vd: TCF76311GAA, WASHLET)">
-<button type="submit">Tìm kiếm</button></form></div>
-<p class="fact"><b>981</b> sản phẩm trong danh mục &nbsp;·&nbsp; <b>Hơn 30 năm</b> kinh nghiệm Phú Cường &nbsp;·&nbsp; <b>Chính hãng</b>, giá niêm yết công khai</p></div>
-<div class="hshow" id="hshow"><a class="hslide on" href="san-pham/TCF76311GAA-NW1.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1"><span class="hcap"><b>TCF76311GAA#NW1</b> — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương · 66.508.000 ₫</span></a><a class="hslide" href="san-pham/CS900KVT.html"><img src="https://drive.google.com/thumbnail?id=1JwGUwR6w3vfVMPg93YmjQ5wPScTYsocq&sz=w1600" alt="CS900KVT"><span class="hcap"><b>CS900KVT</b> — CS900KVT/T53P100VR · 256.785.000 ₫</span></a><a class="hslide" href="san-pham/CS302DW18-W.html"><img src="https://drive.google.com/thumbnail?id=1RfZFj19wx-VODGsUjYoamY8GwxPqBsjg&sz=w1600" alt="CS302DW18#W"><span class="hcap"><b>CS302DW18#W</b> — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET · 12.999.000 ₫</span></a><a class="hslide" href="san-pham/FBY1756PTGE.html"><img src="https://drive.google.com/thumbnail?id=130-os_8MUwnUIJO5TokjAu2tVo6i9Ga3&sz=w1600" alt="FBY1756PTGE"><span class="hcap"><b>FBY1756PTGE</b> — FBY1756PTGE · 201.312.000 ₫</span></a><a class="hslide" href="san-pham/TBS02302V.html"><img src="https://drive.google.com/thumbnail?id=1-vPN3ZTrhBW_PxhqZ3I2fG5ucYoKPEJf&sz=w1600" alt="TBS02302V"><span class="hcap"><b>TBS02302V</b> — Bộ sen cây nóng lạnh — Thân sen cây 8% · 3.947.000 ₫</span></a><div class="hdots"><button data-i="0" class="on" aria-label="Ảnh 1"></button><button data-i="1" class="" aria-label="Ảnh 2"></button><button data-i="2" class="" aria-label="Ảnh 3"></button><button data-i="3" class="" aria-label="Ảnh 4"></button><button data-i="4" class="" aria-label="Ảnh 5"></button></div></div></div>
+<h1 class="sr-only">TOTO chính hãng tại Phú Cường — Showroom thiết bị vệ sinh tại Hưng Yên</h1>
+<div class="bshow" id="bshow"><a class="bslide on" href="https://www.facebook.com/share/p/1F2zqLPCXy/" target="_blank" rel="noopener"><img src="assets/banners/banner-boc-tham.jpg" alt="Chương trình bốc thăm trúng thưởng TOTO tại Phú Cường"></a><a class="bslide" href="https://www.facebook.com/share/p/19xjpmb7Rz/" target="_blank" rel="noopener"><img src="assets/banners/banner-mega-sale.jpg" alt="TOTO Mega Sale — khuyến mại cuối năm"></a><a class="bslide" href="https://www.facebook.com/share/p/1EEwrdMzb2/" target="_blank" rel="noopener"><img src="assets/banners/banner-doi-nap.jpg" alt="Thu nắp cũ, đổi nắp mới TOTO"></a><button class="bnav prev" type="button" aria-label="Banner trước">‹</button><button class="bnav next" type="button" aria-label="Banner sau">›</button><div class="bdots"><button data-i="0" class="on" aria-label="Banner 1"></button><button data-i="1" class="" aria-label="Banner 2"></button><button data-i="2" class="" aria-label="Banner 3"></button></div></div>
 <script>
-(function(){ var slides=document.querySelectorAll('.hslide'), dots=document.querySelectorAll('.hdots button'); if(slides.length<2) return;
+(function(){ var slides=document.querySelectorAll('.bslide'), dots=document.querySelectorAll('.bdots button'); if(slides.length<2) return;
 var i=0, timer=null;
 function go(n){ slides[i].classList.remove('on'); if(dots[i])dots[i].classList.remove('on'); i=(n+slides.length)%slides.length; slides[i].classList.add('on'); if(dots[i])dots[i].classList.add('on'); }
 function play(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; if(timer)clearInterval(timer); timer=setInterval(function(){ go(i+1); },3000); }
-dots.forEach(function(dn){ dn.addEventListener('click',function(ev){ ev.preventDefault(); if(timer)clearInterval(timer); go(parseInt(dn.dataset.i)); play(); }); });
-var hw=document.getElementById('hshow'); if(hw){ hw.addEventListener('mouseenter',function(){ if(timer)clearInterval(timer); }); hw.addEventListener('mouseleave',play); }
+function restart(){ if(timer)clearInterval(timer); play(); }
+dots.forEach(function(dn){ dn.addEventListener('click',function(){ go(parseInt(dn.dataset.i)); restart(); }); });
+var bw=document.getElementById('bshow');
+if(bw){ var pv=bw.querySelector('.bnav.prev'), nx=bw.querySelector('.bnav.next');
+if(pv)pv.addEventListener('click',function(){ go(i-1); restart(); });
+if(nx)nx.addEventListener('click',function(){ go(i+1); restart(); });
+bw.addEventListener('mouseenter',function(){ if(timer)clearInterval(timer); }); bw.addEventListener('mouseleave',play); }
 play(); })();
 </script>
+<div class="infobar"><div class="search"><form action="tim-kiem.html" method="get">
+<input name="q" type="text" placeholder="Nhập mã hoặc tên sản phẩm… (vd: TCF76311GAA, WASHLET)">
+<button type="submit">Tìm kiếm</button></form></div>
+<p class="fact"><b>981</b> sản phẩm trong danh mục &nbsp;·&nbsp; <b>Hơn 30 năm</b> kinh nghiệm Phú Cường &nbsp;·&nbsp; <b>Chính hãng</b>, giá niêm yết theo hãng</p></div>
 <div class="pkgband"><div class="pkgband-head">
 <h2>Gói thiết bị vệ sinh theo ngân sách</h2>
 <a href="goi-ngan-sach.html">Xem tất cả 19 gói →</a></div>
