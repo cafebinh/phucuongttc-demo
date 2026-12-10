@@ -2,7 +2,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Gói 65 triệu — Thông minh 1 khối | TOTO Phú Cường</title>
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
-<div class="topbar"><div>Showroom TOTO chính hãng — 748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên</div><div>Hotline: <b>0912 056 534</b></div></div>
 <header class="main"><div class="hwrap">
 <a class="brand" href="../index.html">SHOWROOM NỘI THẤT <span>PHÚ CƯỜNG</span><small>SIÊU THỊ NỘI THẤT — TOTO CHÍNH HÃNG</small></a>
 <div class="search"><form action="../tim-kiem.html" method="get">
@@ -19,7 +18,6 @@
 <a class="nl" href="../danh-muc/ban-cau-washlet.html">Bàn cầu WASHLET</a>
 <a class="nl" href="../danh-muc/ban-cau-treo-tuong-neorest.html">NEOREST</a>
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
-<a class="nl" href="../tim-kiem.html">Tìm kiếm</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
 <script>
@@ -168,6 +166,11 @@ function pcPrintQuote(){
     '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 và đọc mã báo giá để chốt đúng bản này.</p>' +
     '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>';
   document.getElementById('quote').innerHTML = html;
+  var oldTitle = document.title;
+  if(tpl === 'dl'){ document.title = 'Báo giá thiết bị vệ sinh TOTO'; }
+  var restoreTitle = function(){ document.title = oldTitle; };
+  window.addEventListener('afterprint', restoreTitle, { once: true });
+  setTimeout(restoreTitle, 60000);
   var qimgs = document.querySelectorAll('#quote img'), pending = [];
   qimgs.forEach(function(im){ if(!im.complete){ pending.push(new Promise(function(res){ im.onload = im.onerror = res; })); } });
   if(pending.length){

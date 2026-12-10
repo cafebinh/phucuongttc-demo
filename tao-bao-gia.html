@@ -2,7 +2,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Tạo báo giá thiết bị vệ sinh TOTO | Phú Cường</title>
 <link rel="stylesheet" href="assets/site.css"></head><body>
 
-<div class="topbar"><div>Showroom TOTO chính hãng — 748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên</div><div>Hotline: <b>0912 056 534</b></div></div>
 <header class="main"><div class="hwrap">
 <a class="brand" href="index.html">SHOWROOM NỘI THẤT <span>PHÚ CƯỜNG</span><small>SIÊU THỊ NỘI THẤT — TOTO CHÍNH HÃNG</small></a>
 <div class="search"><form action="tim-kiem.html" method="get">
@@ -19,7 +18,6 @@
 <a class="nl" href="danh-muc/ban-cau-washlet.html">Bàn cầu WASHLET</a>
 <a class="nl" href="danh-muc/ban-cau-treo-tuong-neorest.html">NEOREST</a>
 <a class="nl" href="danh-muc/nap-cau.html">Nắp cầu</a>
-<a class="nl" href="tim-kiem.html">Tìm kiếm</a>
 <a class="nl" href="tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
 <script>
@@ -53,6 +51,7 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <label>Địa chỉ đại lý (không bắt buộc)<input id="dl_dc" type="text" placeholder="VD: 123 Đường ABC, TP. Hưng Yên"></label>
 <label>Số điện thoại liên hệ (bắt buộc)<input id="dl_sdt" type="tel" placeholder="VD: 0912 345 678"></label>
 <div id="dl_err" style="color:#b00020;display:none;font-weight:700">Vui lòng nhập số điện thoại liên hệ để xuất báo giá theo mẫu đại lý.</div>
+<div style="font-size:12.5px;color:#66707f;margin-top:6px">Mẹo in sạch: trên Chrome, bản in tự ẩn dòng tiêu đề và địa chỉ web của trình duyệt; nếu vẫn thấy hai dòng đó, bỏ tick "Đầu trang và chân trang" (Headers and footers) trong cửa sổ in.</div>
 </div>
 <div class="pkgbtns"><button class="btnprint" onclick="pcPrintQuotePage()">Xuất báo giá (PDF)</button>
 <button class="btnreset" onclick="pcClearQuote(this)">Xóa toàn bộ báo giá</button></div>
@@ -126,6 +125,11 @@ function pcPrintQuotePage(){
       '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>';
   }
   document.getElementById('quote').innerHTML = html;
+  var oldTitle = document.title;
+  if(tpl === 'dl'){ document.title = 'Báo giá thiết bị vệ sinh TOTO'; }
+  var restoreTitle = function(){ document.title = oldTitle; };
+  window.addEventListener('afterprint', restoreTitle, { once: true });
+  setTimeout(restoreTitle, 60000);
   var qimgs = document.querySelectorAll('#quote img'), pending = [];
   qimgs.forEach(function(im){ if(!im.complete){ pending.push(new Promise(function(res){ im.onload = im.onerror = res; })); } });
   if(pending.length){ Promise.race([Promise.all(pending), new Promise(function(r){ setTimeout(r, 3500); })]).then(function(){ window.print(); }); }
