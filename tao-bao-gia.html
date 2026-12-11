@@ -51,6 +51,8 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div id="qi_result"></div>
 </div>
 <div id="qlist"></div>
+<div class="pkgbtns" style="margin:14px 0"><button type="button" onclick="pcAddSearch()" style="padding:11px 22px;border-radius:999px;border:1.5px solid #0a1e3f;background:#fff;color:#0a1e3f;font-weight:800;font-size:16px;cursor:pointer">＋ Thêm sản phẩm khác vào báo giá</button></div>
+<div id="qadd"></div>
 <div id="qempty" class="qpanel">Báo giá đang trống. <a href="tim-kiem.html">Tìm sản phẩm</a> hoặc mở <a href="index.html">trang chủ</a> để chọn sản phẩm đưa vào báo giá.</div>
 <div class="qpanel" id="qpanel">
 <h3 style="margin:0 0 6px">Mẫu in báo giá</h3>
@@ -359,6 +361,41 @@ function pcFixChoose(code){
     }
   }
   PC_FIX = null;
+}
+function pcAddSearch(){
+  var box = document.getElementById('qadd');
+  if(box.innerHTML){ box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="qpanel"><h4 style="margin:0 0 6px">Thêm sản phẩm vào báo giá</h4>'
+    + '<input id="qa_q" type="text" placeholder="Gõ mã hoặc tên sản phẩm…" '
+    + 'style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccd3de;border-radius:10px;font:inherit" oninput="pcAddResults()">'
+    + '<div id="qa_res" style="margin-top:8px"><p class="sub">Gõ ít nhất 2 ký tự của mã hoặc tên sản phẩm, hoặc <a href="tim-kiem.html">mở trang tìm kiếm</a> / <a href="index.html">duyệt danh mục</a> rồi bấm + Thêm vào báo giá ở từng sản phẩm.</p></div></div>';
+  var inp = document.getElementById('qa_q'); if(inp) inp.focus();
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function pcAddResults(){
+  var box = document.getElementById('qa_res'); if(!box) return;
+  var kw = (document.getElementById('qa_q').value || '').trim();
+  if(kw.length < 2){ box.innerHTML = '<p class="sub">Gõ ít nhất 2 ký tự của mã hoặc tên sản phẩm.</p>'; return; }
+  var norm = pcNormCode(kw), kwN = (typeof pcNorm === 'function') ? pcNorm(kw) : kw.toLowerCase();
+  var list = pcCatMap().list.filter(function(x){
+    return pcNormCode(x.c).indexOf(norm) >= 0 || ((typeof pcNorm === 'function') ? pcNorm(x.n || '') : (x.n || '').toLowerCase()).indexOf(kwN) >= 0;
+  }).slice(0, 8);
+  if(!list.length){ box.innerHTML = '<p class="sub">Không thấy sản phẩm nào khớp. Quý khách thử gõ ngắn hơn.</p>'; return; }
+  box.innerHTML = list.map(function(x){
+    return '<div class="extrarow">' + (x.i ? '<img src="' + x.i + '" alt="">' : '')
+      + '<div class="ex"><b>' + x.c + '</b> — ' + (x.n || '') + '<br><span style="color:#b00020;font-weight:700">' + fmtVND(x.p) + '</span></div>'
+      + '<button type="button" onclick="pcAddChoose(this,\'' + x.c.replace(/'/g, '') + '\')" style="padding:8px 16px;border-radius:999px;border:0;background:#0a1e3f;color:#ffd968;font-weight:800;cursor:pointer">＋ Thêm</button></div>';
+  }).join('');
+}
+function pcAddChoose(btn, code){
+  var hit = pcCatMap().map[pcNormCode(code)];
+  if(!hit) return;
+  var q = pcQuote(), f = null;
+  q.forEach(function(x){ if(x.ma === hit.c) f = x; });
+  if(f) f.qty = (f.qty || 1) + 1;
+  else q.push({ ma: hit.c, ten: hit.n, gia: hit.p, dir: hit.d, imgsrc: hit.i || '', qty: 1 });
+  pcSaveQuote(q); pcRenderQuote();
+  if(btn){ var old = btn.textContent; btn.textContent = '✓ Đã thêm'; setTimeout(function(){ btn.textContent = old; }, 1200); }
 }
 function pcImportRead(){
   var text = document.getElementById('qi_text').value || '';
