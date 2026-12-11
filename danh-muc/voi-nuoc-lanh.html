@@ -94,8 +94,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   var isAdd = pick.mode==='add';
   var bar=document.createElement('div'); bar.id='pickbar';
   bar.innerHTML= isAdd
-    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
-    : '<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
+    : '<span>Đang chọn mã thay thế cho <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
   document.body.insertBefore(bar, document.body.firstChild);
   window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
   window.pcChoose=function(d){
@@ -123,7 +123,7 @@ document.getElementById('fprice').addEventListener('input',applyF);
   if(window.PROD){
     var h1=document.querySelector('.layout h1');
     if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
-      b2.textContent= isAdd ? '✓ Thêm vào báo giá Gói '+pick.pkg+' triệu' : '✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
+      b2.textContent= isAdd ? '✓ Thêm vào báo giá '+(pick.ten||('Gói '+pick.pkg+' triệu')) : '✓ Chọn mã này cho '+(pick.ten||('Gói '+pick.pkg+' triệu'));
       b2.addEventListener('click', function(){ var d=Object.assign({}, window.PROD);
         var mi=document.getElementById('mainimg'); d.imgsrc= mi?mi.src:''; pcChoose(d); });
       h1.parentNode.insertBefore(b2, h1.nextSibling); }

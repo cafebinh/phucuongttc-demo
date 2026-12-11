@@ -38,7 +38,7 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
 })();
 </script>
-<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../goi-ngan-sach.html">Gói ngân sách</a> &gt; Gói 80 triệu</nav><div class="wrap"><div id="pkgmain-wrap"><div class="layout"><div><div class="galwrap"><div class="gmain">
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../goi-ngan-sach.html">Gói ngân sách</a> &gt; Gói 80 triệu — G5A nhiệt độ</nav><div class="wrap"><div id="pkgmain-wrap"><div class="layout"><div><div class="galwrap"><div class="gmain">
 <img class="main" id="pkgmain" src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1">
 <button class="galnav prev" onclick="pkgStep(-1)" aria-label="Ảnh trước">‹</button>
 <button class="galnav next" onclick="pkgStep(1)" aria-label="Ảnh sau">›</button>
@@ -73,12 +73,12 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div id="quote"></div>
 
 <script>
-var PKG_MUC = 80, PKG_TEN = "G5A nhiệt độ", PKG_SLOTS = [{"ma": "TCF76311GAA#NW1", "ten": "Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp", "gia": 66508000, "cat": "ban-cau-washlet", "dir": "TCF76311GAA-NW1", "img": "img/anh-01.png"}, {"ma": "LT300C#W", "ten": "Chậu treo tường", "gia": 952000, "cat": "chau-treo-tuong", "dir": "LT300C-W", "img": "img/anh-01.jpg"}, {"ma": "TVLM102NSR", "ten": "Vòi chậu gật gù nóng lạnh NEW STANDARD", "gia": 2268000, "cat": "voi-sen", "dir": "TVLM102NSR", "img": "img/anh-01.png"}, {"ma": "TBW11440V", "ten": "Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ", "gia": 12800000, "cat": "sen-cay", "dir": "TBW11440V", "img": "img/anh-01.jpg"}];
+var PKG_MUC = "80", PKG_TEN = "G5A nhiệt độ", PKG_SLOTS = [{"ma": "TCF76311GAA#NW1", "ten": "Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp", "gia": 66508000, "cat": "ban-cau-washlet", "dir": "TCF76311GAA-NW1", "img": "img/anh-01.png"}, {"ma": "LT300C#W", "ten": "Chậu treo tường", "gia": 952000, "cat": "chau-treo-tuong", "dir": "LT300C-W", "img": "img/anh-01.jpg"}, {"ma": "TVLM102NSR", "ten": "Vòi chậu gật gù nóng lạnh NEW STANDARD", "gia": 2268000, "cat": "voi-sen", "dir": "TVLM102NSR", "img": "img/anh-01.png"}, {"ma": "TBW11440V", "ten": "Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ", "gia": 12800000, "cat": "sen-cay", "dir": "TBW11440V", "img": "img/anh-01.jpg"}], PKG_FILE = "goi-80.html", PKG_CODE = "80", PKG_TIEU_DE = "Gói 80 triệu — G5A nhiệt độ";
 var PKG_CUR = PKG_SLOTS.map(function(x){ return Object.assign({}, x); });
 var PKG_I = 0;
 function fmtVND(n){ return n == null ? 'Giá liên hệ' : n.toLocaleString('vi-VN') + ' ₫'; }
-function pcStartPick(i){ localStorage.setItem('pc_pick', JSON.stringify({pkg: PKG_MUC, slot: i, ret: '/goi/goi-' + PKG_MUC + '.html'})); }
-function pcStartAdd(){ localStorage.setItem('pc_pick', JSON.stringify({mode: 'add', pkg: PKG_MUC, ret: '/goi/goi-' + PKG_MUC + '.html'})); }
+function pcStartPick(i){ localStorage.setItem('pc_pick', JSON.stringify({pkg: PKG_MUC, ten: PKG_TIEU_DE, slot: i, ret: '/goi/' + PKG_FILE})); }
+function pcStartAdd(){ localStorage.setItem('pc_pick', JSON.stringify({mode: 'add', pkg: PKG_MUC, ten: PKG_TIEU_DE, ret: '/goi/' + PKG_FILE})); }
 function pcQtys(){ try{ return JSON.parse(localStorage.getItem('pc_qty_' + PKG_MUC) || '{}'); }catch(e){ return {}; } }
 function pcQtyOf(i){ var n = parseInt(pcQtys()[i]); return (n && n > 0) ? n : 1; }
 function pcQtySet(i, v){ var qt = pcQtys(); var n = parseInt(v); qt[i] = (n && n > 0) ? n : 1; localStorage.setItem('pc_qty_' + PKG_MUC, JSON.stringify(qt)); pcApplySwaps(); }
@@ -165,9 +165,9 @@ function pcPrintQuote(){
   var imgCell = function(src){ return src ? '<img src="' + src.replace('sz=w1600', 'sz=w400') + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
   var rows = PKG_CUR.map(function(sl, i){ var qn = pcQtyOf(i); var lt = sl.gia == null ? 'Giá liên hệ' : fmtVND(sl.gia * qn); return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(cardImg(i)) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + (sw[i] ? '<br><i>(đã thay mã theo lựa chọn)</i>' : '') + '</td><td class="n">' + qn + '</td><td class="n">' + fmtVND(sl.gia) + '</td><td class="n">' + lt + '</td></tr>'; }).join('');
   var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
-  var qcode = (tpl === 'dl' ? 'BGDL-' : 'BG-') + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_MUC;
+  var qcode = (tpl === 'dl' ? 'BGDL-' : 'BG-') + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_CODE;
   var title = customized ? 'BÁO GIÁ THIẾT BỊ VỆ SINH TOTO THEO LỰA CHỌN CỦA QUÝ KHÁCH' : 'BÁO GIÁ COMBO THIẾT BỊ VỆ SINH TOTO';
-  var sub = customized ? ('Điều chỉnh từ Gói ' + PKG_MUC + ' triệu — ' + PKG_TEN) : ('Gói ' + PKG_MUC + ' triệu — ' + PKG_TEN + ' (nguyên bản)');
+  var sub = customized ? ('Điều chỉnh từ ' + PKG_TIEU_DE) : (PKG_TIEU_DE + ' (nguyên bản)');
   var headHtml = tpl === 'dl'
     ? '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px">' + (d.ten ? '<div style="font-size:22px;font-weight:800;color:#0a1e3f">' + d.ten + '</div>' : '') + (d.dc ? '<div>' + d.dc + '</div>' : '') + '<div>Điện thoại: <b>' + d.sdt + '</b></div></div>'
     : '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SIÊU THỊ NỘI THẤT PHÚ CƯỜNG</div>' +
@@ -229,8 +229,8 @@ pcApplySwaps();
   var isAdd = pick.mode==='add';
   var bar=document.createElement('div'); bar.id='pickbar';
   bar.innerHTML= isAdd
-    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
-    : '<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
+    : '<span>Đang chọn mã thay thế cho <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
   document.body.insertBefore(bar, document.body.firstChild);
   window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
   window.pcChoose=function(d){
@@ -258,7 +258,7 @@ pcApplySwaps();
   if(window.PROD){
     var h1=document.querySelector('.layout h1');
     if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
-      b2.textContent= isAdd ? '✓ Thêm vào báo giá Gói '+pick.pkg+' triệu' : '✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
+      b2.textContent= isAdd ? '✓ Thêm vào báo giá '+(pick.ten||('Gói '+pick.pkg+' triệu')) : '✓ Chọn mã này cho '+(pick.ten||('Gói '+pick.pkg+' triệu'));
       b2.addEventListener('click', function(){ var d=Object.assign({}, window.PROD);
         var mi=document.getElementById('mainimg'); d.imgsrc= mi?mi.src:''; pcChoose(d); });
       h1.parentNode.insertBefore(b2, h1.nextSibling); }

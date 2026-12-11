@@ -177,7 +177,10 @@ play(); })();
 <div class="bd"><div class="t">Gói 100 triệu — Đỉnh cao</div>
 <div class="total">99.909.000 ₫</div>
 <div class="items">Bộ G5A · Sen cây nhiệt độ dòng G</div></div></a></div>
-</div></div></div><div class="cpanel" id="cp-sen-am-tuong"><div class="cempty"><b>Combo sen âm tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div><div class="cpanel" id="cp-voi-am-tuong"><div class="cempty"><b>Combo vòi âm tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div><div class="cpanel" id="cp-ban-cau-treo-tuong"><div class="cempty"><b>Combo bàn cầu treo tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div></div>
+</div></div></div><div class="cpanel" id="cp-sen-am-tuong"><div class="pkgtrack-wrap" style="cursor:default"><div class="pkgtrack"><div class="pkgset"><a class="mcard" href="goi/combo-sen-am-tuong-01.html"><img src="https://drive.google.com/thumbnail?id=1PJ_dkq-x56RQNvlCN7nxAyhoPHt7u02C&sz=w1600" alt="TBW07003A" loading="lazy">
+<div class="bd"><div class="t">Combo sen âm tường điều chỉnh nhiệt độ</div>
+<div class="total">46.713.000 ₫</div>
+<div class="items">Bát sen gắn tường · Van nhiệt độ âm tường · Vòi xả bồn</div></div></a></div></div></div></div><div class="cpanel" id="cp-voi-am-tuong"><div class="cempty"><b>Combo vòi âm tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div><div class="cpanel" id="cp-ban-cau-treo-tuong"><div class="cempty"><b>Combo bàn cầu treo tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div></div>
 <script>
 (function(){ var wrap=document.querySelector('.pkgtrack-wrap'); if(!wrap) return; var track=wrap.querySelector('.pkgtrack');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -288,8 +291,8 @@ tabs.forEach(function(t){ t.addEventListener('click',function(){
   var isAdd = pick.mode==='add';
   var bar=document.createElement('div'); bar.id='pickbar';
   bar.innerHTML= isAdd
-    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
-    : '<span>Đang chọn mã thay thế cho <b>Gói '+pick.pkg+' triệu</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
+    : '<span>Đang chọn mã thay thế cho <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
   document.body.insertBefore(bar, document.body.firstChild);
   window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
   window.pcChoose=function(d){
@@ -317,7 +320,7 @@ tabs.forEach(function(t){ t.addEventListener('click',function(){
   if(window.PROD){
     var h1=document.querySelector('.layout h1');
     if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
-      b2.textContent= isAdd ? '✓ Thêm vào báo giá Gói '+pick.pkg+' triệu' : '✓ Chọn mã này cho Gói '+pick.pkg+' triệu';
+      b2.textContent= isAdd ? '✓ Thêm vào báo giá '+(pick.ten||('Gói '+pick.pkg+' triệu')) : '✓ Chọn mã này cho '+(pick.ten||('Gói '+pick.pkg+' triệu'));
       b2.addEventListener('click', function(){ var d=Object.assign({}, window.PROD);
         var mi=document.getElementById('mainimg'); d.imgsrc= mi?mi.src:''; pcChoose(d); });
       h1.parentNode.insertBefore(b2, h1.nextSibling); }

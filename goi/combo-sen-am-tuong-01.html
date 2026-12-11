@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Combo sen âm tường điều chỉnh nhiệt độ | TOTO Phú Cường</title>
+<link rel="stylesheet" href="../assets/site.css"></head><body>
+
+<header class="main"><div class="hwrap">
+<a class="brand" href="../index.html">SIÊU THỊ NỘI THẤT <span>PHÚ CƯỜNG</span></a>
+<div class="search"><form action="../tim-kiem.html" method="get">
+<input id="q" name="q" type="text" placeholder="Tìm theo tên hoặc mã sản phẩm… (vd: WASHLET, MS636)" autocomplete="off">
+<button type="submit">Tìm kiếm</button></form><div class="suggest" id="suggest"></div></div>
+<a class="hotbtn" href="tel:0912056534">Gọi 0912 056 534</a>
+</div></header>
+<nav class="main"><button class="burger" onclick="document.getElementById('nwrap').classList.toggle('open')">☰ Menu</button>
+<div class="nwrap" id="nwrap">
+<a class="nl" href="../index.html">Trang chủ</a>
+<a class="nl" href="../goi-ngan-sach.html">Gói ngân sách</a>
+<div class="hasmega"><a class="nl" href="javascript:void(0)" onclick="this.parentNode.classList.toggle('open')">Danh mục sản phẩm ▾</a>
+<div class="mega"><div><h4>Bàn cầu &amp; Nắp rửa</h4><a href="../danh-muc/ban-cau-washlet.html">Bàn cầu nắp rửa WASHLET <span class="cnt">(112)</span></a><a href="../danh-muc/ban-cau-mot-khoi.html">Bàn cầu một khối nắp đóng êm <span class="cnt">(20)</span></a><a href="../danh-muc/ban-cau-hai-khoi.html">Bàn cầu hai khối nắp đóng êm <span class="cnt">(17)</span></a><a href="../danh-muc/ban-cau-eco-washer.html">Bàn cầu nắp rửa ECO-WASHER <span class="cnt">(40)</span></a><a href="../danh-muc/ban-cau-treo-tuong-neorest.html">Bàn cầu treo tường - NEOREST <span class="cnt">(52)</span></a><a href="../danh-muc/nap-cau.html">Nắp cầu <span class="cnt">(18)</span></a></div><div><h4>Chậu rửa</h4><a href="../danh-muc/chau-tren-ban.html">Chậu đặt trên bàn <span class="cnt">(116)</span></a><a href="../danh-muc/chau-am-ban.html">Chậu đặt âm bàn <span class="cnt">(5)</span></a><a href="../danh-muc/chau-ban-am-ban.html">Chậu bán âm bàn <span class="cnt">(2)</span></a><a href="../danh-muc/chau-treo-tuong.html">Chậu treo tường <span class="cnt">(4)</span></a><a href="../danh-muc/chau-chan-dai-lung.html">Chậu chân dài, chân lửng <span class="cnt">(7)</span></a></div><div><h4>Vòi &amp; Sen</h4><a href="../danh-muc/voi-sen.html">Vòi, sen <span class="cnt">(175)</span></a><a href="../danh-muc/sen-cay.html">Sen cây <span class="cnt">(36)</span></a><a href="../danh-muc/bat-sen.html">Bát sen <span class="cnt">(14)</span></a><a href="../danh-muc/voi-cam-ung.html">Vòi cảm ứng <span class="cnt">(9)</span></a><a href="../danh-muc/voi-bep.html">Vòi bếp <span class="cnt">(5)</span></a><a href="../danh-muc/voi-nuoc-lanh.html">Vòi nước lạnh <span class="cnt">(3)</span></a></div><div><h4>Thiết bị khác</h4><a href="../danh-muc/tieu-nam.html">Tiểu nam <span class="cnt">(18)</span></a><a href="../danh-muc/van-tieu-nam.html">Van tiểu nam <span class="cnt">(11)</span></a><a href="../danh-muc/bon-tam.html">Bồn tắm <span class="cnt">(74)</span></a><a href="../danh-muc/guong.html">Gương phòng tắm <span class="cnt">(6)</span></a><a href="../danh-muc/may-say-tay.html">Máy sấy tay <span class="cnt">(7)</span></a><a href="../danh-muc/phu-kien-theo-bo.html">Phụ kiện theo bộ <span class="cnt">(41)</span></a><a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm <span class="cnt">(47)</span></a></div></div></div>
+<a class="nl" href="../danh-muc/ban-cau-washlet.html">Bàn cầu WASHLET</a>
+<a class="nl" href="../danh-muc/ban-cau-treo-tuong-neorest.html">NEOREST</a>
+<a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
+<a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
+</div></nav>
+<script src="../assets/search-index.js"></script>
+<script>
+var PC_PREFIX="../";
+function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+(function(){
+  var inp=document.getElementById('q'), box=document.getElementById('suggest');
+  if(!inp||!box) return;
+  inp.addEventListener('input',function(){
+    var q=pcNorm(inp.value).trim();
+    if(q.length<2){box.style.display='none';return;}
+    var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
+    if(!hit.length){box.style.display='none';return;}
+    box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
+    box.style.display='block';
+  });
+  document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+})();
+</script>
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../goi-ngan-sach.html">Gói ngân sách</a> &gt; Combo sen âm tường điều chỉnh nhiệt độ</nav><div class="wrap"><div id="pkgmain-wrap"><div class="layout"><div><div class="galwrap"><div class="gmain">
+<img class="main" id="pkgmain" src="https://drive.google.com/thumbnail?id=1PJ_dkq-x56RQNvlCN7nxAyhoPHt7u02C&sz=w1600" alt="TBW07003A">
+<button class="galnav prev" onclick="pkgStep(-1)" aria-label="Ảnh trước">‹</button>
+<button class="galnav next" onclick="pkgStep(1)" aria-label="Ảnh sau">›</button>
+<div class="gcap" id="pkgcap">Ảnh: TBW07003A — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.</div>
+</div><div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1PJ_dkq-x56RQNvlCN7nxAyhoPHt7u02C&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,0)" class="on"><img src="https://drive.google.com/thumbnail?id=1BsdYI8cm57cR7_4ptWq07AzzXtReqyrD&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,1)" class=""><img src="https://drive.google.com/thumbnail?id=1fLJIoNb2wNRzMzCJOAnsAMGd1oHLLxAf&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,2)" class=""><img src="https://drive.google.com/thumbnail?id=1zQ7IL1dVBpWKwBUadCK0YVyGeerSI8ha&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,3)" class=""><img src="https://drive.google.com/thumbnail?id=1gxO5DblwHwpDb5wf7gf2KBB_S8S2kvyx&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,4)" class=""><img src="https://drive.google.com/thumbnail?id=1xBZpqH_sDyJk-HjIjmwEGQvhmTNYky7m&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,5)" class=""><img src="https://drive.google.com/thumbnail?id=1vfEf7wW4sw_ZfQmvp89JPegp_K78j3vY&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,6)" class=""><img src="https://drive.google.com/thumbnail?id=1_1gU_wQ7cwUqZVJhLYPG0TAC-KPbAoDv&sz=w1600" data-cap="TBW07003A" data-slot="0" onclick="pkgShow(this,7)" class=""><img src="https://drive.google.com/thumbnail?id=1k7-1WUj3sTxqfd3GWzjDtMPcUntuO7iz&sz=w1600" data-cap="TBW07009A" data-slot="1" onclick="pkgShow(this,8)" class=""><img src="https://drive.google.com/thumbnail?id=1meQU0W5YZGOGTg-iggDaoI8SAK62BoKO&sz=w1600" data-cap="TBV02102B" data-slot="2" onclick="pkgShow(this,9)" class=""><img src="https://drive.google.com/thumbnail?id=1lAyqW_RcqcPWgimplDwnjk6AAGE_X_qW&sz=w1600" data-cap="TBV02401B" data-slot="4" onclick="pkgShow(this,10)" class=""><img src="https://drive.google.com/thumbnail?id=1b3SoeIkLy2QzvtoJt3O0-s57JuUWKNSU&sz=w1600" data-cap="TBN01001B" data-slot="5" onclick="pkgShow(this,11)" class=""></div></div></div><div class="pkginfo"><h1 style="margin-top:0">Combo sen âm tường điều chỉnh nhiệt độ</h1>
+<p class="sub">Bộ sen âm tường đầy đủ: bát sen gắn tường, van chuyển hướng và van điều chỉnh nhiệt độ âm tường, gác sen và vòi xả bồn — lắp đặt gọn trong tường, phòng tắm thoáng và sang.</p>
+<div class="total" id="pkgtotal" style="font-size:24px;font-weight:800;color:#b00020;margin:12px 0 4px">Tổng gói: 46.713.000 ₫</div>
+<p class="sub" style="margin:0 0 8px">Combo gồm 8 mã sản phẩm — bấm <b>Thay mã</b> ở từng món để mở đúng danh mục và chọn mã khác, tổng gói tự cập nhật:</p>
+<div class="prow" data-slot="0"><div><span class="pc">TBW07003A</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Bát sen gắn tường dòng G dáng tròn 1 chế độ, mặt kim loại</span><a class="btnswap" href="../danh-muc/voi-sen.html" onclick="pcStartPick(0)">Thay mã</a></div><div style="text-align:right"><div class="pp">13.402.000 ₫</div><div class="qty"><button onclick="pcQtyRow(0,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq0" type="number" min="1" value="1" onchange="pcQtySet(0,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(0,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="1"><div><span class="pc">TBW07009A</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Bát sen mạ TOTO</span><a class="btnswap" href="../danh-muc/bat-sen.html" onclick="pcStartPick(1)">Thay mã</a></div><div style="text-align:right"><div class="pp">1.885.000 ₫</div><div class="qty"><button onclick="pcQtyRow(1,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq1" type="number" min="1" value="1" onchange="pcQtySet(1,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(1,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="2"><div><span class="pc">TBV02102B</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Van chuyển hướng</span><a class="btnswap" href="../danh-muc/phu-kien-phong-tam.html" onclick="pcStartPick(2)">Thay mã</a></div><div style="text-align:right"><div class="pp">6.666.000 ₫</div><div class="qty"><button onclick="pcQtyRow(2,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq2" type="number" min="1" value="1" onchange="pcQtySet(2,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(2,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="3"><div><span class="pc">TBN01101B</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Phụ kiện âm tường cho van chuyển hướng (3 đường nước ra) kèm van dừng TOTO</span><a class="btnswap" href="../tim-kiem.html?q=TBN01101B" onclick="pcStartPick(3)">Thay mã</a></div><div style="text-align:right"><div class="pp">4.526.000 ₫</div><div class="qty"><button onclick="pcQtyRow(3,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq3" type="number" min="1" value="1" onchange="pcQtySet(3,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(3,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="4"><div><span class="pc">TBV02401B</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Van điều chỉnh nhiệt độ</span><a class="btnswap" href="../danh-muc/phu-kien-phong-tam.html" onclick="pcStartPick(4)">Thay mã</a></div><div style="text-align:right"><div class="pp">12.970.000 ₫</div><div class="qty"><button onclick="pcQtyRow(4,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq4" type="number" min="1" value="1" onchange="pcQtySet(4,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(4,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="5"><div><span class="pc">TBN01001B</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Phụ kiện âm tường cho van điều chỉnh nhiệt độ kèm van dừng TOTO</span><a class="btnswap" href="../danh-muc/phu-kien-phong-tam.html" onclick="pcStartPick(5)">Thay mã</a></div><div style="text-align:right"><div class="pp">2.484.000 ₫</div><div class="qty"><button onclick="pcQtyRow(5,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq5" type="number" min="1" value="1" onchange="pcQtySet(5,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(5,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="6"><div><span class="pc">TBW08010A</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Gác sen kèm cút nối tường</span><a class="btnswap" href="../danh-muc/voi-sen.html" onclick="pcStartPick(6)">Thay mã</a></div><div style="text-align:right"><div class="pp">2.070.000 ₫</div><div class="qty"><button onclick="pcQtyRow(6,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq6" type="number" min="1" value="1" onchange="pcQtySet(6,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(6,1)" aria-label="Tăng">+</button></div></div></div><div class="prow" data-slot="7"><div><span class="pc">TBG02001B</span><span class="swaptag" style="display:none">đã thay mã</span><span class="pn">Vòi xả bồn GR</span><a class="btnswap" href="../danh-muc/voi-sen.html" onclick="pcStartPick(7)">Thay mã</a></div><div style="text-align:right"><div class="pp">2.710.000 ₫</div><div class="qty"><button onclick="pcQtyRow(7,-1)" aria-label="Giảm">−</button><input class="qtyin" id="pq7" type="number" min="1" value="1" onchange="pcQtySet(7,this.value)" aria-label="Số lượng"><button onclick="pcQtyRow(7,1)" aria-label="Tăng">+</button></div></div></div>
+<div id="pkgextra"></div>
+<div class="total" id="pkggrand" style="display:none;font-size:19px;font-weight:800;color:#b00020;margin-top:10px"></div>
+<div class="qpanel" style="margin-top:14px">
+<h3 style="margin:0 0 6px">Mẫu in báo giá combo</h3>
+<div class="tplrow"><label><input type="radio" name="qtpl" value="pc" checked> Mẫu in Phú Cường</label><label><input type="radio" name="qtpl" value="dl"> Mẫu in Đại lý</label></div>
+<div id="dlrform" style="display:none">
+<label>Tên đại lý<input id="dl_ten" type="text" placeholder="VD: Đại lý Thiết bị vệ sinh Minh Anh"></label>
+<label>Địa chỉ<input id="dl_dc" type="text" placeholder="VD: 123 Đường ABC, TP. Hưng Yên"></label>
+<label>Số điện thoại <span class="req">*</span><input id="dl_sdt" type="tel" placeholder="VD: 0912 345 678"></label>
+<div id="dl_err" style="color:#b00020;display:none;font-weight:700">Vui lòng nhập số điện thoại.</div>
+<div style="font-size:12.5px;color:#66707f;margin-top:6px">Thông tin đại lý được nhớ trên máy này, dùng chung cho in combo và tạo báo giá.</div>
+</div>
+</div>
+<div class="pkgbtns"><button class="btnprint" onclick="pcPrintQuote()">In báo giá combo (PDF)</button>
+<a class="btnadd" href="../tim-kiem.html" onclick="pcStartAdd()">＋ Thêm sản phẩm ngoài combo</a>
+<button class="btnreset" id="btnreset" style="display:none" onclick="pcResetPkg()">Đặt lại từ đầu</button>
+<a class="btn" href="tel:0912056534">Alo tư vấn gói None — 0912 056 534</a></div>
+<p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn khi chốt đơn. In mẫu Phú Cường để chốt combo với showroom, hoặc mẫu đại lý để đại lý gửi khách của mình.</p></div></div>
+<h2>Từng sản phẩm trong gói — xem chi tiết</h2>
+<p class="sub">Bấm vào từng món để xem thông số, bản vẽ và tài liệu của món đó.</p>
+<div class="grid"><a class="card" data-slot="0" href="../san-pham/TBW07003A.html"><img src="https://drive.google.com/thumbnail?id=1PJ_dkq-x56RQNvlCN7nxAyhoPHt7u02C&sz=w1600" alt="TBW07003A" loading="lazy"><div class="bd"><div class="code">TBW07003A</div><div class="nm">Bát sen gắn tường dòng G dáng tròn 1 chế độ, mặt kim loại</div><div class="price">13.402.000 ₫</div></div></a><a class="card" data-slot="1" href="../san-pham/TBW07009A.html"><img src="https://drive.google.com/thumbnail?id=1k7-1WUj3sTxqfd3GWzjDtMPcUntuO7iz&sz=w1600" alt="TBW07009A" loading="lazy"><div class="bd"><div class="code">TBW07009A</div><div class="nm">Bát sen mạ TOTO</div><div class="price">1.885.000 ₫</div></div></a><a class="card" data-slot="2" href="../san-pham/TBV02102B.html"><img src="https://drive.google.com/thumbnail?id=1meQU0W5YZGOGTg-iggDaoI8SAK62BoKO&sz=w1600" alt="TBV02102B" loading="lazy"><div class="bd"><div class="code">TBV02102B</div><div class="nm">Van chuyển hướng</div><div class="price">6.666.000 ₫</div></div></a><a class="card" data-slot="3" href="../tim-kiem.html?q=TBN01101B"><div class="bd"><div class="code">TBN01101B</div><div class="nm">Phụ kiện âm tường cho van chuyển hướng (3 đường nước ra) kèm van dừng TOTO</div><div class="price">4.526.000 ₫</div></div></a><a class="card" data-slot="4" href="../san-pham/TBV02401B.html"><img src="https://drive.google.com/thumbnail?id=1lAyqW_RcqcPWgimplDwnjk6AAGE_X_qW&sz=w1600" alt="TBV02401B" loading="lazy"><div class="bd"><div class="code">TBV02401B</div><div class="nm">Van điều chỉnh nhiệt độ</div><div class="price">12.970.000 ₫</div></div></a><a class="card" data-slot="5" href="../san-pham/TBN01001B.html"><img src="https://drive.google.com/thumbnail?id=1b3SoeIkLy2QzvtoJt3O0-s57JuUWKNSU&sz=w1600" alt="TBN01001B" loading="lazy"><div class="bd"><div class="code">TBN01001B</div><div class="nm">Phụ kiện âm tường cho van điều chỉnh nhiệt độ kèm van dừng TOTO</div><div class="price">2.484.000 ₫</div></div></a><a class="card" data-slot="6" href="../san-pham/TBW08010A.html"><img src="https://drive.google.com/thumbnail?id=114tpFe6hwQzd6Pol5gUg4u6pxW4tRYdq&sz=w1600" alt="TBW08010A" loading="lazy"><div class="bd"><div class="code">TBW08010A</div><div class="nm">Gác sen kèm cút nối tường</div><div class="price">2.070.000 ₫</div></div></a><a class="card" data-slot="7" href="../san-pham/TBG02001B.html"><img src="https://drive.google.com/thumbnail?id=168FQP0ykMyN6vxTtjb8qdG_mhsg4lEQ_&sz=w1600" alt="TBG02001B" loading="lazy"><div class="bd"><div class="code">TBG02001B</div><div class="nm">Vòi xả bồn GR</div><div class="price">2.710.000 ₫</div></div></a></div>
+<p class="src"><a href="../goi-ngan-sach.html">Xem tất cả các gói theo ngân sách</a></p></div>
+<div id="quote"></div>
+
+<script>
+var PKG_MUC = "sen-am-tuong-01", PKG_TEN = "Sen âm tường nhiệt độ", PKG_SLOTS = [{"ma": "TBW07003A", "ten": "Bát sen gắn tường dòng G dáng tròn 1 chế độ, mặt kim loại", "gia": 13402000, "cat": "voi-sen", "dir": "TBW07003A", "img": "img/anh-01.jpg"}, {"ma": "TBW07009A", "ten": "Bát sen mạ TOTO", "gia": 1885000, "cat": "bat-sen", "dir": "TBW07009A", "img": "img/anh-01.jpg"}, {"ma": "TBV02102B", "ten": "Van chuyển hướng", "gia": 6666000, "cat": "phu-kien-phong-tam", "dir": "TBV02102B", "img": "img/anh-01.jpg"}, {"ma": "TBN01101B", "ten": "Phụ kiện âm tường cho van chuyển hướng (3 đường nước ra) kèm van dừng TOTO", "gia": 4526000, "cat": "", "dir": "", "img": ""}, {"ma": "TBV02401B", "ten": "Van điều chỉnh nhiệt độ", "gia": 12970000, "cat": "phu-kien-phong-tam", "dir": "TBV02401B", "img": "img/anh-01.jpg"}, {"ma": "TBN01001B", "ten": "Phụ kiện âm tường cho van điều chỉnh nhiệt độ kèm van dừng TOTO", "gia": 2484000, "cat": "phu-kien-phong-tam", "dir": "TBN01001B", "img": "img/anh-01.jpg"}, {"ma": "TBW08010A", "ten": "Gác sen kèm cút nối tường", "gia": 2070000, "cat": "voi-sen", "dir": "TBW08010A", "img": "img/anh-01.jpg"}, {"ma": "TBG02001B", "ten": "Vòi xả bồn GR", "gia": 2710000, "cat": "voi-sen", "dir": "TBG02001B", "img": "img/anh-01.jpg"}], PKG_FILE = "combo-sen-am-tuong-01.html", PKG_CODE = "SAT01", PKG_TIEU_DE = "Combo sen âm tường điều chỉnh nhiệt độ";
+var PKG_CUR = PKG_SLOTS.map(function(x){ return Object.assign({}, x); });
+var PKG_I = 0;
+function fmtVND(n){ return n == null ? 'Giá liên hệ' : n.toLocaleString('vi-VN') + ' ₫'; }
+function pcStartPick(i){ localStorage.setItem('pc_pick', JSON.stringify({pkg: PKG_MUC, ten: PKG_TIEU_DE, slot: i, ret: '/goi/' + PKG_FILE})); }
+function pcStartAdd(){ localStorage.setItem('pc_pick', JSON.stringify({mode: 'add', pkg: PKG_MUC, ten: PKG_TIEU_DE, ret: '/goi/' + PKG_FILE})); }
+function pcQtys(){ try{ return JSON.parse(localStorage.getItem('pc_qty_' + PKG_MUC) || '{}'); }catch(e){ return {}; } }
+function pcQtyOf(i){ var n = parseInt(pcQtys()[i]); return (n && n > 0) ? n : 1; }
+function pcQtySet(i, v){ var qt = pcQtys(); var n = parseInt(v); qt[i] = (n && n > 0) ? n : 1; localStorage.setItem('pc_qty_' + PKG_MUC, JSON.stringify(qt)); pcApplySwaps(); }
+function pcQtyRow(i, d){ pcQtySet(i, pcQtyOf(i) + d); }
+function pcExtras(){ try{ return JSON.parse(localStorage.getItem('pc_extra_' + PKG_MUC) || '[]'); }catch(e){ return []; } }
+function pcSaveExtras(ex){ localStorage.setItem('pc_extra_' + PKG_MUC, JSON.stringify(ex)); }
+function pcExtraQty(i, d){ var ex = pcExtras(); if(!ex[i]) return; ex[i].qty = Math.max(1, (ex[i].qty || 1) + d); pcSaveExtras(ex); pcApplySwaps(); }
+function pcExtraRemove(i){ var ex = pcExtras(); ex.splice(i, 1); pcSaveExtras(ex); pcApplySwaps(); }
+function pkgShow(el, i){ PKG_I = i; var m = document.getElementById('pkgmain'); m.src = el.src;
+  document.getElementById('pkgcap').textContent = 'Ảnh: ' + el.dataset.cap + ' — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.';
+  document.querySelectorAll('.galwrap .thumbs img').forEach(function(t){ t.classList.remove('on'); }); el.classList.add('on'); }
+function pkgStep(d){ var ts = document.querySelectorAll('.galwrap .thumbs img'); if(!ts.length) return;
+  var n = (PKG_I + d + ts.length) % ts.length; pkgShow(ts[n], n); ts[n].scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+function pcApplySwaps(){
+  var sw = {}; try{ sw = JSON.parse(localStorage.getItem('pc_swap_' + PKG_MUC) || '{}'); }catch(e){}
+  var has = false, total = 0, lienHe = [];
+  PKG_CUR = PKG_SLOTS.map(function(x){ return Object.assign({}, x); });
+  Object.keys(sw).forEach(function(k){ var i = parseInt(k); if(PKG_CUR[i] && sw[k] && sw[k].ma){ PKG_CUR[i] = sw[k]; has = true; } });
+  PKG_CUR.forEach(function(sl, i){
+    if(sl.gia == null) lienHe.push(sl.ma); else total += sl.gia * pcQtyOf(i);
+    var qi = document.getElementById('pq' + i); if(qi) qi.value = pcQtyOf(i);
+    var row = document.querySelector('.prow[data-slot="' + i + '"]');
+    if(row){ row.querySelector('.pc').textContent = sl.ma; row.querySelector('.pn').textContent = sl.ten || '';
+      row.querySelector('.pp').textContent = fmtVND(sl.gia);
+      row.querySelector('.swaptag').style.display = (sw[i] ? '' : 'none'); }
+    var card = document.querySelector('.grid .card[data-slot="' + i + '"]');
+    if(card){ var cd = card.querySelector('.code'), nm = card.querySelector('.nm'), pr = card.querySelector('.price'), im = card.querySelector('img');
+      if(cd) cd.textContent = sl.ma; if(nm) nm.textContent = sl.ten || ''; if(pr) pr.textContent = fmtVND(sl.gia);
+      if(sl.dir) card.setAttribute('href', '../san-pham/' + sl.dir + '.html');
+      if(im && sw[i] && (sl.imgsrc || (sl.dir && sl.img))) im.src = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img); }
+    if(sw[i] && (sl.imgsrc || (sl.dir && sl.img))){
+      var newSrc = sl.imgsrc || ('../assets/' + sl.dir + '/' + sl.img);
+      document.querySelectorAll('.galwrap .thumbs img[data-slot="' + i + '"]').forEach(function(t, j){
+        if(j === 0){ t.src = newSrc; t.dataset.cap = sl.ma; } });
+      var main = document.getElementById('pkgmain');
+      if(main && document.querySelector('.galwrap .thumbs img.on') && document.querySelector('.galwrap .thumbs img.on').dataset.slot == String(i)){
+        main.src = newSrc; }
+    }
+  });
+  document.getElementById('pkgtotal').textContent = 'Tổng gói: ' + fmtVND(total) + (lienHe.length ? ' (+ giá liên hệ: ' + lienHe.join(', ') + ')' : '');
+  var ex = pcExtras(), exTotal = 0, exLH = [];
+  ex.forEach(function(x){ if(x.gia == null) exLH.push(x.ma); else exTotal += x.gia * (x.qty || 1); });
+  var box = document.getElementById('pkgextra');
+  if(ex.length){
+    var rowsHtml = ex.map(function(x, i){
+      var lt = x.gia == null ? 'Giá liên hệ' : fmtVND(x.gia * (x.qty || 1));
+      return '<div class="extrarow">' + (x.imgsrc ? '<img src="' + x.imgsrc + '" alt="">' : '') +
+        '<div class="ex"><b>' + x.ma + '</b> — ' + (x.ten || '') + '<br><span style="color:#b00020;font-weight:700">' + lt + '</span></div>' +
+        '<div class="qty"><button onclick="pcExtraQty(' + i + ',-1)" aria-label="Giảm">−</button><span>' + (x.qty || 1) + '</span><button onclick="pcExtraQty(' + i + ',1)" aria-label="Tăng">+</button></div>' +
+        '<button class="rm" onclick="pcExtraRemove(' + i + ')" aria-label="Xóa">✕</button></div>';
+    }).join('');
+    box.innerHTML = '<h3 style="margin:16px 0 4px">Sản phẩm chọn thêm ngoài combo</h3>' + rowsHtml +
+      '<div style="font-weight:800;margin-top:8px">Tổng chọn thêm: ' + fmtVND(exTotal) + (exLH.length ? ' (+ giá liên hệ: ' + exLH.join(', ') + ')' : '') + '</div>';
+  } else box.innerHTML = '';
+  PKG_CUR.forEach(function(sl, i){ var ci = document.querySelector('.grid .card[data-slot="' + i + '"] img'); if(ci && ci.src){ var pi = new Image(); pi.src = ci.src.replace('sz=w1600', 'sz=w400'); } });
+  ex.forEach(function(x){ if(x.imgsrc){ var pi2 = new Image(); pi2.src = x.imgsrc.replace('sz=w1600', 'sz=w400'); } });
+  var grand = document.getElementById('pkggrand');
+  if(ex.length){ grand.style.display = ''; grand.textContent = 'Tổng báo giá (combo + chọn thêm): ' + fmtVND(total + exTotal); }
+  else grand.style.display = 'none';
+  var anyQty = PKG_CUR.some(function(_s, i){ return pcQtyOf(i) !== 1; });
+  document.getElementById('btnreset').style.display = (has || ex.length || anyQty) ? '' : 'none';
+  return total;
+}
+function pcResetPkg(){ localStorage.removeItem('pc_swap_' + PKG_MUC); localStorage.removeItem('pc_extra_' + PKG_MUC); localStorage.removeItem('pc_qty_' + PKG_MUC); location.reload(); }
+function pcDealer(){ try{ return JSON.parse(localStorage.getItem('pc_dealer')||'{}'); }catch(e){ return {}; } }
+function pcSaveDealer(){ var d = { ten: document.getElementById('dl_ten').value.trim(), dc: document.getElementById('dl_dc').value.trim(), sdt: document.getElementById('dl_sdt').value.trim() }; localStorage.setItem('pc_dealer', JSON.stringify(d)); return d; }
+function pcTplChange(){
+  var dl = document.querySelector('input[name=qtpl]:checked').value === 'dl';
+  document.getElementById('dlrform').style.display = dl ? '' : 'none';
+}
+function pcPrintQuote(){
+  var tpl = document.querySelector('input[name=qtpl]:checked').value;
+  var d = pcSaveDealer();
+  if(tpl === 'dl' && !d.sdt){ document.getElementById('dl_err').style.display = ''; document.getElementById('dl_sdt').focus(); return; }
+  document.getElementById('dl_err').style.display = 'none';
+  var comboTotal = pcApplySwaps();
+  var sw = {}; try{ sw = JSON.parse(localStorage.getItem('pc_swap_' + PKG_MUC) || '{}'); }catch(e){}
+  var ex = pcExtras();
+  var customized = Object.keys(sw).length > 0 || ex.length > 0;
+  var exTotal = 0;
+  ex.forEach(function(x){ if(x.gia != null) exTotal += x.gia * (x.qty || 1); });
+  var lienHeQ = PKG_CUR.concat(ex).filter(function(sl){ return sl.gia == null; }).map(function(sl){ return sl.ma; });
+  function cardImg(i){ var c = document.querySelector('.grid .card[data-slot="' + i + '"] img'); return c ? c.src : ''; }
+  var imgCell = function(src){ return src ? '<img src="' + src.replace('sz=w1600', 'sz=w400') + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
+  var rows = PKG_CUR.map(function(sl, i){ var qn = pcQtyOf(i); var lt = sl.gia == null ? 'Giá liên hệ' : fmtVND(sl.gia * qn); return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(cardImg(i)) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + (sw[i] ? '<br><i>(đã thay mã theo lựa chọn)</i>' : '') + '</td><td class="n">' + qn + '</td><td class="n">' + fmtVND(sl.gia) + '</td><td class="n">' + lt + '</td></tr>'; }).join('');
+  var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
+  var qcode = (tpl === 'dl' ? 'BGDL-' : 'BG-') + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_CODE;
+  var title = customized ? 'BÁO GIÁ THIẾT BỊ VỆ SINH TOTO THEO LỰA CHỌN CỦA QUÝ KHÁCH' : 'BÁO GIÁ COMBO THIẾT BỊ VỆ SINH TOTO';
+  var sub = customized ? ('Điều chỉnh từ ' + PKG_TIEU_DE) : (PKG_TIEU_DE + ' (nguyên bản)');
+  var headHtml = tpl === 'dl'
+    ? '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px">' + (d.ten ? '<div style="font-size:22px;font-weight:800;color:#0a1e3f">' + d.ten + '</div>' : '') + (d.dc ? '<div>' + d.dc + '</div>' : '') + '<div>Điện thoại: <b>' + d.sdt + '</b></div></div>'
+    : '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SIÊU THỊ NỘI THẤT PHÚ CƯỜNG</div>' +
+      '<div>Đại lý TOTO chính hãng — Hotline: 0912 056 534</div></div>';
+  var html = headHtml +
+    '<h1 style="text-align:center;margin-top:16px">' + title + '</h1>' +
+    '<div>' + sub + ' &nbsp;|&nbsp; Mã báo giá: <b>' + qcode + '</b> &nbsp;|&nbsp; Ngày báo giá: ' + ds + '</div>' +
+    '<h3 style="margin:14px 0 4px">I. Sản phẩm trong combo</h3>' +
+    '<table><tr><th style="width:36px">STT</th><th style="width:76px">Hình ảnh</th><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th class="n" style="width:44px">SL</th><th class="n" style="width:120px">Đơn giá</th><th class="n" style="width:120px">Thành tiền</th></tr>' + rows +
+    '<tr><td colspan="6" class="tot">Tổng combo</td><td class="n tot">' + fmtVND(comboTotal) + '</td></tr></table>';
+  if(ex.length){
+    var erows = ex.map(function(x, i){ var lt = x.gia == null ? 'Giá liên hệ' : fmtVND(x.gia * (x.qty || 1));
+      return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(x.imgsrc || '') + '</td><td>' + x.ma + '</td><td>' + (x.ten || '') + '</td><td class="n">' + (x.qty || 1) + '</td><td class="n">' + fmtVND(x.gia) + '</td><td class="n">' + lt + '</td></tr>'; }).join('');
+    html += '<h3 style="margin:14px 0 4px">II. Sản phẩm chọn thêm ngoài combo</h3>' +
+      '<table><tr><th style="width:36px">STT</th><th style="width:76px">Hình ảnh</th><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th class="n" style="width:44px">SL</th><th class="n" style="width:120px">Đơn giá</th><th class="n" style="width:120px">Thành tiền</th></tr>' + erows +
+      '<tr><td colspan="6" class="tot">Tổng chọn thêm</td><td class="n tot">' + fmtVND(exTotal) + '</td></tr></table>';
+  }
+  html += '<p style="font-size:16px;font-weight:800;margin-top:14px">TỔNG GIÁ TRỊ BÁO GIÁ: ' + fmtVND(comboTotal + exTotal) + '</p>' +
+    (lienHeQ.length ? '<p style="font-size:12px;margin-top:6px">Lưu ý: ' + lienHeQ.join(', ') + ' chưa có giá niêm yết — tổng trên chưa gồm giá các mã này, ' + (tpl === 'dl' ? 'liên hệ để được báo giá.' : 'liên hệ showroom để được báo giá.') + '</p>' : '') +
+    (tpl === 'dl'
+      ? '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo thỏa thuận giữa hai bên. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ số điện thoại trên và đọc mã báo giá để chốt đúng bản này.</p>' +
+        '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">ĐƠN VỊ BÁO GIÁ<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>'
+      : '<p style="font-size:12px;margin-top:10px">Ghi chú: Giá trên là giá niêm yết của hãng. Giá bán thực tế, chi phí vận chuyển và lắp đặt theo tư vấn tại showroom. Báo giá có giá trị tham khảo tại thời điểm in; quý khách liên hệ hotline 0912 056 534 và đọc mã báo giá để chốt đúng bản này.</p>' +
+        '<table style="border:0;margin-top:26px"><tr><td style="border:0;text-align:center;width:50%">KHÁCH HÀNG<br><br><br>(Ký, ghi rõ họ tên)</td><td style="border:0;text-align:center">SHOWROOM PHÚ CƯỜNG<br><br><br>(Ký, ghi rõ họ tên)</td></tr></table>');
+  document.getElementById('quote').innerHTML = html;
+  var oldTitle = document.title;
+  if(tpl === 'dl'){ document.title = 'Báo giá thiết bị vệ sinh TOTO'; }
+  var restoreTitle = function(){ document.title = oldTitle; };
+  window.addEventListener('afterprint', restoreTitle, { once: true });
+  setTimeout(restoreTitle, 60000);
+  var qimgs = document.querySelectorAll('#quote img'), pending = [];
+  qimgs.forEach(function(im){ if(!im.complete){ pending.push(new Promise(function(res){ im.onload = im.onerror = res; })); } });
+  if(pending.length){
+    Promise.race([Promise.all(pending), new Promise(function(r){ setTimeout(r, 3500); })]).then(function(){ window.print(); });
+  } else window.print();
+}
+(function(){
+  var d = pcDealer();
+  if(d.ten) document.getElementById('dl_ten').value = d.ten;
+  if(d.dc) document.getElementById('dl_dc').value = d.dc;
+  if(d.sdt) document.getElementById('dl_sdt').value = d.sdt;
+  ['dl_ten','dl_dc','dl_sdt'].forEach(function(id){ document.getElementById(id).addEventListener('input', pcSaveDealer); });
+  document.querySelectorAll('input[name=qtpl]').forEach(function(r){ r.addEventListener('change', pcTplChange); });
+})();
+pcApplySwaps();
+</script></div>
+
+<footer><div class="fw">
+<div><b>Siêu thị Nội thất Phú Cường</b><br>Showroom TOTO chính hãng tại Hưng Yên<br>748 Nguyễn Văn Linh, P. Phố Hiến, Hưng Yên<br>Hotline: 0912 056 534</div>
+<div><b>Danh mục nổi bật</b><a href="../danh-muc/ban-cau-washlet.html">Bàn cầu nắp rửa WASHLET</a><a href="../danh-muc/ban-cau-mot-khoi.html">Bàn cầu một khối nắp đóng êm</a><a href="../danh-muc/ban-cau-hai-khoi.html">Bàn cầu hai khối nắp đóng êm</a><a href="../danh-muc/ban-cau-eco-washer.html">Bàn cầu nắp rửa ECO-WASHER</a><a href="../danh-muc/ban-cau-treo-tuong-neorest.html">Bàn cầu treo tường - NEOREST</a><a href="../danh-muc/nap-cau.html">Nắp cầu</a><a href="../danh-muc/tieu-nam.html">Tiểu nam</a><a href="../danh-muc/van-tieu-nam.html">Van tiểu nam</a></div>
+<div><b>Hỗ trợ khách hàng</b><a href="tel:0912056534">Gọi 0912 056 534 để được tư vấn</a><a href="../tim-kiem.html">Tìm kiếm sản phẩm</a><a href="../index.html">Trang chủ</a></div>
+<div><b>Nguồn dữ liệu</b><br>Thông số kỹ thuật và hình ảnh: TOTO Việt Nam — Phú Cường là <a href="https://vn.toto.com/he-thong-phan-phoi/phu-cuong/" target="_blank" rel="noopener">showroom phân phối chính hãng</a>. Giá niêm yết theo giá đề xuất của TOTO Việt Nam.</div>
+</div></footer>
+
+<script>
+(function(){
+  var pick=null; try{ pick=JSON.parse(localStorage.getItem('pc_pick')||'null'); }catch(e){}
+  if(!pick) return;
+  var isAdd = pick.mode==='add';
+  var bar=document.createElement('div'); bar.id='pickbar';
+  bar.innerHTML= isAdd
+    ? '<span>Đang chọn <b>thêm sản phẩm</b> vào báo giá <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết nếu cần, rồi bấm <b>Thêm vào báo giá</b> ở sản phẩm muốn chọn thêm.</span><button onclick="pcCancelPick()">Hủy chọn</button>'
+    : '<span>Đang chọn mã thay thế cho <b>'+(pick.ten||('Gói '+pick.pkg+' triệu'))+'</b> — xem chi tiết sản phẩm nếu cần, rồi bấm <b>Chọn mã này</b> ở sản phẩm muốn thay vào gói.</span><button onclick="pcCancelPick()">Hủy chọn</button>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  window.pcCancelPick=function(){ localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret; };
+  window.pcChoose=function(d){
+    if(pick.mode==='add'){
+      var ex=[]; try{ ex=JSON.parse(localStorage.getItem('pc_extra_'+pick.pkg)||'[]'); }catch(e){}
+      var found=null; ex.forEach(function(x){ if(x.ma===d.ma) found=x; });
+      if(found) found.qty=(found.qty||1)+1; else { d.qty=1; ex.push(d); }
+      localStorage.setItem('pc_extra_'+pick.pkg, JSON.stringify(ex));
+    } else {
+      var all={}; try{ all=JSON.parse(localStorage.getItem('pc_swap_'+pick.pkg)||'{}'); }catch(e){}
+      all[pick.slot]=d; localStorage.setItem('pc_swap_'+pick.pkg, JSON.stringify(all));
+    }
+    localStorage.removeItem('pc_pick'); location.href=location.origin+pick.ret;
+  };
+  document.querySelectorAll('.card').forEach(function(c){
+    var code=c.querySelector('.code'), nm=c.querySelector('.nm'), img=c.querySelector('img');
+    if(!code) return;
+    var href=c.getAttribute('href')||''; var dir=href.split('/').pop().replace('.html','');
+    var b=document.createElement('button'); b.className='pickbtn'; b.textContent= isAdd ? '✓ Thêm vào báo giá' : '✓ Chọn mã này cho gói';
+    b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation();
+      pcChoose({ma:code.textContent.trim(), ten:nm?nm.textContent.trim():'', gia:c.dataset.price?parseInt(c.dataset.price):null,
+        dir:dir, img:img?img.getAttribute('src').split('/').pop():'', imgsrc:img?img.src:''}); });
+    c.appendChild(b);
+  });
+  if(window.PROD){
+    var h1=document.querySelector('.layout h1');
+    if(h1){ var b2=document.createElement('button'); b2.className='pickbtn'; b2.style.margin='10px 0';
+      b2.textContent= isAdd ? '✓ Thêm vào báo giá '+(pick.ten||('Gói '+pick.pkg+' triệu')) : '✓ Chọn mã này cho '+(pick.ten||('Gói '+pick.pkg+' triệu'));
+      b2.addEventListener('click', function(){ var d=Object.assign({}, window.PROD);
+        var mi=document.getElementById('mainimg'); d.imgsrc= mi?mi.src:''; pcChoose(d); });
+      h1.parentNode.insertBefore(b2, h1.nextSibling); }
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
+  function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
+  function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  var parts = location.pathname.split('/').filter(function(x){ return x; });
+  var depth = Math.max(0, parts.length - 1);
+  var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';
+  var onQuotePage = location.pathname.indexOf('tao-bao-gia.html') >= 0;
+  var bar = document.createElement('a'); bar.id = 'quotebar'; bar.href = prefix + 'tao-bao-gia.html';
+  function qTotal(q){ return q.reduce(function(t,x){ return t + (x.gia ? x.gia * (x.qty||1) : 0); }, 0); }
+  function renderBar(){ var q = getQ(); if(onQuotePage || !q.length){ bar.style.display = 'none'; return; }
+    bar.style.display = ''; bar.textContent = '\uD83E\uDDFE Báo giá của bạn: ' + q.length + ' sản phẩm \u2022 ' + fmtQ(qTotal(q)) + ' \u2014 Xem & xuất PDF'; }
+  document.body.appendChild(bar); renderBar();
+  window.pcAddQuote = function(d, btn){
+    var q = getQ(), f = null; q.forEach(function(x){ if(x.ma === d.ma) f = x; });
+    if(f) f.qty = (f.qty||1) + 1; else { d.qty = 1; q.push(d); }
+    setQ(q); renderBar();
+    if(btn){ var old = btn.textContent; btn.textContent = '\u2713 Đã thêm vào báo giá'; setTimeout(function(){ btn.textContent = old; }, 1300); }
+  };
+  var pickActive = false; try{ pickActive = !!localStorage.getItem('pc_pick'); }catch(e){}
+  if(!pickActive && !onQuotePage){
+    document.querySelectorAll('.card').forEach(function(c){
+      var code = c.querySelector('.code'), nm = c.querySelector('.nm'), img = c.querySelector('img'), pr = c.querySelector('.price');
+      if(!code) return;
+      var href = c.getAttribute('href')||''; var dir = href.split('/').pop().replace('.html','');
+      var price = null;
+      if(pr){ var digits = pr.textContent.replace(/[^0-9]/g, ''); if(digits) price = parseInt(digits); }
+      if(price == null && c.dataset.price) price = parseInt(c.dataset.price);
+      var b = document.createElement('button'); b.className = 'qbtn'; b.textContent = '+ Thêm vào báo giá';
+      b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation();
+        pcAddQuote({ma: code.textContent.trim(), ten: nm ? nm.textContent.trim() : '', gia: price,
+          dir: dir, img: img ? img.getAttribute('src').split('/').pop() : '', imgsrc: img ? img.src : ''}, b); });
+      c.appendChild(b);
+    });
+    if(window.PROD){
+      var h1 = document.querySelector('.layout h1');
+      if(h1){ var b2 = document.createElement('button'); b2.className = 'qbtn'; b2.style.maxWidth = '320px'; b2.style.margin = '10px 0';
+        b2.textContent = '+ Thêm vào báo giá';
+        b2.addEventListener('click', function(){ var d = Object.assign({}, window.PROD);
+          var mi = document.getElementById('mainimg'); d.imgsrc = mi ? mi.src : ''; pcAddQuote(d, b2); });
+        h1.parentNode.insertBefore(b2, h1.nextSibling); }
+    }
+  }
+})();
+</script>
+</body></html>
