@@ -41,6 +41,15 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="wrap"><div id="pkgmain-wrap">
 <h1 style="margin:6px 0 4px">Tạo báo giá</h1>
 <p class="sub">Duyệt danh mục hoặc tìm kiếm sản phẩm, bấm <b>+ Thêm vào báo giá</b> ở từng sản phẩm để đưa vào báo giá này. Chỉnh số lượng, chọn mẫu in rồi xuất PDF gửi khách hàng.</p>
+<div class="qpanel" id="qimport">
+<h3 style="margin:0 0 6px">Đọc báo giá mẫu</h3>
+<p class="sub" style="margin:0 0 10px">Đã có báo giá mẫu dạng PDF, ảnh chụp hoặc văn bản? Tải lên hoặc dán vào đây — hệ thống tự đọc mã sản phẩm, đối chiếu danh mục và giá hãng hiện tại, quý khách rà soát lại trước khi đưa vào báo giá. File chỉ được đọc ngay trên máy của quý khách, không gửi đi đâu.</p>
+<input type="file" id="qi_file" accept="application/pdf,.pdf,image/*" style="margin-bottom:10px">
+<textarea id="qi_text" rows="4" placeholder="…hoặc dán nội dung báo giá vào đây (gồm mã sản phẩm và số lượng)" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccd3de;border-radius:10px;font:inherit"></textarea>
+<div class="pkgbtns"><button class="btnprint" onclick="pcImportRead()">Đọc và đối chiếu</button></div>
+<div id="qi_msg"></div>
+<div id="qi_result"></div>
+</div>
 <div id="qlist"></div>
 <div id="qempty" class="qpanel">Báo giá đang trống. <a href="tim-kiem.html">Tìm sản phẩm</a> hoặc mở <a href="index.html">trang chủ</a> để chọn sản phẩm đưa vào báo giá.</div>
 <div class="qpanel" id="qpanel">
@@ -66,6 +75,10 @@ function pcSaveQuote(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); if
 function pcQty(i, d){ var q = pcQuote(); if(!q[i]) return; q[i].qty = Math.max(1, (q[i].qty||1) + d); pcSaveQuote(q); pcRenderQuote(); }
 function pcQtySet(i, v){ var q = pcQuote(); if(!q[i]) return; var n = parseInt(v); q[i].qty = (n && n > 0) ? n : 1; pcSaveQuote(q); pcRenderQuote(); }
 function pcRemoveItem(i){ var q = pcQuote(); q.splice(i, 1); pcSaveQuote(q); pcRenderQuote(); }
+function pcEditCustom(i, field, value){ var q = pcQuote(); if(!q[i]) return;
+  if(field === 'gia'){ var d = String(value).replace(/[^0-9]/g, ''); q[i].gia = d ? parseInt(d) : null; }
+  else q[i][field] = String(value).trim();
+  pcSaveQuote(q); pcRenderQuote(); }
 function pcClearQuote(btn){ if(!pcQuote().length) return;
   if(btn && btn.dataset.arm){ pcSaveQuote([]); pcRenderQuote(); return; }
   if(btn){ btn.dataset.arm = '1'; btn.textContent = 'Bấm lần nữa để xác nhận xóa';
@@ -79,6 +92,15 @@ function pcRenderQuote(){
   box.innerHTML = q.map(function(x, i){
     if(x.gia == null) lh.push(x.ma); else total += x.gia * (x.qty||1);
     var lt = x.gia == null ? 'Giá liên hệ' : fmtVND(x.gia * (x.qty||1));
+    if(x.custom){
+      return '<div class="extrarow"><div class="ex"><span style="color:#b00020;font-weight:700">Chưa nhận diện — tự bổ sung:</span><br>' +
+        '<input type="text" value="' + (x.ma||'') + '" onchange="pcEditCustom(' + i + ',\'ma\',this.value)" style="width:150px;padding:6px;font-weight:700" aria-label="Mã sản phẩm"> ' +
+        '<input type="text" value="' + (x.ten||'') + '" onchange="pcEditCustom(' + i + ',\'ten\',this.value)" style="width:220px;max-width:100%;padding:6px" aria-label="Tên sản phẩm"> ' +
+        '<input type="text" inputmode="numeric" value="' + (x.gia == null ? '' : x.gia) + '" placeholder="Đơn giá (đ)" onchange="pcEditCustom(' + i + ',\'gia\',this.value)" style="width:130px;padding:6px" aria-label="Đơn giá">' +
+        '<br><span style="color:#b00020;font-weight:700">' + lt + '</span></div>' +
+        '<div class="qty"><button onclick="pcQty(' + i + ',-1)" aria-label="Giảm">−</button><input class="qtyin" type="number" min="1" value="' + (x.qty||1) + '" onchange="pcQtySet(' + i + ',this.value)" aria-label="Số lượng"><button onclick="pcQty(' + i + ',1)" aria-label="Tăng">+</button></div>' +
+        '<button class="rm" onclick="pcRemoveItem(' + i + ')" aria-label="Xóa">✕</button></div>';
+    }
     return '<div class="extrarow">' + (x.imgsrc ? '<img src="' + x.imgsrc + '" alt="">' : '') +
       '<div class="ex"><b>' + x.ma + '</b> — ' + (x.ten||'') + '<br><span style="color:#b00020;font-weight:700">' + lt + '</span></div>' +
       '<div class="qty"><button onclick="pcQty(' + i + ',-1)" aria-label="Giảm">−</button><input class="qtyin" type="number" min="1" value="' + (x.qty||1) + '" onchange="pcQtySet(' + i + ',this.value)" aria-label="Số lượng"><button onclick="pcQty(' + i + ',1)" aria-label="Tăng">+</button></div>' +
@@ -144,6 +166,219 @@ function pcPrintQuotePage(){
   document.querySelectorAll('input[name=qtpl]').forEach(function(r){ r.addEventListener('change', pcTplChange); });
   pcRenderQuote();
 })();
+</script>
+
+
+<script src="assets/quote-catalog.js"></script>
+<script>
+function pcNormCode(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+var PC_CAT_MAP = null;
+function pcCatMap(){
+  if(PC_CAT_MAP) return PC_CAT_MAP;
+  var map = {}, list = (typeof PC_CATALOG !== 'undefined') ? PC_CATALOG : [];
+  list.forEach(function(x){ map[pcNormCode(x.c)] = x; });
+  PC_CAT_MAP = { map: map, list: list };
+  return PC_CAT_MAP;
+}
+function pcImportQty(text, idx, tokenLen){
+  var seg = text.slice(idx + tokenLen, idx + tokenLen + 80);
+  var m = seg.match(/(?:Bộ|Cái|Chiếc|bộ|cái|chiếc|Bo|Cai|Chiec|SL|sl)[:\s]*(\d{1,3})\b/);
+  if(m){ var n = parseInt(m[1]); if(n > 0 && n < 1000) return n; }
+  m = seg.match(/^[\s\t]+(\d{1,3})[\s\t]/);
+  if(m){ var n2 = parseInt(m[1]); if(n2 > 0 && n2 < 1000) return n2; }
+  return 1;
+}
+function pcImportExtract(text){
+  var cm = pcCatMap(), upper = String(text||'').toUpperCase();
+  var re = /[A-Z]{2,5}[0-9]{2,}[A-Z0-9]*(?:#[A-Z0-9]+)?/g, m;
+  var matched = {}, order = [], ambiguous = {}, unmatched = {};
+  while((m = re.exec(upper)) !== null){
+    var tok = m[0], norm = pcNormCode(tok);
+    if(norm.length < 5) continue;
+    var qty = pcImportQty(text, m.index, tok.length);
+    var hit = cm.map[norm];
+    if(hit){
+      if(!matched[norm]){ matched[norm] = { item: hit, qty: 0, times: 0 }; order.push(norm); }
+      matched[norm].qty += qty; matched[norm].times += 1;
+      continue;
+    }
+    var cands = cm.list.filter(function(x){ return pcNormCode(x.c).indexOf(norm) === 0; });
+    if(cands.length && norm.length >= 5){
+      if(!ambiguous[norm]) ambiguous[norm] = { token: tok, qty: qty, cands: cands.slice(0, 8) };
+    } else if(norm.length >= 6 && !/^(BG|HD|VAT|CK)/.test(norm)){
+      unmatched[tok] = true;
+    }
+  }
+  return { matched: order.map(function(k){ return matched[k]; }),
+           ambiguous: Object.keys(ambiguous).map(function(k){ return ambiguous[k]; }),
+           unmatched: Object.keys(unmatched).slice(0, 30) };
+}
+var PC_IMPORT = null;
+function pcImportRender(res){
+  PC_IMPORT = res;
+  var box = document.getElementById('qi_result');
+  if(!res.matched.length && !res.ambiguous.length){
+    box.innerHTML = '<p class="sub" style="color:#b00020;font-weight:700">Không tìm thấy mã sản phẩm nào khớp danh mục trong nội dung trên. Quý khách kiểm tra lại file/văn bản, hoặc tìm sản phẩm thủ công rồi bấm + Thêm vào báo giá.</p>'
+      + (res.unmatched.length ? '<p class="sub">Các mã đọc được nhưng chưa có trên web: <b>' + res.unmatched.join(', ') + '</b></p>' : '');
+    return;
+  }
+  var html = '<h4 style="margin:14px 0 6px">Kết quả đối chiếu — rà soát trước khi đưa vào báo giá</h4>';
+  res.matched.forEach(function(r, i){
+    html += '<div class="extrarow"><input type="checkbox" id="qi_m_' + i + '" checked style="width:18px;height:18px">'
+      + (r.item.i ? '<img src="' + r.item.i + '" alt="">' : '')
+      + '<div class="ex"><b>' + r.item.c + '</b> — ' + (r.item.n||'') + '<br><span style="color:#b00020;font-weight:700">' + fmtVND(r.item.p) + '</span>'
+      + (r.times > 1 ? ' <span style="color:#66707f">(xuất hiện ' + r.times + ' lần, đã cộng số lượng)</span>' : '') + '</div>'
+      + '<div class="qty"><span>SL</span><input class="qtyin" id="qi_mq_' + i + '" type="number" min="1" value="' + r.qty + '"></div></div>';
+  });
+  res.ambiguous.forEach(function(r, i){
+    var opts = r.cands.map(function(x, j){ return '<option value="' + j + '">' + x.c + ' — ' + (x.n||'') + ' — ' + fmtVND(x.p) + '</option>'; }).join('');
+    html += '<div class="extrarow"><input type="checkbox" id="qi_a_' + i + '" checked style="width:18px;height:18px">'
+      + '<div class="ex"><b>' + r.token + '</b> <span style="color:#7a5f14;font-weight:700">chưa đủ mã — chọn đúng sản phẩm:</span><br>'
+      + '<select id="qi_as_' + i + '" style="max-width:100%;padding:6px">' + opts + '</select></div>'
+      + '<div class="qty"><span>SL</span><input class="qtyin" id="qi_aq_' + i + '" type="number" min="1" value="' + r.qty + '"></div></div>';
+  });
+  if(res.unmatched.length){
+    html += '<h4 style="margin:14px 0 6px">Chưa nhận diện được — tự sửa hoặc bổ sung</h4>'
+      + '<p class="sub" style="margin:0 0 8px">Các dòng dưới đây hệ thống đọc được mã nhưng chưa khớp danh mục. Quý khách tự sửa mã, điền tên và giá, hoặc bỏ tick nếu không cần. Dòng nào chưa điền giá vẫn nằm trong báo giá với ghi chú <b>Giá liên hệ</b> để không bị sót sản phẩm.</p>';
+    res.unmatched.forEach(function(tok, i){
+      html += '<div class="extrarow"><input type="checkbox" id="qi_u_' + i + '" checked style="width:18px;height:18px">'
+        + '<div class="ex"><span style="color:#b00020;font-weight:700">Chưa nhận diện</span><br>'
+        + '<input id="qi_uc_' + i + '" type="text" value="' + tok + '" onchange="pcImportFixCode(' + i + ')" style="width:150px;padding:6px;font-weight:700" aria-label="Mã sản phẩm"> '
+        + '<input id="qi_un_' + i + '" type="text" placeholder="Tên sản phẩm" style="width:220px;max-width:100%;padding:6px" aria-label="Tên sản phẩm"> '
+        + '<input id="qi_up_' + i + '" type="text" inputmode="numeric" placeholder="Đơn giá (đ)" style="width:130px;padding:6px" aria-label="Đơn giá"></div>'
+        + '<div class="qty"><span>SL</span><input class="qtyin" id="qi_uq_' + i + '" type="number" min="1" value="1"></div></div>';
+    });
+  }
+  html += '<div class="pkgbtns"><button class="btnprint" onclick="pcImportConfirm()">Đưa các mục đã chọn vào báo giá</button></div>';
+  box.innerHTML = html;
+}
+function pcImportConfirm(){
+  if(!PC_IMPORT) return;
+  var q = pcQuote(), added = 0;
+  function addItem(item, qty){
+    var f = null; q.forEach(function(x){ if(x.ma === item.c) f = x; });
+    if(f) f.qty = (f.qty||1) + qty;
+    else q.push({ ma: item.c, ten: item.n, gia: item.p, dir: item.d, imgsrc: item.i || '', qty: qty });
+    added += 1;
+  }
+  PC_IMPORT.matched.forEach(function(r, i){
+    var cb = document.getElementById('qi_m_' + i);
+    if(cb && cb.checked) addItem(r.item, Math.max(1, parseInt(document.getElementById('qi_mq_' + i).value) || 1));
+  });
+  PC_IMPORT.ambiguous.forEach(function(r, i){
+    var cb = document.getElementById('qi_a_' + i);
+    if(cb && cb.checked){
+      var sel = document.getElementById('qi_as_' + i);
+      addItem(r.cands[parseInt(sel.value) || 0], Math.max(1, parseInt(document.getElementById('qi_aq_' + i).value) || 1));
+    }
+  });
+  (PC_IMPORT.unmatched || []).forEach(function(tok, i){
+    var cb = document.getElementById('qi_u_' + i);
+    if(!cb || !cb.checked) return;
+    var ma = (document.getElementById('qi_uc_' + i).value || '').trim() || tok;
+    var ten = (document.getElementById('qi_un_' + i).value || '').trim();
+    var giaDigits = (document.getElementById('qi_up_' + i).value || '').replace(/[^0-9]/g, '');
+    var gia = giaDigits ? parseInt(giaDigits) : null;
+    var qty = Math.max(1, parseInt(document.getElementById('qi_uq_' + i).value) || 1);
+    var hit = pcCatMap().map[pcNormCode(ma)];
+    if(hit && !ten && gia == null){ addItem(hit, qty); return; }
+    q.push({ ma: ma, ten: ten || 'Chưa nhận diện — cần bổ sung', gia: gia, dir: '', imgsrc: '', qty: qty, custom: true });
+    added += 1;
+  });
+  pcSaveQuote(q); pcRenderQuote();
+  document.getElementById('qi_result').innerHTML = '';
+  document.getElementById('qi_msg').innerHTML = '<p class="sub" style="color:#0a7a2f;font-weight:700">Đã đưa ' + added + ' sản phẩm vào báo giá bên dưới, theo giá hãng hiện tại. Quý khách kiểm tra lại số lượng rồi xuất PDF.</p>';
+  PC_IMPORT = null;
+  var ql = document.getElementById('qlist'); if(ql) ql.scrollIntoView({ behavior: 'smooth' });
+}
+function pcImportFixCode(i){
+  var inp = document.getElementById('qi_uc_' + i);
+  var hit = pcCatMap().map[pcNormCode(inp.value)];
+  if(hit){
+    inp.value = hit.c;
+    var un = document.getElementById('qi_un_' + i), up = document.getElementById('qi_up_' + i);
+    if(un && !un.value) un.value = hit.n || '';
+    if(up && !up.value && hit.p != null) up.value = hit.p;
+  }
+}
+function pcImportRead(){
+  var text = document.getElementById('qi_text').value || '';
+  if(!text.trim()){
+    document.getElementById('qi_msg').innerHTML = '<p class="sub" style="color:#b00020;font-weight:700">Quý khách chọn file PDF báo giá mẫu hoặc dán nội dung báo giá vào ô trống trước.</p>';
+    return;
+  }
+  document.getElementById('qi_msg').innerHTML = '';
+  pcImportRender(pcImportExtract(text));
+}
+function pcImportPdf(file){
+  var msg = document.getElementById('qi_msg');
+  msg.innerHTML = '<p class="sub">Đang đọc file PDF…</p>';
+  function run(){
+    file.arrayBuffer().then(function(buf){
+      return window.pdfjsLib.getDocument({ data: buf }).promise;
+    }).then(function(pdf){
+      var pages = [];
+      var chain = Promise.resolve();
+      for(var p = 1; p <= pdf.numPages; p++){
+        (function(pn){
+          chain = chain.then(function(){ return pdf.getPage(pn); })
+            .then(function(page){ return page.getTextContent(); })
+            .then(function(tc){ pages.push(tc.items.map(function(it){ return it.str; }).join(' ')); });
+        })(p);
+      }
+      return chain.then(function(){ return pages.join('\n'); });
+    }).then(function(text){
+      document.getElementById('qi_text').value = text;
+      msg.innerHTML = '';
+      pcImportRender(pcImportExtract(text));
+    }).catch(function(){
+      msg.innerHTML = '<p class="sub" style="color:#b00020;font-weight:700">Không đọc được chữ trong file PDF này (có thể là PDF ảnh chụp). Quý khách dán nội dung báo giá vào ô trống, hoặc gọi hotline 0912 056 534 để được hỗ trợ.</p>';
+    });
+  }
+  if(window.pdfjsLib){ run(); return; }
+  var sc = document.createElement('script');
+  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  sc.onload = function(){
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    run();
+  };
+  sc.onerror = function(){
+    msg.innerHTML = '<p class="sub" style="color:#b00020;font-weight:700">Chưa tải được bộ đọc PDF (mạng chậm). Quý khách dán nội dung báo giá vào ô trống rồi bấm Đọc và đối chiếu.</p>';
+  };
+  document.head.appendChild(sc);
+}
+function pcImportImage(file){
+  var msg = document.getElementById('qi_msg');
+  msg.innerHTML = '<p class="sub">Đang đọc chữ trong ảnh… lần đầu có thể mất một lúc để tải bộ đọc.</p>';
+  function run(){
+    window.Tesseract.recognize(file, 'eng+vie', { logger: function(m){
+      if(m.status === 'recognizing text'){
+        msg.innerHTML = '<p class="sub">Đang đọc chữ trong ảnh… ' + Math.round((m.progress || 0) * 100) + '%</p>';
+      }
+    }}).then(function(res){
+      var text = (res && res.data && res.data.text) || '';
+      document.getElementById('qi_text').value = text;
+      msg.innerHTML = '<p class="sub">Đã đọc xong ảnh. Mã nào đọc chưa đúng sẽ nằm ở mục chưa khớp bên dưới để quý khách rà soát.</p>';
+      pcImportRender(pcImportExtract(text));
+    }).catch(function(){
+      msg.innerHTML = '<p class="sub" style="color:#b00020;font-weight:700">Không đọc được chữ trong ảnh này. Quý khách chụp lại rõ nét, thẳng góc, đủ sáng; hoặc dán nội dung báo giá vào ô trống.</p>';
+    });
+  }
+  if(window.Tesseract){ run(); return; }
+  var sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  sc.onload = run;
+  sc.onerror = function(){
+    msg.innerHTML = '<p class="sub" style="color:#b00020;font-weight:700">Chưa tải được bộ đọc ảnh (mạng chậm). Quý khách thử lại, hoặc dán nội dung báo giá vào ô trống.</p>';
+  };
+  document.head.appendChild(sc);
+}
+document.getElementById('qi_file').addEventListener('change', function(){
+  if(!this.files || !this.files[0]) return;
+  var f = this.files[0];
+  if(f.type && f.type.indexOf('image/') === 0) pcImportImage(f);
+  else pcImportPdf(f);
+});
 </script>
 </div>
 
