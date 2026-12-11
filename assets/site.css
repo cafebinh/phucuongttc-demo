@@ -113,6 +113,15 @@ footer a:hover{color:#ffd968}
 .pkg h3 a:hover{text-decoration:underline}
 .pkgtrack{display:flex;width:max-content}
 .pkgset{display:flex;gap:16px;padding-right:16px}
+.combotabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ctab{font:inherit;font-weight:700;font-size:var(--t-b);padding:9px 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.ctab:hover{background:#eef2f8}
+.ctab.on{background:var(--ink);color:#ffd968}
+.cpanel{display:none}
+.cpanel.on{display:block}
+.cempty{margin-top:14px;border:1.5px dashed var(--line);border-radius:14px;padding:34px 20px;text-align:center;color:#5b6575;font-size:var(--t-b);background:#fbfcfe}
+.cempty b{color:var(--ink)}
+.cempty a{font-weight:700}
 }
 .mcard{width:262px;flex:0 0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s var(--ease)}
 .mcard:hover{box-shadow:0 14px 34px rgba(10,30,63,.13)}

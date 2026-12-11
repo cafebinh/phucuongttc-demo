@@ -59,7 +59,8 @@ play(); })();
 <div class="pkgband"><div class="pkgband-head">
 <h2>Gói thiết bị vệ sinh theo ngân sách</h2>
 <a href="goi-ngan-sach.html">Xem tất cả 19 gói →</a></div>
-<div class="pkgtrack-wrap"><div class="pkgtrack">
+<div class="combotabs" role="tablist"><button class="ctab on" data-panel="quan-tam" role="tab">Combo quan tâm</button><button class="ctab" data-panel="sen-am-tuong" role="tab">Combo sen âm tường</button><button class="ctab" data-panel="voi-am-tuong" role="tab">Combo vòi âm tường</button><button class="ctab" data-panel="ban-cau-treo-tuong" role="tab">Combo bàn cầu treo tường</button></div>
+<div class="cpanel on" id="cp-quan-tam"><div class="pkgtrack-wrap"><div class="pkgtrack">
 <div class="pkgset"><a class="mcard" href="goi/goi-10.html"><img src="https://drive.google.com/thumbnail?id=1IIfl4THtWMISMW0RttAr_SE3JeK_c81M&sz=w1600" alt="CS302DT10#W" loading="lazy">
 <div class="bd"><div class="t">Gói 10 triệu — Cơ bản</div>
 <div class="total">10.514.000 ₫</div>
@@ -176,7 +177,7 @@ play(); })();
 <div class="bd"><div class="t">Gói 100 triệu — Đỉnh cao</div>
 <div class="total">99.909.000 ₫</div>
 <div class="items">Bộ G5A · Sen cây nhiệt độ dòng G</div></div></a></div>
-</div></div></div>
+</div></div></div><div class="cpanel" id="cp-sen-am-tuong"><div class="cempty"><b>Combo sen âm tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div><div class="cpanel" id="cp-voi-am-tuong"><div class="cempty"><b>Combo vòi âm tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div><div class="cpanel" id="cp-ban-cau-treo-tuong"><div class="cempty"><b>Combo bàn cầu treo tường</b> đang được Phú Cường cập nhật.<br>Quý khách cần tư vấn ngay, gọi <a href="tel:0912056534">0912 056 534</a> để được hỗ trợ chọn bộ phù hợp.</div></div></div>
 <script>
 (function(){ var wrap=document.querySelector('.pkgtrack-wrap'); if(!wrap) return; var track=wrap.querySelector('.pkgtrack');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,6 +195,13 @@ wrap.addEventListener('click',function(e){ if(moved>6){ e.preventDefault(); e.st
 wrap.addEventListener('touchstart',function(){ auto=false; },{passive:true});
 wrap.addEventListener('touchend',function(){ resumeAt=Date.now()+2500; auto=true; });
 })();
+(function(){ var tabs=document.querySelectorAll('.ctab'); if(!tabs.length) return;
+tabs.forEach(function(t){ t.addEventListener('click',function(){
+  tabs.forEach(function(x){ x.classList.remove('on'); });
+  document.querySelectorAll('.cpanel').forEach(function(p){ p.classList.remove('on'); });
+  t.classList.add('on');
+  var p=document.getElementById('cp-'+t.dataset.panel); if(p)p.classList.add('on');
+}); }); })();
 </script>
 <h2>Sản phẩm gợi ý</h2><p class="sub">Các mẫu nổi bật đang được khách quan tâm tại showroom.</p>
 <div class="grid"><a class="card" href="san-pham/CS902VT.html"
