@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Bàn cầu nắp rửa WASHLET | TOTO Phú Cường</title>
+<meta name="description" content="Bàn cầu nắp rửa WASHLET TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 112 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912…"><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/ban-cau-washlet.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/ban-cau-washlet.html">
+<meta property="og:title" content="Bàn cầu nắp rửa WASHLET | TOTO Phú Cường"><meta property="og:description" content="Bàn cầu nắp rửa WASHLET TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 112 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912…"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Bàn cầu nắp rửa WASHLET</nav><div class="wrap"><h1>Bàn cầu nắp rửa WASHLET</h1><p class="sub">112 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="ewater+"> EWATER+</label><label><input type="checkbox" class="f-tech" value="ewater+ cho lòng bàn cầu"> EWATER+ cho LÒNG BÀN CẦU</label><label><input type="checkbox" class="f-tech" value="ewater+ cho vòi rửa"> EWATER+ cho VÒI RỬA</label><label><input type="checkbox" class="f-tech" value="khử mùi"> KHỬ MÙI</label><label><input type="checkbox" class="f-tech" value="men chống bám bẩn cefiontect"> MEN CHỐNG BÁM BẨN CEFIONTECT</label><label><input type="checkbox" class="f-tech" value="phun sương premist"> PHUN SƯƠNG PREMIST</label><label><input type="checkbox" class="f-tech" value="sưởi ấm bệ ngồi"> SƯỞI ẤM BỆ NGỒI</label><label><input type="checkbox" class="f-tech" value="sấy khô"> SẤY KHÔ</label><label><input type="checkbox" class="f-tech" value="thiết kế vành kín"> THIẾT KẾ VÀNH KÍN</label><label><input type="checkbox" class="f-tech" value="tiết kiệm nước"> TIẾT KIỆM NƯỚC</label><label><input type="checkbox" class="f-tech" value="tự động xả"> TỰ ĐỘNG XẢ</label><label><input type="checkbox" class="f-tech" value="tự động đóng / mở nắp"> TỰ ĐỘNG ĐÓNG / MỞ NẮP</label><label><input type="checkbox" class="f-tech" value="vòi rửa phun bọt khí"> VÒI RỬA PHUN BỌT KHÍ</label><label><input type="checkbox" class="f-tech" value="xả xoáy tornado"> XẢ XOÁY TORNADO</label>
@@ -47,673 +67,673 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/C2-TCF23710AAA-TCF23710AAA-C2.html"
  data-tech="sưởi ấm bệ ngồi phun sương premist" data-badges="" data-price="11782000"
  data-name="C2/TCF23710AAA/TCF23710AAA/C2 WASHLET C2 cơ bản TCF23710AAA Bàn cầu nắp rửa WASHLET Nắp rửa điện tử WASHLET TCF23710AAA WASHLET C2 cơ bản/TCF23710AA cao cấp, chính hãng | TOTO C2 TCF23710AAA TCF23710AAA C2 TCF23710AA C2 TCF23710AA TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1c5hIyGijTpICDLPhxwj4fCv-YIemYxL0&sz=w1600" alt="C2/TCF23710AAA/TCF23710AAA/C2" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1c5hIyGijTpICDLPhxwj4fCv-YIemYxL0&sz=w600" alt="C2/TCF23710AAA/TCF23710AAA/C2 — WASHLET C2 cơ bản" loading="lazy">
  <div class="bd"><div class="code">C2/TCF23710AAA/TCF23710AAA/C2</div>
- <div class="nm">WASHLET C2 cơ bản TCF23710AAA</div>
+ <div class="nm">WASHLET C2 cơ bản</div>
  <div class="price ">11.782.000 ₫</div></div></a><a class="card" href="../san-pham/CS302DW18-W.html"
  data-tech="tiết kiệm nước sưởi ấm bệ ngồi phun sương premist" data-badges="" data-price="12999000"
  data-name="CS302DW18#W CS302DW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng C2 cơ bản TCF23710AAA CS302DW18 cao cấp, chính hãng | TOTO TCF23710AAA CS302DW18#W C2 CS302DW18 TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1RfZFj19wx-VODGsUjYoamY8GwxPqBsjg&sz=w1600" alt="CS302DW18#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RfZFj19wx-VODGsUjYoamY8GwxPqBsjg&sz=w600" alt="CS302DW18#W — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS302DW18#W</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">12.999.000 ₫</div></div></a><a class="card" href="../san-pham/CS302DW26-W.html"
  data-tech="tiết kiệm nước sưởi ấm bệ ngồi phun sương premist khử mùi" data-badges="New Sale" data-price="13304000"
  data-name="CS302DW26#W CS302DW26#W Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa WASHLET dòng S1 - TCF23661GAA CS302DW26#W cao cấp, chính hãng | TOTO CS302DW26#W S1 TCF23661GAA CS302DW26#W CS302DW26#W S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=155NkKrBDoeciThhuk9u0PJzVgsK4EdaO&sz=w1600" alt="CS302DW26#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=155NkKrBDoeciThhuk9u0PJzVgsK4EdaO&sz=w600" alt="CS302DW26#W" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS302DW26#W</div>
- <div class="nm">CS302DW26#W</div>
+ <div class="nm"></div>
  <div class="price ">13.304.000 ₫</div></div></a><a class="card" href="../san-pham/CS326DW18-XW.html"
  data-tech="sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="13922000"
  data-name="CS326DW18#XW CS326DW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng C2 cơ bản TCF23710AAA CS326DW18 cao cấp, chính hãng | TOTO TCF23710AAA CS326DW18#XW C2 CS326DW18 TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1Y7X8HLRYov-3eEJSj5OHchMNMwqTPlr1&sz=w1600" alt="CS326DW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Y7X8HLRYov-3eEJSj5OHchMNMwqTPlr1&sz=w600" alt="CS326DW18#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS326DW18#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">13.922.000 ₫</div></div></a><a class="card" href="../san-pham/CS326DW26-XW.html"
  data-tech="sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô khử mùi" data-badges="New Sale" data-price="14227000"
  data-name="CS326DW26#XW CS326DW26#XW Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa WASHLET dòng S1 - TCF23661GAA CS326DW26#XW cao cấp, chính hãng | TOTO CS326DW26#XW S1 TCF23661GAA CS326DW26#XW CS326DW26#XW S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=1QwBvy5oIuVGjLJ-FT5f8NIHuAt3ln127&sz=w1600" alt="CS326DW26#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QwBvy5oIuVGjLJ-FT5f8NIHuAt3ln127&sz=w600" alt="CS326DW26#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS326DW26#XW</div>
- <div class="nm">CS326DW26#XW</div>
+ <div class="nm"></div>
  <div class="price ">14.227.000 ₫</div></div></a><a class="card" href="../san-pham/CS767CRW12.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="40745000"
  data-name="CS767CRW12 CS767CRW12 Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S7 CS767CRW12 cao cấp, chính hãng | TOTO CS767CRW12 S7 CS767CRW12 CS767CRW12 S7 Thân cầu: C767C Nắp đậy: TCF4911EZ Thân sứ: CW767CV Ống nối sàn: VM3D046Z Bộ bích nối sàn: T53P100VRJ1 Nút trang trí: HF9A874 Bộ cố định: HF90590U Dây cấp: 260033-2 Van dừng: AP004A Hướng dẫn sử dụng và lắp đặt: 1 quyển">
- <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w1600" alt="CS767CRW12" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w600" alt="CS767CRW12" loading="lazy">
  <div class="bd"><div class="code">CS767CRW12</div>
- <div class="nm">CS767CRW12</div>
+ <div class="nm"></div>
  <div class="price ">40.745.000 ₫</div></div></a><a class="card" href="../san-pham/CS767CRW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="22277000"
  data-name="CS767CRW24#XW CS767CRW24 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CS767CRW24 cao cấp, chính hãng | TOTO TCF33461GAA CS767CRW24#XW CS767CRW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1lC3oMSkYB8nLXqgFv8I1LQNoqjxGEFjt&sz=w1600" alt="CS767CRW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1lC3oMSkYB8nLXqgFv8I1LQNoqjxGEFjt&sz=w600" alt="CS767CRW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS767CRW24#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS767CRW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="29563000"
  data-name="CS767CRW25#XW CS767CRW25 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS767RW25 cao cấp, chính hãng | TOTO TCF34461GAA CS767CRW25#XW CS767CRW25 CS767RW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1qtD0D7LO3Eyzt0BgZlG0IAaeZdwX6X9G&sz=w1600" alt="CS767CRW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1qtD0D7LO3Eyzt0BgZlG0IAaeZdwX6X9G&sz=w600" alt="CS767CRW25#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS767CRW25#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RW18-XW.html"
  data-tech="men chống bám bẩn cefiontect sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="16828000"
  data-name="CS767RW18#XW CS767RW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng C2 cơ bản TCF23710AAA CS767RW18 cao cấp, chính hãng | TOTO TCF23710AAA CS767RW18#XW C2 CS767RW18 TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1DAU1Ftwee6C3QP1nYDNsZFWwwLgqx9bu&sz=w1600" alt="CS767RW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DAU1Ftwee6C3QP1nYDNsZFWwwLgqx9bu&sz=w600" alt="CS767RW18#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS767RW18#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">16.828.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="22277000"
  data-name="CS767RW24#XW CS767RW24 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CS767RW24 cao cấp, chính hãng | TOTO TCF33461GAA CS767RW24#XW CS767RW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1V4YFziv_ymDpJrxugIGum-CNAwWGSnWP&sz=w1600" alt="CS767RW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1V4YFziv_ymDpJrxugIGum-CNAwWGSnWP&sz=w600" alt="CS767RW24#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS767RW24#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="29563000"
  data-name="CS767RW25#XW CS767CRW25 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS767RW25 cao cấp, chính hãng | TOTO TCF34461GAA CS767RW25#XW CS767CRW25 CS767RW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1AKkHeUmme8g82IzRIsnRFGxg26SQzVxc&sz=w1600" alt="CS767RW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1AKkHeUmme8g82IzRIsnRFGxg26SQzVxc&sz=w600" alt="CS767RW25#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS767RW25#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RW26-XW.html"
  data-tech="men chống bám bẩn cefiontect sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước khử mùi" data-badges="New Sale" data-price="17133000"
  data-name="CS767RW26#XW CS767RW26#XW Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa WASHLET dòng S1 - TCF23661GAA CS767RW26#XW cao cấp, chính hãng | TOTO CS767RW26#XW S1 TCF23661GAA CS767RW26#XW CS767RW26#XW S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=17OaqKCwDcipqKlTE_dQ_ZlrLdajFizR1&sz=w1600" alt="CS767RW26#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17OaqKCwDcipqKlTE_dQ_ZlrLdajFizR1&sz=w600" alt="CS767RW26#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS767RW26#XW</div>
- <div class="nm">CS767RW26#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.133.000 ₫</div></div></a><a class="card" href="../san-pham/CS769CDRW12.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="40745000"
  data-name="CS769CDRW12 CS769CDRW12 Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S7 CS769CDRW12 cao cấp, chính hãng | TOTO CS769CDRW12 S7 CS769CDRW12 CS769CDRW12 S7">
- <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w1600" alt="CS769CDRW12" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w600" alt="CS769CDRW12" loading="lazy">
  <div class="bd"><div class="code">CS769CDRW12</div>
- <div class="nm">CS769CDRW12</div>
+ <div class="nm"></div>
  <div class="price ">40.745.000 ₫</div></div></a><a class="card" href="../san-pham/CS769CDRW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New" data-price="22277000"
  data-name="CS769CDRW24#XW CS769CDRW24 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET S2 - TCF33461GAA CS769CDRW24 cao cấp, chính hãng | TOTO TCF33461GAA CS769CDRW24#XW CS769CDRW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1a3UICTDJoRhlSTLcyCd3rOV8mznKNUKV&sz=w1600" alt="CS769CDRW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1a3UICTDJoRhlSTLcyCd3rOV8mznKNUKV&sz=w600" alt="CS769CDRW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS769CDRW24#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS769CDRW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New" data-price="29563000"
  data-name="CS769CDRW25#XW CS769CDRW25 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS769CDRW25 cao cấp, chính hãng | TOTO TCF34461GAA CS769CDRW25#XW CS769CDRW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1kPxttJwh8mmEAvYiHyQlTt3M_tT8x0WA&sz=w1600" alt="CS769CDRW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1kPxttJwh8mmEAvYiHyQlTt3M_tT8x0WA&sz=w600" alt="CS769CDRW25#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS769CDRW25#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRW18-XW.html"
  data-tech="men chống bám bẩn cefiontect sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="16828000"
  data-name="CS769DRW18#XW CS769DRW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa WASHLET Series C2 cơ bản TCF23710AAA CS769DRW18 cao cấp, chính hãng | TOTO TCF23710AAA CS769DRW18#XW C2 CS769DRW18 TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1-v-8lN_VETo7RJsrrpkNoypCJtUh_MLl&sz=w1600" alt="CS769DRW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-v-8lN_VETo7RJsrrpkNoypCJtUh_MLl&sz=w600" alt="CS769DRW18#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS769DRW18#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">16.828.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="22277000"
  data-name="CS769DRW24#XW CS769DRW24 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET S2 - TCF33461GAA CS769DRW24 cao cấp, chính hãng | TOTO TCF33461GAA CS769DRW24#XW CS769DRW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1W1NM7yynskwNGdZs307S7hL7QJ0N18Lc&sz=w1600" alt="CS769DRW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1W1NM7yynskwNGdZs307S7hL7QJ0N18Lc&sz=w600" alt="CS769DRW24#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS769DRW24#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New" data-price="29563000"
  data-name="CS769DRW25#XW CS769DRW25 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS769DRW25 cao cấp, chính hãng | TOTO TCF34461GAA CS769DRW25#XW CS769DRW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1EGm8dsLAWxs5SocIa8QfVoQcUpoJWsyw&sz=w1600" alt="CS769DRW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EGm8dsLAWxs5SocIa8QfVoQcUpoJWsyw&sz=w600" alt="CS769DRW25#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS769DRW25#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRW26-XW.html"
  data-tech="men chống bám bẩn cefiontect sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="17133000"
  data-name="CS769DRW26#XW CS769DRW26#XW Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa WASHLET dòng S1 - TCF23661GAA CS769DRW26#XW cao cấp, chính hãng | TOTO CS769DRW26#XW S1 TCF23661GAA CS769DRW26#XW CS769DRW26#XW S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=1jpAf0idMe7xmzaBE2yKEJKgLg_P6YtDw&sz=w1600" alt="CS769DRW26#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1jpAf0idMe7xmzaBE2yKEJKgLg_P6YtDw&sz=w600" alt="CS769DRW26#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS769DRW26#XW</div>
- <div class="nm">CS769DRW26#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.133.000 ₫</div></div></a><a class="card" href="../san-pham/CS838CDW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="22277000"
  data-name="CS838CDW24#XW CS838CDW24 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CS838CDW24 cao cấp, chính hãng | TOTO TCF33461GAA CS838CDW24#XW CS838CDW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838CDW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS838CDW24#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS838CDW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="29563000"
  data-name="CS838CDW25#XW CS838CDW25 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS838CDW25 cao cấp, chính hãng | TOTO TCF34461GAA CS838CDW25#XW CS838CDW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=15fACveE_8p7iR6gsjsvo7L0snyHvQoSK&sz=w1600" alt="CS838CDW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=15fACveE_8p7iR6gsjsvo7L0snyHvQoSK&sz=w600" alt="CS838CDW25#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS838CDW25#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS838DW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="22277000"
  data-name="CS838DW24#XW CS838DW24 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S2 – TCF33461GAA CS838DW24 cao cấp, chính hãng | TOTO TCF33461GAA CS838DW24#XW CS838DW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1EcrGrHDzdphfaVJf8UJpFSK98fTePdIm&sz=w1600" alt="CS838DW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EcrGrHDzdphfaVJf8UJpFSK98fTePdIm&sz=w600" alt="CS838DW24#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS838DW24#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS838DW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="29563000"
  data-name="CS838DW25#XW CS838DW25 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS838DW25 cao cấp, chính hãng | TOTO TCF34461GAA CS838DW25#XW CS838DW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=13rMHzGwg99ZNZUfsE5vn5KATabwNqjdw&sz=w1600" alt="CS838DW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=13rMHzGwg99ZNZUfsE5vn5KATabwNqjdw&sz=w600" alt="CS838DW25#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS838DW25#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS945PDW18-XW.html"
  data-tech="phun sương premist men chống bám bẩn cefiontect sưởi ấm bệ ngồi" data-badges="" data-price="18016000"
  data-name="CS945PDW18#XW CS945PDW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 2 khối kết hợp với WASHLET Series C2 CS945PDW18 cao cấp, chính hãng | TOTO TCF23710AAA CS945PDW18#XW C2 CS945PDW18">
- <img src="https://drive.google.com/thumbnail?id=1B0oJPyrUfHlo2s1CuE3QWhxdNASTfOzo&sz=w1600" alt="CS945PDW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1B0oJPyrUfHlo2s1CuE3QWhxdNASTfOzo&sz=w600" alt="CS945PDW18#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS945PDW18#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">18.016.000 ₫</div></div></a><a class="card" href="../san-pham/CS986CGW12.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="42287000"
  data-name="CS986CGW12 CS986CGW12 Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S7 CS986CGW12 cao cấp, chính hãng | TOTO CS986CGW12 S7 CS986CGW12 CS986CGW12 S7">
- <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w1600" alt="CS986CGW12" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w600" alt="CS986CGW12" loading="lazy">
  <div class="bd"><div class="code">CS986CGW12</div>
- <div class="nm">CS986CGW12</div>
+ <div class="nm"></div>
  <div class="price ">42.287.000 ₫</div></div></a><a class="card" href="../san-pham/CS986CGW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="23917000"
  data-name="CS986CGW24#XW CS986CGW24 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CS986CGW24 cao cấp, chính hãng | TOTO TCF33461GAA CS986CGW24#XW CS986CGW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1uWvuXjS5PkQo8MGGQnYHKLbIbnEKpmaM&sz=w1600" alt="CS986CGW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1uWvuXjS5PkQo8MGGQnYHKLbIbnEKpmaM&sz=w600" alt="CS986CGW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS986CGW24#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">23.917.000 ₫</div></div></a><a class="card" href="../san-pham/CS986CGW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="31202000"
  data-name="CS986CGW25#XW CS986CGW25 Bàn cầu 2 khối (loại giấu dây), kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS986CGW25 cao cấp, chính hãng | TOTO TCF34461GAA CS986CGW25#XW CS986CGW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=15d_70bHMJfAFQPtCKJiNNHPTfV9zC9jR&sz=w1600" alt="CS986CGW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=15d_70bHMJfAFQPtCKJiNNHPTfV9zC9jR&sz=w600" alt="CS986CGW25#XW — Bàn cầu 2 khối (loại giấu dây), kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS986CGW25#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây), kèm nắp rửa điện tử</div>
  <div class="price ">31.202.000 ₫</div></div></a><a class="card" href="../san-pham/CS986GW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="23917000"
  data-name="CS986GW24#XW CS986GW24 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CS986GW24 cao cấp, chính hãng | TOTO TCF33461GAA CS986GW24#XW CS986GW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=19cWZg1mqotk9O4PfcE9PyhtmT_a8_lXa&sz=w1600" alt="CS986GW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19cWZg1mqotk9O4PfcE9PyhtmT_a8_lXa&sz=w600" alt="CS986GW24#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS986GW24#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">23.917.000 ₫</div></div></a><a class="card" href="../san-pham/CS986GW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New" data-price="31202000"
  data-name="CS986GW25#XW CS986GW25 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu hai khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA CS986GW25 cao cấp, chính hãng | TOTO TCF34461GAA CS986GW25#XW CS986GW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1HVkXDS26arX8jgwD8GBnw4ILLL8PkX1-&sz=w1600" alt="CS986GW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HVkXDS26arX8jgwD8GBnw4ILLL8PkX1-&sz=w600" alt="CS986GW25#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS986GW25#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">31.202.000 ₫</div></div></a><a class="card" href="../san-pham/MS625CDW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp xả xoáy tornado vòi rửa phun bọt khí" data-badges="Sale" data-price="52144000"
  data-name="MS625CDW23#XW MS625CDW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF47360GAA MS625CDW23#XW MS625CDW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w600" alt="MS625CDW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS625CDW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">52.144.000 ₫</div></div></a><a class="card" href="../san-pham/MS625CDW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="33009000"
  data-name="MS625CDW24#XW MS625CDW24 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA MS625CDW24 cao cấp, chính hãng | TOTO TCF33461GAA MS625CDW24#XW MS625CDW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1LOOKi6iSLjFk8iVHNQlzHJF0y_LkQqNE&sz=w1600" alt="MS625CDW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LOOKi6iSLjFk8iVHNQlzHJF0y_LkQqNE&sz=w600" alt="MS625CDW24#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS625CDW24#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">33.009.000 ₫</div></div></a><a class="card" href="../san-pham/MS625CDW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="40294000"
  data-name="MS625CDW25#XW MS625CDW25 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 - TCF34461GAA MS625CDW25 cao cấp, chính hãng | TOTO TCF34461GAA MS625CDW25#XW MS625CDW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1q30tTSmuRXlJfe9caMzKKMxLOlg83rq4&sz=w1600" alt="MS625CDW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1q30tTSmuRXlJfe9caMzKKMxLOlg83rq4&sz=w600" alt="MS625CDW25#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS625CDW25#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">40.294.000 ₫</div></div></a><a class="card" href="../san-pham/MS625DW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="33009000"
  data-name="MS625DW24#XW MS625DW24 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461AA MS625DW24 cao cấp, chính hãng | TOTO TCF33461GAA MS625DW24#XW MS625DW24 S2 TCF33461AA">
- <img src="https://drive.google.com/thumbnail?id=1FDZoTHTZugNHCMYZqKs2QMfM0DKlh9Q_&sz=w1600" alt="MS625DW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1FDZoTHTZugNHCMYZqKs2QMfM0DKlh9Q_&sz=w600" alt="MS625DW24#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS625DW24#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">33.009.000 ₫</div></div></a><a class="card" href="../san-pham/MS625DW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="40294000"
  data-name="MS625DW25#XW MS625DW25 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS625DW25 cao cấp, chính hãng | TOTO TCF34461GAA MS625DW25#XW MS625DW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1VjrUSH8mJI5GdfIXFMDP5NYGGOmYTSxQ&sz=w1600" alt="MS625DW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VjrUSH8mJI5GdfIXFMDP5NYGGOmYTSxQ&sz=w600" alt="MS625DW25#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS625DW25#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">40.294.000 ₫</div></div></a><a class="card" href="../san-pham/MS636CDRW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="Sale" data-price="56926000"
  data-name="MS636CDRW23#XW MS636CDRW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF47360GAA MS636CDRW23#XW MS636CDRW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1oXZVUvGiZW1nSxVTX2GK2YUTWGvjA_SP&sz=w1600" alt="MS636CDRW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1oXZVUvGiZW1nSxVTX2GK2YUTWGvjA_SP&sz=w600" alt="MS636CDRW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS636CDRW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">56.926.000 ₫</div></div></a><a class="card" href="../san-pham/MS823CDRW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="Sale" data-price="54461000"
  data-name="MS823CDRW23#XW MS823CDRW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF47360GAA MS823CDRW23#XW MS823CDRW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1dH0TP1Z02yFj5SWmpS76joe0KqMmBBa_&sz=w1600" alt="MS823CDRW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1dH0TP1Z02yFj5SWmpS76joe0KqMmBBa_&sz=w600" alt="MS823CDRW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS823CDRW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">54.461.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW23-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi phun sương premist sấy khô tự động đóng / mở nắp vòi rửa phun bọt khí" data-badges="Sale" data-price="42356000"
  data-name="MS857CDW23#XW MS857CDW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng S7 - TCF47360GAA MS857CDW23 cao cấp, chính hãng | TOTO TCF47360GAA MS857CDW23#XW MS857CDW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w1600" alt="MS857CDW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w600" alt="MS857CDW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS857CDW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">42.356.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW24-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="22886000"
  data-name="MS857CDW24#XW MS857CDW24 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET S2 - TCF33461GAA MS857CDW24 cao cấp, chính hãng | TOTO TCF33461GAA MS857CDW24#XW MS857CDW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1eeL-Iiv4-X4pI9xpp8klWTn3ywIwZRrM&sz=w1600" alt="MS857CDW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1eeL-Iiv4-X4pI9xpp8klWTn3ywIwZRrM&sz=w600" alt="MS857CDW24#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857CDW24#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">22.886.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW25-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="30171000"
  data-name="MS857CDW25#XW MS857CDW25 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET S5 - TCF34461GAA MS857CDW25 cao cấp, chính hãng | TOTO TCF34461GAA MS857CDW25#XW MS857CDW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1YVGTO71lGXdVP_CvW_5L2A5g_uECMiS7&sz=w1600" alt="MS857CDW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1YVGTO71lGXdVP_CvW_5L2A5g_uECMiS7&sz=w600" alt="MS857CDW25#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857CDW25#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">30.171.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW26-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín phun sương premist sưởi ấm bệ ngồi khử mùi" data-badges="New Sale" data-price="17722000"
  data-name="MS857CDW26#XW MS857CDW26#XW Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng S1 - TCF23661GAA MS857CDW26#XW cao cấp, chính hãng | TOTO MS857CDW26#XW S1 TCF23661GAA MS857CDW26#XW MS857CDW26#XW S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=1aXVb75GEQsAG_ZfLgrFrbP4xvGdkK0Zr&sz=w1600" alt="MS857CDW26#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1aXVb75GEQsAG_ZfLgrFrbP4xvGdkK0Zr&sz=w600" alt="MS857CDW26#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857CDW26#XW</div>
- <div class="nm">MS857CDW26#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.722.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DW14-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín ewater+ ewater+ cho vòi rửa khử mùi phun sương premist sấy khô" data-badges="" data-price="30171000"
  data-name="MS857DW14#XW MS857DW14 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng C5 - TCF24410AAA MS857DW14 cao cấp, chính hãng | TOTO TCF24410AAA MS857DW14#XW C5 MS857DW14 TCF24410AAA">
- <img src="https://drive.google.com/thumbnail?id=1LrzjpfKp5yobECFdVxGdWF_3Ie7vEh8u&sz=w1600" alt="MS857DW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LrzjpfKp5yobECFdVxGdWF_3Ie7vEh8u&sz=w600" alt="MS857DW14#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS857DW14#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">30.171.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DW18-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín phun sương premist sưởi ấm bệ ngồi" data-badges="" data-price="17417000"
  data-name="MS857DW18#XW MS857DW18 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng C2 cơ bản - TCF23710AAA MS857DW18 cao cấp, chính hãng | TOTO TCF23710AAA MS857DW18#XW C2 MS857DW18 TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1JU3Msd9Zmev-uV_X2ULPWghZJvZ0FYLm&sz=w1600" alt="MS857DW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JU3Msd9Zmev-uV_X2ULPWghZJvZ0FYLm&sz=w600" alt="MS857DW18#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS857DW18#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">17.417.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DW24-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín ewater+ cho vòi rửa khử mùi phun sương premist sấy khô" data-badges="New Sale" data-price="22886000"
  data-name="MS857DW24#XW MS857DW24 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA MS857DW24 cao cấp, chính hãng | TOTO TCF33461GAA MS857DW24#XW MS857DW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1OEO6FIrgSCzhxTT5R9MdY4Y4uHqOEvlO&sz=w1600" alt="MS857DW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1OEO6FIrgSCzhxTT5R9MdY4Y4uHqOEvlO&sz=w600" alt="MS857DW24#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857DW24#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.886.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DW25-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="30171000"
  data-name="MS857DW25#XW MS857DW25 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET S5 - TCF34461GAA MS857DW25 cao cấp, chính hãng | TOTO TCF34461GAA MS857DW25#XW MS857DW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=13rK7zkaggLiE-kNbME_330PXGZQTB_rU&sz=w1600" alt="MS857DW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=13rK7zkaggLiE-kNbME_330PXGZQTB_rU&sz=w600" alt="MS857DW25#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857DW25#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">30.171.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DW26-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín phun sương premist sưởi ấm bệ ngồi khử mùi" data-badges="New Sale" data-price="17722000"
  data-name="MS857DW26#XW MS857DW26#XW Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng S1 - TCF23661GAA MS857DW26#XW cao cấp, chính hãng | TOTO MS857DW26#XW S1 TCF23661GAA MS857DW26#XW MS857DW26#XW S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=1Q2CnK8Fe9GKw_RYh37Hk8OrE0TIc4Kxe&sz=w1600" alt="MS857DW26#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Q2CnK8Fe9GKw_RYh37Hk8OrE0TIc4Kxe&sz=w600" alt="MS857DW26#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857DW26#XW</div>
- <div class="nm">MS857DW26#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.722.000 ₫</div></div></a><a class="card" href="../san-pham/MS885CDW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="Sale" data-price="44359000"
  data-name="MS885CDW23#XW MS885CDW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S7 - TCF47360GAA MS885CDW23 cao cấp, chính hãng | TOTO TCF47360GAA MS885CDW23#XW MS885CDW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w1600" alt="MS885CDW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w600" alt="MS885CDW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS885CDW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">44.359.000 ₫</div></div></a><a class="card" href="../san-pham/MS885CDW24-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="24958000"
  data-name="MS885CDW24#XW MS885CDW24 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 – TCF33461GAA MS885CDW24 cao cấp, chính hãng | TOTO TCF33461GAA MS885CDW24#XW MS885CDW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1cFA_BGLTBUMtECa8LDnd0NOUeZRdH4fQ&sz=w1600" alt="MS885CDW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cFA_BGLTBUMtECa8LDnd0NOUeZRdH4fQ&sz=w600" alt="MS885CDW24#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS885CDW24#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">24.958.000 ₫</div></div></a><a class="card" href="../san-pham/MS885CDW25-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="32233000"
  data-name="MS885CDW25#XW MS885CDW25 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS885CDW25 cao cấp, chính hãng | TOTO TCF34461GAA MS885CDW25#XW MS885CDW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1ghcSZLO1wf2cTKytcQrYc-VPQGEO-dGy&sz=w1600" alt="MS885CDW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ghcSZLO1wf2cTKytcQrYc-VPQGEO-dGy&sz=w600" alt="MS885CDW25#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS885CDW25#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">32.233.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DW24-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="24958000"
  data-name="MS885DW24#XW MS885DW24 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 – TCF33461GAA MS885DW24 cao cấp, chính hãng | TOTO TCF33461GAA MS885DW24#XW MS885DW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1sOuFCdCKSFakVXd7EINQ05O4rMKu4maN&sz=w1600" alt="MS885DW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sOuFCdCKSFakVXd7EINQ05O4rMKu4maN&sz=w600" alt="MS885DW24#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS885DW24#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">24.958.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DW25-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="32233000"
  data-name="MS885DW25#XW MS885DW25 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS885DW25 cao cấp, chính hãng | TOTO TCF34461GAA MS885DW25#XW MS885DW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1p5J9512neLOscTJuP2wBdpERLuSUxJne&sz=w1600" alt="MS885DW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1p5J9512neLOscTJuP2wBdpERLuSUxJne&sz=w600" alt="MS885DW25#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS885DW25#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">32.233.000 ₫</div></div></a><a class="card" href="../san-pham/MS887CRW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="Sale" data-price="46411000"
  data-name="MS887CRW23#XW MS887CRW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S7 - TCF47360GAA MS887CRW23 cao cấp, chính hãng | TOTO TCF47360GAA MS887CRW23#XW MS887CRW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w1600" alt="MS887CRW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w600" alt="MS887CRW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS887CRW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">46.411.000 ₫</div></div></a><a class="card" href="../san-pham/MS887CRW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="27079000"
  data-name="MS887CRW24#XW MS887CRW24 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 – TCF33461AA MS887CRW24 cao cấp, chính hãng | TOTO TCF33461GAA MS887CRW24#XW MS887CRW24 S2 TCF33461AA">
- <img src="https://drive.google.com/thumbnail?id=1wR1m6-dVnFOGk6EGBP2wfq2Jn9P2JII7&sz=w1600" alt="MS887CRW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1wR1m6-dVnFOGk6EGBP2wfq2Jn9P2JII7&sz=w600" alt="MS887CRW24#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS887CRW24#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS887CRW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="34354000"
  data-name="MS887CRW25#XW MS887CRW25 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS887CRW25 cao cấp, chính hãng | TOTO TCF34461GAA MS887CRW25#XW MS887CRW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1cOKsH4MHQmXyqONKHqbQRHnVvaWH1FH5&sz=w1600" alt="MS887CRW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cOKsH4MHQmXyqONKHqbQRHnVvaWH1FH5&sz=w600" alt="MS887CRW25#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS887CRW25#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RW24-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="27079000"
  data-name="MS887RW24#XW MS887RW24 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng S2 TCF33461GAA MS887RW24 cao cấp, chính hãng | TOTO TCF33461GAA MS887RW24#XW MS887RW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1J61EOr84yQLiHUat5IJkcX0PcXo8NkpE&sz=w1600" alt="MS887RW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1J61EOr84yQLiHUat5IJkcX0PcXo8NkpE&sz=w600" alt="MS887RW24#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS887RW24#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RW25-XW.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="34354000"
  data-name="MS887RW25#XW MS887RW25 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS887RW25 cao cấp, chính hãng | TOTO TCF34461GAA MS887RW25#XW MS887RW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1krulE9DUlQRW00uIiH3L3azrVLHGUzaI&sz=w1600" alt="MS887RW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1krulE9DUlQRW00uIiH3L3azrVLHGUzaI&sz=w600" alt="MS887RW25#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS887RW25#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS889CDRW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="Sale" data-price="46411000"
  data-name="MS889CDRW23#XW MS889CDRW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S7 - TCF47360GAA MS889CDRW23 cao cấp, chính hãng | TOTO TCF47360GAA MS889CDRW23#XW MS889CDRW23 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w1600" alt="MS889CDRW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w600" alt="MS889CDRW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS889CDRW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">46.411.000 ₫</div></div></a><a class="card" href="../san-pham/MS889CDRW24-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="27079000"
  data-name="MS889CDRW24#XW MS889CDRW24 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA MS889CDRW24 cao cấp, chính hãng | TOTO TCF33461GAA MS889CDRW24#XW MS889CDRW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1-jJSoILjhpiMXwD19jJ5-f8BvVoSmXC4&sz=w1600" alt="MS889CDRW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-jJSoILjhpiMXwD19jJ5-f8BvVoSmXC4&sz=w600" alt="MS889CDRW24#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS889CDRW24#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS889CDRW25-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="34354000"
  data-name="MS889CDRW25#XW MS889CDRW25 Bàn cầu 1 khối (loại giấu dây), kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS889CDRW25 cao cấp, chính hãng | TOTO TCF34461GAA MS889CDRW25#XW MS889CDRW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=1n7TzbHYYEa-QD4GmaN2ZCxJvNwIIUrdn&sz=w1600" alt="MS889CDRW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1n7TzbHYYEa-QD4GmaN2ZCxJvNwIIUrdn&sz=w600" alt="MS889CDRW25#XW — Bàn cầu 1 khối (loại giấu dây), kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS889CDRW25#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây), kèm nắp rửa điện tử</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRW24-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước" data-badges="New Sale" data-price="27079000"
  data-name="MS889DRW24#XW MS889DRW24 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA MS889DRW24 cao cấp, chính hãng | TOTO TCF33461GAA MS889DRW24#XW MS889DRW24 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1CPaVe9jGytnSgS_0JVsdY3Pl5Ao2Ismb&sz=w1600" alt="MS889DRW24#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1CPaVe9jGytnSgS_0JVsdY3Pl5Ao2Ismb&sz=w600" alt="MS889DRW24#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS889DRW24#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRW25-XW.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi tiết kiệm nước thiết kế vành kín xả xoáy tornado" data-badges="New Sale" data-price="34354000"
  data-name="MS889DRW25#XW MS889DRW25 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S5 – TCF34461GAA MS889DRW25 cao cấp, chính hãng | TOTO TCF34461GAA MS889DRW25#XW MS889DRW25 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=10xCRE_yshLJSOm926sEML00U_tj7T1MJ&sz=w1600" alt="MS889DRW25#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10xCRE_yshLJSOm926sEML00U_tj7T1MJ&sz=w600" alt="MS889DRW25#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS889DRW25#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/TCF23661GAA.html"
  data-tech="sưởi ấm bệ ngồi phun sương premist khử mùi" data-badges="New Sale" data-price="12135000"
  data-name="TCF23661GAA TCF23661GAA Bàn cầu nắp rửa WASHLET Nắp rửa điện tử WASHLET dòng S1 - TCF23661GAA TCF23661GAA cao cấp, chính hãng | TOTO TCF23661GAA S1 TCF23661GAA TCF23661GAA S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=1uq3ak7l86tk-NkLIWY7Qqx0fECcBicKB&sz=w1600" alt="TCF23661GAA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1uq3ak7l86tk-NkLIWY7Qqx0fECcBicKB&sz=w600" alt="TCF23661GAA" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TCF23661GAA</div>
- <div class="nm">TCF23661GAA</div>
+ <div class="nm"></div>
  <div class="price ">12.135.000 ₫</div></div></a><a class="card" href="../san-pham/TCF33461GAA.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="31409000"
  data-name="TCF33461GAA MS188VKW24/T53P100VR Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kết hợp nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA MS188VKW24/T53P100VR cao cấp, chính hãng | TOTO TCF33461GAA MS188VKW24#XW MS188VKW24 S2 T53P100VR TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1XpVQ48LwhsNEfX8vk9mwkGnftdnxy7O6&sz=w1600" alt="TCF33461GAA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1XpVQ48LwhsNEfX8vk9mwkGnftdnxy7O6&sz=w600" alt="TCF33461GAA — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TCF33461GAA</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">31.409.000 ₫</div></div></a><a class="card" href="../san-pham/TCF34461GAA.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="New Sale" data-price="38684000"
  data-name="TCF34461GAA MS188VKW25/T53P100VR Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kết hợp nắp rửa điện tử WASHLET dòng S5 - TCF34461GAA MS188VKW25/T53P100VR cao cấp, chính hãng | TOTO TCF34461GAA MS188VKW25#XW MS188VKW25 S5 T53P100VR TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=17ks51QZbQcMKeZ6yDxlGGOhirUuATjAU&sz=w1600" alt="TCF34461GAA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17ks51QZbQcMKeZ6yDxlGGOhirUuATjAU&sz=w600" alt="TCF34461GAA — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TCF34461GAA</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">38.684.000 ₫</div></div></a><a class="card" href="../san-pham/TCF47360GAA.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="Sale" data-price="50603000"
  data-name="TCF47360GAA MS188VKW23/T53P100VR Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET dòng S7 - TCF47360GAA MS188VKW23/T53P100VR cao cấp, chính hãng | TOTO TCF47360GAA MS188VKW23#XW MS188VKW23 S7 T53P100VR TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=14nlZMf05Spm55WeFlOeD3Akl6Yh553fZ&sz=w1600" alt="TCF47360GAA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14nlZMf05Spm55WeFlOeD3Akl6Yh553fZ&sz=w600" alt="TCF47360GAA — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TCF47360GAA</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">50.603.000 ₫</div></div></a><a class="card" href="../san-pham/TCF76311GAA-NW1.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp tự động xả xả xoáy tornado" data-badges="New Sale" data-price="66508000"
  data-name="TCF76311GAA#NW1 CW878BA/TCF76311GAA/T53P100VR NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương Bàn cầu nắp rửa WASHLET CW878BA#XW TCF76311GAA#NW1 TCF76311GAA CW878BA G5A T53P100VR TCF76311GAA">
- <img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TCF76311GAA#NW1</div>
  <div class="nm">NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương</div>
  <div class="price ">66.508.000 ₫</div></div></a><a class="card" href="../san-pham/TCF9433A.html"
  data-tech="tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="66508000"
  data-name="TCF9433A C971/TCF9433A Bàn cầu điện tử dòng GG kèm nắp rửa điện tử — #NW1 Nắp rửa điện tử WASHLET tích hợp: công nghệ Bàn cầu nắp rửa WASHLET Bàn cầu điện tử GG C971/TCF9433A cao cấp, chính hãng | TOTO TCF9433A C971 TCF9433A">
- <img src="https://drive.google.com/thumbnail?id=1WTh1wC56ND5GQyRxtleiaFyabfVrF05D&sz=w1600" alt="TCF9433A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1WTh1wC56ND5GQyRxtleiaFyabfVrF05D&sz=w600" alt="TCF9433A — Bàn cầu điện tử dòng GG kèm nắp rửa điện tử — #NW1 Nắp rửa điện tử WASHLET tích hợp: công nghệ" loading="lazy">
  <div class="bd"><div class="code">TCF9433A</div>
  <div class="nm">Bàn cầu điện tử dòng GG kèm nắp rửa điện tử — #NW1 Nắp rửa điện tử WASHLET tích hợp: công nghệ</div>
  <div class="price ">66.508.000 ₫</div></div></a><a class="card" href="../san-pham/MS855CDW23-XW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp vòi rửa phun bọt khí xả xoáy tornado" data-badges="" data-price="42483000"
  data-name="MS855CDW23#XW MS855CDW23 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF47360GAA MS855CDW23#XW TCF47360GAA MS855CDW23#XW">
- <img src="https://drive.google.com/thumbnail?id=1k_NIuSpQyj7paeq9CiLOJWESYXDhNNp7&sz=w1600" alt="MS855CDW23#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1k_NIuSpQyj7paeq9CiLOJWESYXDhNNp7&sz=w600" alt="MS855CDW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS855CDW23#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">42.483.000 ₫</div></div></a><a class="card" href="../san-pham/MS625CDW17-XW.html"
  data-tech="" data-badges="" data-price="33009000"
  data-name="MS625CDW17#XW MS625CDW17 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23460AAA MS625CDW17#XW TCF23460AAA MS625CDW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w600" alt="MS625CDW17#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS625CDW17#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">33.009.000 ₫</div></div></a><a class="card" href="../san-pham/MS625DW16-XW.html"
  data-tech="" data-badges="" data-price="33009000"
  data-name="MS625DW16#XW MS625DW16 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA MS625DW16#XW TCF23410AAA MS625DW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625DW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w600" alt="MS625DW16#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS625DW16#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">33.009.000 ₫</div></div></a><a class="card" href="../san-pham/TCF23410AAA.html"
  data-tech="" data-badges="" data-price="31409000"
  data-name="TCF23410AAA TCF23410AAA Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA MS188VKW16#XW TCF23410AAA MS188VKW16#XW">
- <img src="../assets/TCF23410AAA/img/anh-01.jpg" alt="TCF23410AAA" loading="lazy">
+ <img src="../assets/TCF23410AAA/img/anh-01.jpg" alt="TCF23410AAA — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">TCF23410AAA</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">31.409.000 ₫</div></div></a><a class="card" href="../san-pham/MS889CDRW17-XW.html"
  data-tech="" data-badges="" data-price="27079000"
  data-name="MS889CDRW17#XW MS889CDRW17 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23460AAA MS889CDRW17#XW TCF23460AAA MS889CDRW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w1600" alt="MS889CDRW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w600" alt="MS889CDRW17#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS889CDRW17#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRW16-XW.html"
  data-tech="" data-badges="" data-price="27079000"
  data-name="MS889DRW16#XW MS889DRW16 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23410AAA MS889DRW16#XW TCF23410AAA MS889DRW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w1600" alt="MS889DRW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w600" alt="MS889DRW16#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS889DRW16#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS887CRW17-XW.html"
  data-tech="" data-badges="" data-price="27079000"
  data-name="MS887CRW17#XW MS887CRW17 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23460AAA MS887CRW17#XW TCF23460AAA MS887CRW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w1600" alt="MS887CRW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w600" alt="MS887CRW17#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS887CRW17#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RW16-XW.html"
  data-tech="" data-badges="" data-price="27079000"
  data-name="MS887RW16#XW MS887RW16 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA MS887RW16#XW TCF23410AAA MS887RW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w1600" alt="MS887RW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w600" alt="MS887RW16#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS887RW16#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">27.079.000 ₫</div></div></a><a class="card" href="../san-pham/MS885CDW17-XW.html"
  data-tech="" data-badges="" data-price="24958000"
  data-name="MS885CDW17#XW MS885CDW17 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23460AAA MS885CDW17#XW TCF23460AAA MS885CDW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w1600" alt="MS885CDW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w600" alt="MS885CDW17#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS885CDW17#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">24.958.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DW16-XW.html"
  data-tech="" data-badges="" data-price="24958000"
  data-name="MS885DW16#XW MS885DW16 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA MS885DW16#XW TCF23410AAA MS885DW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w1600" alt="MS885DW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w600" alt="MS885DW16#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS885DW16#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">24.958.000 ₫</div></div></a><a class="card" href="../san-pham/MS855CDW17-XW.html"
  data-tech="" data-badges="" data-price="23024000"
  data-name="MS855CDW17#XW MS855CDW17 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET (loại Bàn cầu nắp rửa WASHLET TCF23460AAA MS855CDW17#XW TCF23460AAA MS855CDW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1k_NIuSpQyj7paeq9CiLOJWESYXDhNNp7&sz=w1600" alt="MS855CDW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1k_NIuSpQyj7paeq9CiLOJWESYXDhNNp7&sz=w600" alt="MS855CDW17#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET (loại" loading="lazy">
  <div class="bd"><div class="code">MS855CDW17#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET (loại</div>
  <div class="price ">23.024.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW17-XW.html"
  data-tech="" data-badges="" data-price="22886000"
  data-name="MS857CDW17#XW MS857CDW17 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23460AAA MS857CDW17#XW TCF23460AAA MS857CDW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w1600" alt="MS857CDW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w600" alt="MS857CDW17#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS857CDW17#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.886.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DW16-XW.html"
  data-tech="" data-badges="" data-price="22886000"
  data-name="MS857DW16#XW MS857DW16 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA MS857DW16#XW TCF23410AAA MS857DW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w1600" alt="MS857DW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w600" alt="MS857DW16#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS857DW16#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.886.000 ₫</div></div></a><a class="card" href="../san-pham/CS986CGW17-XW.html"
  data-tech="" data-badges="" data-price="23917000"
  data-name="CS986CGW17#XW CS986CGW17 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23460AAA CS986CGW17#XW TCF23460AAA CS986CGW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w1600" alt="CS986CGW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w600" alt="CS986CGW17#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS986CGW17#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">23.917.000 ₫</div></div></a><a class="card" href="../san-pham/CS986GW16-XW.html"
  data-tech="" data-badges="" data-price="23917000"
  data-name="CS986GW16#XW CS986GW16 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA CS986GW16#XW TCF23410AAA CS986GW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w1600" alt="CS986GW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w600" alt="CS986GW16#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS986GW16#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">23.917.000 ₫</div></div></a><a class="card" href="../san-pham/CS948CDW17-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS948CDW17#XW CS948CDW17 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại Bàn cầu nắp rửa WASHLET TCF23460AAA CS948CDW17#XW TCF23460AAA CS948CDW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w1600" alt="CS948CDW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w600" alt="CS948CDW17#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại" loading="lazy">
  <div class="bd"><div class="code">CS948CDW17#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS948DW16-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS948DW16#XW CS948DW16 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA CS948DW16#XW TCF23410AAA CS948DW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w1600" alt="CS948DW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w600" alt="CS948DW16#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS948DW16#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS948DW18-XW.html"
  data-tech="" data-badges="" data-price="16828000"
  data-name="CS948DW18#XW CS948DW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23710AAA CS948DW18#XW TCF23710AAA CS948DW18#XW">
- <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w1600" alt="CS948DW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w600" alt="CS948DW18#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS948DW18#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">16.828.000 ₫</div></div></a><a class="card" href="../san-pham/CS838CDW17-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS838CDW17#XW CS838CDW17 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại Bàn cầu nắp rửa WASHLET TCF23460AAA CS838CDW17#XW TCF23460AAA CS838CDW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838CDW17#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại" loading="lazy">
  <div class="bd"><div class="code">CS838CDW17#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS838DW16-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS838DW16#XW CS838DW16 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA CS838DW16#XW TCF23410AAA CS838DW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838DW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838DW16#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS838DW16#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS838DW18-XW.html"
  data-tech="" data-badges="" data-price="16828000"
  data-name="CS838DW18#XW CS838DW18 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23710AAA CS838DW18#XW TCF23710AAA CS838DW18#XW">
- <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838DW18#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838DW18#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS838DW18#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">16.828.000 ₫</div></div></a><a class="card" href="../san-pham/CS769CDRW17-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS769CDRW17#XW CS769CDRW17 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại Bàn cầu nắp rửa WASHLET TCF23460AAA CS769CDRW17#XW TCF23460AAA CS769CDRW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w1600" alt="CS769CDRW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w600" alt="CS769CDRW17#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại" loading="lazy">
  <div class="bd"><div class="code">CS769CDRW17#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET (loại</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRW16-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS769DRW16#XW CS769DRW16 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA CS769DRW16#XW TCF23410AAA CS769DRW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w1600" alt="CS769DRW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w600" alt="CS769DRW16#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS769DRW16#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS767CRW17-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS767CRW17#XW CS767CRW17 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF23460AAA CS767CRW17#XW TCF23460AAA CS767CRW17#XW">
- <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w1600" alt="CS767CRW17#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w600" alt="CS767CRW17#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS767CRW17#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RW16-XW.html"
  data-tech="" data-badges="" data-price="22277000"
  data-name="CS767RW16#XW CS767RW16 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA CS767RW16#XW TCF23410AAA CS767RW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w1600" alt="CS767RW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w600" alt="CS767RW16#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS767RW16#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.277.000 ₫</div></div></a><a class="card" href="../san-pham/CS945PDW16-XW.html"
  data-tech="" data-badges="" data-price="22955000"
  data-name="CS945PDW16#XW CS945PDW16 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF23410AAA CS945PDW16#XW TCF23410AAA CS945PDW16#XW">
- <img src="https://drive.google.com/thumbnail?id=1B0oJPyrUfHlo2s1CuE3QWhxdNASTfOzo&sz=w1600" alt="CS945PDW16#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1B0oJPyrUfHlo2s1CuE3QWhxdNASTfOzo&sz=w600" alt="CS945PDW16#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS945PDW16#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">22.955.000 ₫</div></div></a><a class="card" href="../san-pham/MS625CDW15-XW.html"
  data-tech="" data-badges="" data-price="40294000"
  data-name="MS625CDW15#XW MS625CDW15 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA MS625CDW15#XW TCF24460AAA MS625CDW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w600" alt="MS625CDW15#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS625CDW15#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">40.294.000 ₫</div></div></a><a class="card" href="../san-pham/MS625DW14-XW.html"
  data-tech="" data-badges="" data-price="40294000"
  data-name="MS625DW14#XW MS625DW14 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA MS625DW14#XW TCF24410AAA MS625DW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625DW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w600" alt="MS625DW14#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS625DW14#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">40.294.000 ₫</div></div></a><a class="card" href="../san-pham/TCF24410AAA.html"
  data-tech="" data-badges="" data-price="38684000"
  data-name="TCF24410AAA TCF24410AAA Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA MS188VKW14#XW TCF24410AAA MS188VKW14#XW">
- <img src="../assets/TCF24410AAA/img/anh-01.jpg" alt="TCF24410AAA" loading="lazy">
+ <img src="../assets/TCF24410AAA/img/anh-01.jpg" alt="TCF24410AAA — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">TCF24410AAA</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">38.684.000 ₫</div></div></a><a class="card" href="../san-pham/MS889CDRW15-XW.html"
  data-tech="" data-badges="" data-price="34354000"
  data-name="MS889CDRW15#XW MS889CDRW15 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA MS889CDRW15#XW TCF24460AAA MS889CDRW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w1600" alt="MS889CDRW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w600" alt="MS889CDRW15#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS889CDRW15#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRW14-XW.html"
  data-tech="" data-badges="" data-price="34354000"
  data-name="MS889DRW14#XW MS889DRW14 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA MS889DRW14#XW TCF24410AAA MS889DRW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w1600" alt="MS889DRW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1956dZTMCzQF2xznH6jId1bicIhsTvoWB&sz=w600" alt="MS889DRW14#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS889DRW14#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS887CRW15-XW.html"
  data-tech="" data-badges="" data-price="34354000"
  data-name="MS887CRW15#XW MS887CRW15 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA MS887CRW15#XW TCF24460AAA MS887CRW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w1600" alt="MS887CRW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w600" alt="MS887CRW15#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS887CRW15#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RW14-XW.html"
  data-tech="" data-badges="" data-price="34354000"
  data-name="MS887RW14#XW MS887RW14 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA MS887RW14#XW TCF24410AAA MS887RW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w1600" alt="MS887RW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sw3leN03-WL82_dvqbsU1WneSF-g2Yeb&sz=w600" alt="MS887RW14#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS887RW14#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">34.354.000 ₫</div></div></a><a class="card" href="../san-pham/MS885CDW15-XW.html"
  data-tech="" data-badges="" data-price="32233000"
  data-name="MS885CDW15#XW MS885CDW15 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA MS885CDW15#XW TCF24460AAA MS885CDW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w1600" alt="MS885CDW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w600" alt="MS885CDW15#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS885CDW15#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">32.233.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DW14-XW.html"
  data-tech="" data-badges="" data-price="32233000"
  data-name="MS885DW14#XW MS885DW14 Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA MS885DW14#XW TCF24410AAA MS885DW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w1600" alt="MS885DW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HAtGHD47mXwGDr0lqmr-lA90XjbgHsRb&sz=w600" alt="MS885DW14#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">MS885DW14#XW</div>
  <div class="nm">Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">32.233.000 ₫</div></div></a><a class="card" href="../san-pham/MS855CDW15-XW.html"
  data-tech="" data-badges="" data-price="30299000"
  data-name="MS855CDW15#XW MS855CDW15 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA MS855CDW15#XW TCF24460AAA MS855CDW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1k_NIuSpQyj7paeq9CiLOJWESYXDhNNp7&sz=w1600" alt="MS855CDW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1k_NIuSpQyj7paeq9CiLOJWESYXDhNNp7&sz=w600" alt="MS855CDW15#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS855CDW15#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">30.299.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW15-XW.html"
  data-tech="" data-badges="" data-price="30171000"
  data-name="MS857CDW15#XW MS857CDW15 Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA MS857CDW15#XW TCF24460AAA MS857CDW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w1600" alt="MS857CDW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QDFAPqtW-7MUX9GnhfjgoPKCGaW4IRah&sz=w600" alt="MS857CDW15#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">MS857CDW15#XW</div>
  <div class="nm">Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">30.171.000 ₫</div></div></a><a class="card" href="../san-pham/CS986CGW15-XW.html"
  data-tech="" data-badges="" data-price="31202000"
  data-name="CS986CGW15#XW CS986CGW15 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA CS986CGW15#XW TCF24460AAA CS986CGW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w1600" alt="CS986CGW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w600" alt="CS986CGW15#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS986CGW15#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">31.202.000 ₫</div></div></a><a class="card" href="../san-pham/CS986GW14-XW.html"
  data-tech="" data-badges="" data-price="31202000"
  data-name="CS986GW14#XW CS986GW14 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA CS986GW14#XW TCF24410AAA CS986GW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w1600" alt="CS986GW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VXyQPW8oij3oi-p36lfGXFA-MR50t99G&sz=w600" alt="CS986GW14#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS986GW14#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">31.202.000 ₫</div></div></a><a class="card" href="../san-pham/CS948CDW15-XW.html"
  data-tech="" data-badges="" data-price="29563000"
  data-name="CS948CDW15#XW CS948CDW15 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA CS948CDW15#XW TCF24460AAA CS948CDW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w1600" alt="CS948CDW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w600" alt="CS948CDW15#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS948CDW15#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS838CDW15-XW.html"
  data-tech="" data-badges="" data-price="29563000"
  data-name="CS838CDW15#XW CS838CDW15 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA CS838CDW15#XW TCF24460AAA CS838CDW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838CDW15#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS838CDW15#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS769CDRW15-XW.html"
  data-tech="" data-badges="" data-price="29563000"
  data-name="CS769CDRW15#XW CS769CDRW15 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA CS769CDRW15#XW TCF24460AAA CS769CDRW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w1600" alt="CS769CDRW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w600" alt="CS769CDRW15#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS769CDRW15#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRW14-XW.html"
  data-tech="" data-badges="" data-price="29563000"
  data-name="CS769DRW14#XW CS769DRW14 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA CS769DRW14#XW TCF24410AAA CS769DRW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w1600" alt="CS769DRW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QWppzX4gmb2DvkMRxGu4yse_N9HlgLan&sz=w600" alt="CS769DRW14#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS769DRW14#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS767CRW15-XW.html"
  data-tech="" data-badges="" data-price="29563000"
  data-name="CS767CRW15#XW CS767CRW15 Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử Bàn cầu nắp rửa WASHLET TCF24460AAA CS767CRW15#XW TCF24460AAA CS767CRW15#XW">
- <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w1600" alt="CS767CRW15#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w600" alt="CS767CRW15#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy">
  <div class="bd"><div class="code">CS767CRW15#XW</div>
  <div class="nm">Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RW14-XW.html"
  data-tech="" data-badges="" data-price="29563000"
  data-name="CS767RW14#XW CS767RW14 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA CS767RW14#XW TCF24410AAA CS767RW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w1600" alt="CS767RW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JIWH1_rgncBSZSvxE-CI5udxs1xGrxLf&sz=w600" alt="CS767RW14#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS767RW14#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">29.563.000 ₫</div></div></a><a class="card" href="../san-pham/CS945PDW14-XW.html"
  data-tech="" data-badges="" data-price="30348000"
  data-name="CS945PDW14#XW CS945PDW14 Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET Bàn cầu nắp rửa WASHLET TCF24410AAA CS945PDW14#XW TCF24410AAA CS945PDW14#XW">
- <img src="https://drive.google.com/thumbnail?id=1B0oJPyrUfHlo2s1CuE3QWhxdNASTfOzo&sz=w1600" alt="CS945PDW14#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1B0oJPyrUfHlo2s1CuE3QWhxdNASTfOzo&sz=w600" alt="CS945PDW14#XW — Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET" loading="lazy">
  <div class="bd"><div class="code">CS945PDW14#XW</div>
  <div class="nm">Bàn cầu 2 khối kèm nắp rửa điện tử WASHLET</div>
  <div class="price ">30.348.000 ₫</div></div></a></div><script>
@@ -790,6 +810,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

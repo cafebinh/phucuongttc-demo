@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Nắp cầu | TOTO Phú Cường</title>
+<meta name="description" content="Nắp cầu TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 18 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/nap-cau.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/nap-cau.html">
+<meta property="og:title" content="Nắp cầu | TOTO Phú Cường"><meta property="og:description" content="Nắp cầu TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 18 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Nắp cầu</nav><div class="wrap"><h1>Nắp cầu</h1><p class="sub">18 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="ewater+"> EWATER+</label><label><input type="checkbox" class="f-tech" value="ewater+ cho lòng bàn cầu"> EWATER+ cho LÒNG BÀN CẦU</label><label><input type="checkbox" class="f-tech" value="ewater+ cho vòi rửa"> EWATER+ cho VÒI RỬA</label><label><input type="checkbox" class="f-tech" value="khử mùi"> KHỬ MÙI</label><label><input type="checkbox" class="f-tech" value="phun sương premist"> PHUN SƯƠNG PREMIST</label><label><input type="checkbox" class="f-tech" value="sưởi ấm bệ ngồi"> SƯỞI ẤM BỆ NGỒI</label><label><input type="checkbox" class="f-tech" value="sấy khô"> SẤY KHÔ</label><label><input type="checkbox" class="f-tech" value="tự động xả"> TỰ ĐỘNG XẢ</label><label><input type="checkbox" class="f-tech" value="tự động đóng / mở nắp"> TỰ ĐỘNG ĐÓNG / MỞ NẮP</label><label><input type="checkbox" class="f-tech" value="vòi rửa phun bọt khí"> VÒI RỬA PHUN BỌT KHÍ</label>
@@ -47,85 +67,85 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/TC385VS-W.html"
  data-tech="" data-badges="" data-price="864000"
  data-name="TC385VS#W TC385VS Nắp đóng êm Trắng Nắp cầu Nắp đóng êm TC385VS cao cấp, chính hãng | TOTO TC385VS#W TC385VS">
- <img src="https://drive.google.com/thumbnail?id=1beMzew7HSJTwJECUm3Ued_0di5LtId2w&sz=w1600" alt="TC385VS#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1beMzew7HSJTwJECUm3Ued_0di5LtId2w&sz=w600" alt="TC385VS#W — Nắp đóng êm Trắng" loading="lazy">
  <div class="bd"><div class="code">TC385VS#W</div>
  <div class="nm">Nắp đóng êm Trắng</div>
  <div class="price ">864.000 ₫</div></div></a><a class="card" href="../san-pham/TC393VS-W.html"
  data-tech="" data-badges="" data-price="1551000"
  data-name="TC393VS#W TC393VS Nắp đóng êm Trắng Nắp cầu TC393VS#W TC393VS">
- <img src="https://drive.google.com/thumbnail?id=1Be4aC9YJXd73zpHruLrvxp4MJRr8kiBF&sz=w1600" alt="TC393VS#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Be4aC9YJXd73zpHruLrvxp4MJRr8kiBF&sz=w600" alt="TC393VS#W — Nắp đóng êm Trắng" loading="lazy">
  <div class="bd"><div class="code">TC393VS#W</div>
  <div class="nm">Nắp đóng êm Trắng</div>
  <div class="price ">1.551.000 ₫</div></div></a><a class="card" href="../san-pham/TC395VS-W.html"
  data-tech="" data-badges="" data-price="864000"
  data-name="TC395VS#W TC395VS Nắp đóng êm Nắp cầu Nắp đóng êm TC395VS cao cấp, chính hãng | TOTO TC395VS#W TC395VS">
- <img src="https://drive.google.com/thumbnail?id=1fhvHUjMUs5Fl8uPCiFpChT1aJrrZOxQe&sz=w1600" alt="TC395VS#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fhvHUjMUs5Fl8uPCiFpChT1aJrrZOxQe&sz=w600" alt="TC395VS#W — Nắp đóng êm" loading="lazy">
  <div class="bd"><div class="code">TC395VS#W</div>
  <div class="nm">Nắp đóng êm</div>
  <div class="price ">864.000 ₫</div></div></a><a class="card" href="../san-pham/TC600VS-W.html"
  data-tech="" data-badges="" data-price="9317000"
  data-name="TC600VS#W CS945PDT8 Nắp đóng êm mỏng Trắng Nắp cầu Bàn cầu hai khối, nắp đóng êm TC600VS CS945PDT8 cao cấp, chính hãng | TOTO TC600VS#W CS945PDT8 TC600VS">
- <img src="https://drive.google.com/thumbnail?id=1VxairuO9yDKhRVvAKCVDaGWT9-PUvKVt&sz=w1600" alt="TC600VS#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VxairuO9yDKhRVvAKCVDaGWT9-PUvKVt&sz=w600" alt="TC600VS#W — Nắp đóng êm mỏng Trắng" loading="lazy">
  <div class="bd"><div class="code">TC600VS#W</div>
  <div class="nm">Nắp đóng êm mỏng Trắng</div>
  <div class="price ">9.317.000 ₫</div></div></a><a class="card" href="../san-pham/TCF23710AAA-NW1.html"
  data-tech="sưởi ấm bệ ngồi phun sương premist" data-badges="" data-price="11782000"
  data-name="TCF23710AAA#NW1 WASHLET C2 cơ bản TCF23710AAA Nắp rửa điện tử WASHLET dòng C2 (220V) Nắp cầu Nắp rửa điện tử WASHLET TCF23710AAA WASHLET C2 cơ bản/TCF23710AA cao cấp, chính hãng | TOTO TCF23710AAA#NW1 C2 TCF23710AA TCF23710AAA">
- <img src="https://drive.google.com/thumbnail?id=1K1DQO-ZKh4StyTjHzKNUO3DF5LKae9jc&sz=w1600" alt="TCF23710AAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1K1DQO-ZKh4StyTjHzKNUO3DF5LKae9jc&sz=w600" alt="TCF23710AAA#NW1 — Nắp rửa điện tử WASHLET dòng C2 (220V)" loading="lazy">
  <div class="bd"><div class="code">TCF23710AAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng C2 (220V)</div>
  <div class="price ">11.782.000 ₫</div></div></a><a class="card" href="../san-pham/TCF33320GAA-NW1.html"
  data-tech="khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist sấy khô" data-badges="" data-price="24526000"
  data-name="TCF33320GAA#NW1 WASHLET S2/TCF33320GAA Nắp rửa điện tử WASHLET dòng S2 (220V) Nắp cầu TCF33320GAA#NW1 S2 TCF33320GAA">
- <img src="https://drive.google.com/thumbnail?id=1VzsEsHLnxds5djvEsZ3SdP90nCZ75TNU&sz=w1600" alt="TCF33320GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VzsEsHLnxds5djvEsZ3SdP90nCZ75TNU&sz=w600" alt="TCF33320GAA#NW1 — Nắp rửa điện tử WASHLET dòng S2 (220V)" loading="lazy">
  <div class="bd"><div class="code">TCF33320GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S2 (220V)</div>
  <div class="price ">24.526.000 ₫</div></div></a><a class="card" href="../san-pham/TCF33370GAA-NW1.html"
  data-tech="khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist sấy khô" data-badges="" data-price="24526000"
  data-name="TCF33370GAA#NW1 WASHLET S2/TCF33370GAA Nắp rửa điện tử WASHLET dòng S2 (220V) Nắp cầu Nắp rửa điện tử WASHLET TCF33370GAA WASHLET S2/TCF33370GAA cao cấp, chính hãng | TOTO TCF33370GAA#NW1 S2 TCF33370GAA">
- <img src="https://drive.google.com/thumbnail?id=1gw1cCBqQcdhqQbMQsnCr2rhqVxWT5SQ5&sz=w1600" alt="TCF33370GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1gw1cCBqQcdhqQbMQsnCr2rhqVxWT5SQ5&sz=w600" alt="TCF33370GAA#NW1 — Nắp rửa điện tử WASHLET dòng S2 (220V)" loading="lazy">
  <div class="bd"><div class="code">TCF33370GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S2 (220V)</div>
  <div class="price ">24.526.000 ₫</div></div></a><a class="card" href="../san-pham/TCF33461GAA-NW1.html"
  data-tech="ewater+ cho vòi rửa khử mùi sấy khô sưởi ấm bệ ngồi phun sương premist" data-badges="New Sale" data-price="17192000"
  data-name="TCF33461GAA#NW1 WASHLET S2/TCF33461GAA Nắp rửa điện tử WASHLET dòng S2 (220V) Nắp cầu TCF33461GAA#NW1 S2 TCF33461GAA">
- <img src="https://drive.google.com/thumbnail?id=1I5HW7wvfK832O3hHRP1FeV84Z9_1qh5u&sz=w1600" alt="TCF33461GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1I5HW7wvfK832O3hHRP1FeV84Z9_1qh5u&sz=w600" alt="TCF33461GAA#NW1 — Nắp rửa điện tử WASHLET dòng S2 (220V)" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TCF33461GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S2 (220V)</div>
  <div class="price ">17.192.000 ₫</div></div></a><a class="card" href="../san-pham/TCF34320GAA-NW1.html"
  data-tech="khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist sấy khô" data-badges="" data-price="33431000"
  data-name="TCF34320GAA#NW1 WASHLET S5/TCF34320GAA Nắp rửa điện tử WASHLET dòng S5 (220V) Nắp cầu Nắp rửa điện tử WASHLET TCF34320GAA WASHLET S5/TCF34320GAA cao cấp, chính hãng | TOTO TCF34320GAA#NW1 S5 TCF34320GAA">
- <img src="https://drive.google.com/thumbnail?id=1D_kBKdEbBKtpW3ElFAG_DOv6Q44IuTXo&sz=w1600" alt="TCF34320GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1D_kBKdEbBKtpW3ElFAG_DOv6Q44IuTXo&sz=w600" alt="TCF34320GAA#NW1 — Nắp rửa điện tử WASHLET dòng S5 (220V)" loading="lazy">
  <div class="bd"><div class="code">TCF34320GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S5 (220V)</div>
  <div class="price ">33.431.000 ₫</div></div></a><a class="card" href="../san-pham/TCF34461GAA-NW1.html"
  data-tech="ewater+ cho vòi rửa khử mùi phun sương premist sấy khô sưởi ấm bệ ngồi" data-badges="New Sale" data-price="25282000"
  data-name="TCF34461GAA#NW1 TCF34461GAA Nắp rửa điện tử WASHLET dòng S5 (220V) Nắp cầu TCF34461GAA#NW1 S5 TCF34461GAA">
- <img src="https://drive.google.com/thumbnail?id=13XOV236eoAdoLzIMDZBEzpLPBASlaDgZ&sz=w1600" alt="TCF34461GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=13XOV236eoAdoLzIMDZBEzpLPBASlaDgZ&sz=w600" alt="TCF34461GAA#NW1 — Nắp rửa điện tử WASHLET dòng S5 (220V)" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TCF34461GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S5 (220V)</div>
  <div class="price ">25.282.000 ₫</div></div></a><a class="card" href="../san-pham/TCF34570GAA-NW1.html"
  data-tech="tự động xả khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist sấy khô" data-badges="" data-price="33431000"
  data-name="TCF34570GAA#NW1 WASHLET S5/TCF34570GAA Nắp rửa điện tử WASHLET dòng S5 (220V) Nắp cầu Nắp rửa điện tử WASHLET TCF34570GAA WASHLET S5/TCF34570GAA cao cấp, chính hãng | TOTO TCF34570GAA#NW1 S5 TCF34570GAA">
- <img src="https://drive.google.com/thumbnail?id=1C8-BqkrITxx268kCSi20rlJgEmiGxbUX&sz=w1600" alt="TCF34570GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1C8-BqkrITxx268kCSi20rlJgEmiGxbUX&sz=w600" alt="TCF34570GAA#NW1 — Nắp rửa điện tử WASHLET dòng S5 (220V)" loading="lazy">
  <div class="bd"><div class="code">TCF34570GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S5 (220V)</div>
  <div class="price ">33.431.000 ₫</div></div></a><a class="card" href="../san-pham/TCF47360GAA-NW1.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi phun sương premist sưởi ấm bệ ngồi tự động đóng / mở nắp vòi rửa phun bọt khí sấy khô" data-badges="Sale" data-price="40451000"
  data-name="TCF47360GAA#NW1 TCF47360GAA Nắp rửa điện tử WASHLET dòng S7 (220V) Nắp cầu Nắp rửa điện tử WASHLET dòng S7 TCF47360GAA WASHLET S7 TCF47360GAA cao cấp, chính hãng | TOTO TCF47360GAA TCF47360GAA#NW1 S7 TCF47360GAA">
- <img src="https://drive.google.com/thumbnail?id=1UHLDEI1QETVRdhtT2X-JhANQz432wnry&sz=w1600" alt="TCF47360GAA#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1UHLDEI1QETVRdhtT2X-JhANQz432wnry&sz=w600" alt="TCF47360GAA#NW1 — Nắp rửa điện tử WASHLET dòng S7 (220V)" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TCF47360GAA#NW1</div>
  <div class="nm">Nắp rửa điện tử WASHLET dòng S7 (220V)</div>
  <div class="price ">40.451.000 ₫</div></div></a><a class="card" href="../san-pham/TCM10717.html"
  data-tech="" data-badges="" data-price="442000"
  data-name="TCM10717 TCM10717 Đế Washlet đa năng - Dùng cho: / Nắp cầu Đế WASHLET đa năng TCM10717 cao cấp, chính hãng | TOTO TCF47360GAA TCF33320GAA TCF33370GAA TCF34320GAA TCM10717 TCF23710AAA TCM10717">
- <img src="https://drive.google.com/thumbnail?id=1fuWuTplIyQQUVMSNLxNOSPWsQWyW4nWd&sz=w1600" alt="TCM10717" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fuWuTplIyQQUVMSNLxNOSPWsQWyW4nWd&sz=w600" alt="TCM10717 — Đế Washlet đa năng - Dùng cho: /" loading="lazy">
  <div class="bd"><div class="code">TCM10717</div>
  <div class="nm">Đế Washlet đa năng - Dùng cho: /</div>
  <div class="price ">442.000 ₫</div></div></a><a class="card" href="../san-pham/TCW1211A-NW1.html"
  data-tech="" data-badges="Sale" data-price="8159000"
  data-name="TCW1211A#NW1 TCW1211A Nắp đóng êm kèm vòi rửa nước lạnh Nắp cầu Nắp rửa cơ ECOWASHER TCW1211A TCW1211A cao cấp, chính hãng | TOTO TCF23710AAA TCW1211A#NW1 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1ghQyjiVHw18LiE8ve2zeJc4G-SMPzTHy&sz=w1600" alt="TCW1211A#NW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ghQyjiVHw18LiE8ve2zeJc4G-SMPzTHy&sz=w600" alt="TCW1211A#NW1 — Nắp đóng êm kèm vòi rửa nước lạnh" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TCW1211A#NW1</div>
  <div class="nm">Nắp đóng êm kèm vòi rửa nước lạnh</div>
  <div class="price ">8.159.000 ₫</div></div></a><a class="card" href="../san-pham/TCF24460AAA-NW1.html"
@@ -226,6 +246,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

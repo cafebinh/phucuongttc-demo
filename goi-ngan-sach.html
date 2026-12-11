@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Gói ngân sách TOTO | Showroom Nội thất Phú Cường</title>
+<meta name="description" content="19 gói thiết bị vệ sinh TOTO theo ngân sách từ 10 đến 100 triệu tại Phú Cường, Hưng Yên — thay mã, chỉnh số lượng, in báo giá combo. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/goi-ngan-sach.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/goi-ngan-sach.html">
+<meta property="og:title" content="Gói ngân sách TOTO | Showroom Nội thất Phú Cường"><meta property="og:description" content="19 gói thiết bị vệ sinh TOTO theo ngân sách từ 10 đến 100 triệu tại Phú Cường, Hưng Yên — thay mã, chỉnh số lượng, in báo giá combo. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,137 +23,154 @@
 <a class="nl" href="danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="assets/search-index.js"></script>
 <script>
 var PC_PREFIX="";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="index.html">Trang chủ</a> &gt; Gói ngân sách</nav><div class="wrap"><h1>Gói thiết bị vệ sinh TOTO theo ngân sách</h1>
 <p class="sub" style="max-width:820px;line-height:1.7">Chọn gói theo ngân sách — mỗi gói là một bộ thiết bị vệ sinh TOTO
 đầy đủ cho một phòng tắm, tổng giá tính theo giá niêm yết từng món. Ưng gói nào, quý khách gọi hotline
 <b>0912 056 534</b> và đọc tên gói (ví dụ “gói 35”) để được tư vấn ngay theo đúng thành phần của gói.</p>
-<h2>Tầng Cơ bản <span style="font-size:15px;color:#66707f">(10 – 20 triệu)</span></h2><div class="pkg-grid"><div class="pkg" id="goi-10"><a href="goi/goi-10.html"><img src="https://drive.google.com/thumbnail?id=1IIfl4THtWMISMW0RttAr_SE3JeK_c81M&sz=w1600" alt="CS302DT10#W" loading="lazy"></a>
+<h2>Tầng Cơ bản <span style="font-size:15px;color:#66707f">(10 – 20 triệu)</span></h2><div class="pkg-grid"><div class="pkg" id="goi-10"><a href="goi/goi-10.html"><img src="https://drive.google.com/thumbnail?id=1IIfl4THtWMISMW0RttAr_SE3JeK_c81M&sz=w600" alt="CS302DT10#W — Bàn cầu hai khối kết hợp nắp đóng êm" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-10.html">Gói 10 triệu — Cơ bản</a></h3>
 <div class="total">10.514.000 ₫</div>
 <p class="hl">Bệt 2 khối + sen vòi thường — gói sàn cho phòng tắm phụ/cho thuê.</p>
 <ul><li>Bàn cầu hai khối kết hợp nắp đóng êm (<b>CS302DT10#W</b>) — <span class="p">4.025.000 ₫</span></li><li>Chậu treo tường (<b>LT300C#W</b>) — <span class="p">952.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen tắm nóng lạnh NEW STANDARD, kèm bát sen (<b>TVSM103NSS</b>) — <span class="p">3.269.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-10.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-15"><a href="goi/goi-15.html"><img src="https://drive.google.com/thumbnail?id=1mJ2PBDZoaOiupHGoDFSbphxMI9rwnSGX&sz=w1600" alt="CS948DT10#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-15"><a href="goi/goi-15.html"><img src="https://drive.google.com/thumbnail?id=1mJ2PBDZoaOiupHGoDFSbphxMI9rwnSGX&sz=w600" alt="CS948DT10#XW — Bàn cầu hai khối kết hợp nắp đóng êm" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-15.html">Gói 15 triệu — Phổ thông</a></h3>
 <div class="total">14.913.000 ₫</div>
 <p class="hl">Bệt 2 khối dòng khá hơn gói 10, đủ bộ cơ bản cho 1 phòng tắm.</p>
 <ul><li>Bàn cầu hai khối, nắp đóng êm (<b>CS948DT10#XW</b>) — <span class="p">8.424.000 ₫</span></li><li>Chậu treo tường (<b>LT300C#W</b>) — <span class="p">952.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen tắm nóng lạnh NEW STANDARD, kèm bát sen (<b>TVSM103NSS</b>) — <span class="p">3.269.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-15.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-20"><a href="goi/goi-20.html"><img src="https://drive.google.com/thumbnail?id=1xhrXBpC_PauVdsyCkD4gUnT2Ulmdp98i&sz=w1600" alt="MS857DT10#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-20"><a href="goi/goi-20.html"><img src="https://drive.google.com/thumbnail?id=1xhrXBpC_PauVdsyCkD4gUnT2Ulmdp98i&sz=w600" alt="MS857DT10#XW — Bàn cầu 1 khối kèm nắp đóng êm" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-20.html">Gói 20 triệu — Tiêu chuẩn</a></h3>
 <div class="total">19.819.000 ₫</div>
 <p class="hl">Bước ngoặt: bệt MỘT KHỐI + sen cây.</p>
 <ul><li>Bàn cầu 1 khối kèm nắp đóng êm (<b>MS857DT10#XW</b>) — <span class="p">9.101.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT328CTR#XW</b>) — <span class="p">2.250.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Thân sen cây dòng L — bát sen dáng tròn 1 chế độ (<b>TBW13020V</b>) — <span class="p">6.200.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-20.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div></div><h2>Tầng Nâng cấp <span style="font-size:15px;color:#66707f">(25 – 45 triệu)</span></h2><p class="sub">Từ gói 35 triệu trở lên đã có nắp rửa WASHLET.</p><div class="pkg-grid"><div class="pkg" id="goi-25"><a href="goi/goi-25.html"><img src="https://drive.google.com/thumbnail?id=1xhrXBpC_PauVdsyCkD4gUnT2Ulmdp98i&sz=w1600" alt="MS857DT10#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div></div><h2>Tầng Nâng cấp <span style="font-size:15px;color:#66707f">(25 – 45 triệu)</span></h2><p class="sub">Từ gói 35 triệu trở lên đã có nắp rửa WASHLET.</p><div class="pkg-grid"><div class="pkg" id="goi-25"><a href="goi/goi-25.html"><img src="https://drive.google.com/thumbnail?id=1xhrXBpC_PauVdsyCkD4gUnT2Ulmdp98i&sz=w600" alt="MS857DT10#XW — Bàn cầu 1 khối kèm nắp đóng êm" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-25.html">Gói 25 triệu — Thoải mái</a></h3>
 <div class="total">26.015.000 ₫</div>
 <p class="hl">Một khối + SEN CÂY NHIỆT ĐỘ dòng L.</p>
 <ul><li>Bàn cầu 1 khối kèm nắp đóng êm (<b>MS857DT10#XW</b>) — <span class="p">9.101.000 ₫</span></li><li>Chậu chân lửng (<b>LHT300CR#W</b>) — <span class="p">1.846.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ (<b>TBW11440V</b>) — <span class="p">12.800.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-25.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-30"><a href="goi/goi-30.html"><img src="https://drive.google.com/thumbnail?id=1wupsixS-epSSUKdZJC8vR_AX47Hsa_t8&sz=w1600" alt="MS885DT8#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-30"><a href="goi/goi-30.html"><img src="https://drive.google.com/thumbnail?id=1wupsixS-epSSUKdZJC8vR_AX47Hsa_t8&sz=w600" alt="MS885DT8#XW — Bàn cầu một khối kết hợp nắp đóng êm" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-30.html">Gói 30 triệu — Hiện đại</a></h3>
 <div class="total">29.767.000 ₫</div>
 <p class="hl">Một khối + sen nhiệt độ + chậu để bàn.</p>
 <ul><li>Bàn cầu một khối kết hợp nắp đóng êm (<b>MS885DT8#XW</b>) — <span class="p">12.086.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT328CTR#XW</b>) — <span class="p">2.250.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh LC (<b>TLS03301V</b>) — <span class="p">2.631.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ (<b>TBW11440V</b>) — <span class="p">12.800.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-30.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-35"><a href="goi/goi-35.html"><img src="https://drive.google.com/thumbnail?id=1JU3Msd9Zmev-uV_X2ULPWghZJvZ0FYLm&sz=w1600" alt="MS857DW18#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-35"><a href="goi/goi-35.html"><img src="https://drive.google.com/thumbnail?id=1JU3Msd9Zmev-uV_X2ULPWghZJvZ0FYLm&sz=w600" alt="MS857DW18#XW — Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-35.html">Gói 35 triệu — WASHLET khởi đầu</a></h3>
 <div class="total">34.735.000 ₫</div>
 <p class="hl">Từ mức này có NẮP RỬA WASHLET (bộ 1 khối WASHLET).</p>
 <ul><li>Bàn cầu 1 khối kèm nắp rửa điện tử WASHLET (<b>MS857DW18#XW</b>) — <span class="p">17.417.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT328CTR#XW</b>) — <span class="p">2.250.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ (<b>TBW11440V</b>) — <span class="p">12.800.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-35.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-40"><a href="goi/goi-40.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-40"><a href="goi/goi-40.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838CDW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-40.html">Gói 40 triệu — WASHLET giấu dây</a></h3>
 <div class="total">40.506.000 ₫</div>
 <p class="hl">WASHLET loại giấu dây + sen nhiệt độ.</p>
 <ul><li>Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử (<b>CS838CDW24#XW</b>) — <span class="p">22.277.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT710CTR#XW</b>) — <span class="p">3.161.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ (<b>TBW11440V</b>) — <span class="p">12.800.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-40.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-45"><a href="goi/goi-45.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-45"><a href="goi/goi-45.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838CDW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-45.html">Gói 45 triệu — WASHLET nâng cấp</a></h3>
 <div class="total">45.410.000 ₫</div>
 <p class="hl">Sen nhiệt độ dáng vuông + bát sen rời dòng L.</p>
 <ul><li>Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử (<b>CS838CDW24#XW</b>) — <span class="p">22.277.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT367CR#XW</b>) — <span class="p">3.643.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh LH (<b>TLS06303V</b>) — <span class="p">3.350.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ (<b>TBW12400V</b>) — <span class="p">14.500.000 ₫</span></li><li>Bát sen cầm tay dòng L dáng tròn 1 chế độ (<b>TBW07008A</b>) — <span class="p">1.640.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-45.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div></div><h2>Tầng Cao cấp <span style="font-size:15px;color:#66707f">(50 – 65 triệu)</span></h2><p class="sub">Từ gói 60 triệu có thêm bàn cầu treo tường két âm.</p><div class="pkg-grid"><div class="pkg" id="goi-50"><a href="goi/goi-50.html"><img src="https://drive.google.com/thumbnail?id=1YVGTO71lGXdVP_CvW_5L2A5g_uECMiS7&sz=w1600" alt="MS857CDW25#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div></div><h2>Tầng Cao cấp <span style="font-size:15px;color:#66707f">(50 – 65 triệu)</span></h2><p class="sub">Từ gói 60 triệu có thêm bàn cầu treo tường két âm.</p><div class="pkg-grid"><div class="pkg" id="goi-50"><a href="goi/goi-50.html"><img src="https://drive.google.com/thumbnail?id=1YVGTO71lGXdVP_CvW_5L2A5g_uECMiS7&sz=w600" alt="MS857CDW25#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-50.html">Gói 50 triệu — Cao cấp</a></h3>
 <div class="total">50.582.000 ₫</div>
 <p class="hl">WASHLET giấu dây + sen cây nhiệt độ + chậu để bàn.</p>
 <ul><li>Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử (<b>MS857CDW25#XW</b>) — <span class="p">30.171.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT367CR#XW</b>) — <span class="p">3.643.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ (<b>TBW12400V</b>) — <span class="p">14.500.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-50.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-55"><a href="goi/goi-55.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w1600" alt="CS838CDW24#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-55"><a href="goi/goi-55.html"><img src="https://drive.google.com/thumbnail?id=1HMtAbdTZQG46y4hMm3c6-dCgDxt7BeCM&sz=w600" alt="CS838CDW24#XW — Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-55.html">Gói 55 triệu — Cao cấp Plus</a></h3>
 <div class="total">54.404.000 ₫</div>
 <p class="hl">Sen cây nhiệt độ DÒNG G cao cấp nhất trong bảng giá.</p>
 <ul><li>Bàn cầu 2 khối (loại giấu dây) kèm nắp rửa điện tử (<b>CS838CDW24#XW</b>) — <span class="p">22.277.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT328CTR#XW</b>) — <span class="p">2.250.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng G — bát sen dáng tròn 1 chế độ (<b>TBW07401A</b>) — <span class="p">27.609.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-55.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-60"><a href="goi/goi-60.html"><img src="https://drive.google.com/thumbnail?id=19pqHspcRKSTSn1eKpqFSS3Vz5yOGEaj8&sz=w1600" alt="CW553" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-60"><a href="goi/goi-60.html"><img src="https://drive.google.com/thumbnail?id=19pqHspcRKSTSn1eKpqFSS3Vz5yOGEaj8&sz=w600" alt="CW553" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-60.html">Gói 60 triệu — Treo tường két âm</a></h3>
 <div class="total">62.199.000 ₫</div>
 <p class="hl">Bệt TREO TƯỜNG + KÉT ÂM + nắp WASHLET rời. Giá thân bàn cầu, két và nút nhấn theo giá đề xuất của hãng.</p>
 <ul><li>Thân bàn cầu treo tường CW553 (<b>CW553</b>) — <span class="p">24.300.000 ₫</span></li><li>Két nước âm tường WH172A (<b>WH172A</b>) — <span class="p">11.811.000 ₫</span></li><li>Nút nhấn MB170P#SS (<b>MB170P#SS</b>) — <span class="p">1.109.000 ₫</span></li><li>Nắp rửa điện tử WASHLET dòng S2 (220V) (<b>TCF33461GAA#NW1</b>) — <span class="p">17.192.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT328CTR#XW</b>) — <span class="p">2.250.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen tắm nóng lạnh NEW STANDARD, kèm bát sen (<b>TVSM103NSS</b>) — <span class="p">3.269.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-60.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-65"><a href="goi/goi-65.html"><img src="https://drive.google.com/thumbnail?id=1oXZVUvGiZW1nSxVTX2GK2YUTWGvjA_SP&sz=w1600" alt="MS636CDRW23#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-65"><a href="goi/goi-65.html"><img src="https://drive.google.com/thumbnail?id=1oXZVUvGiZW1nSxVTX2GK2YUTWGvjA_SP&sz=w600" alt="MS636CDRW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-65.html">Gói 65 triệu — Thông minh 1 khối</a></h3>
 <div class="total">66.346.000 ₫</div>
 <p class="hl">Bàn cầu thông minh 1 khối giấu dây (WASHLET tích hợp cao cấp).</p>
 <ul><li>Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử (<b>MS636CDRW23#XW</b>) — <span class="p">56.926.000 ₫</span></li><li>Chậu treo tường (<b>LT300C#W</b>) — <span class="p">952.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Thân sen cây dòng L — bát sen dáng tròn 1 chế độ (<b>TBW13020V</b>) — <span class="p">6.200.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-65.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div></div><h2>Tầng Điện tử cao cấp <span style="font-size:15px;color:#66707f">(70 – 100 triệu)</span></h2><div class="pkg-grid"><div class="pkg" id="goi-70"><a href="goi/goi-70.html"><img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w1600" alt="MS625CDW23#XW" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div></div><h2>Tầng Điện tử cao cấp <span style="font-size:15px;color:#66707f">(70 – 100 triệu)</span></h2><div class="pkg-grid"><div class="pkg" id="goi-70"><a href="goi/goi-70.html"><img src="https://drive.google.com/thumbnail?id=1levibVXSHesA7hH1S63uO2r3GJ-i4xIc&sz=w600" alt="MS625CDW23#XW — Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-70.html">Gói 70 triệu — Thông minh nhiệt độ</a></h3>
 <div class="total">70.758.000 ₫</div>
 <p class="hl">Thông minh 1 khối + sen cây nhiệt độ.</p>
 <ul><li>Bàn cầu 1 khối (loại giấu dây) kèm nắp rửa điện tử (<b>MS625CDW23#XW</b>) — <span class="p">52.144.000 ₫</span></li><li>Chậu chân lửng (<b>LHT300CR#W</b>) — <span class="p">1.846.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ (<b>TBW12400V</b>) — <span class="p">14.500.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-70.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-75"><a href="goi/goi-75.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-75"><a href="goi/goi-75.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-75.html">Gói 75 triệu — G5A</a></h3>
 <div class="total">73.891.000 ₫</div>
 <p class="hl">Trung tâm là bộ G5A (CW878BA + WASHLET TCF76311GAA) — giá trọn bộ theo giá niêm yết của hãng.</p><div class="swap">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
 <ul><li>Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp (<b>TCF76311GAA#NW1</b>) — <span class="p">66.508.000 ₫</span></li><li>Chậu chân lửng (<b>LHT300CR#W</b>) — <span class="p">1.846.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen tắm nóng lạnh NEW STANDARD, kèm bát sen (<b>TVSM103NSS</b>) — <span class="p">3.269.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-75.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-80"><a href="goi/goi-80.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-80"><a href="goi/goi-80.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-80.html">Gói 80 triệu — G5A nhiệt độ</a></h3>
 <div class="total">82.528.000 ₫</div>
 <p class="hl">G5A + sen cây nhiệt độ.</p><div class="swap">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
 <ul><li>Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp (<b>TCF76311GAA#NW1</b>) — <span class="p">66.508.000 ₫</span></li><li>Chậu treo tường (<b>LT300C#W</b>) — <span class="p">952.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng tròn 1 chế độ (<b>TBW11440V</b>) — <span class="p">12.800.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-80.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-85"><a href="goi/goi-85.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-85"><a href="goi/goi-85.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-85.html">Gói 85 triệu — G5A để bàn</a></h3>
 <div class="total">85.526.000 ₫</div>
 <p class="hl">G5A + sen nhiệt độ dáng vuông + chậu để bàn.</p><div class="swap">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
 <ul><li>Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp (<b>TCF76311GAA#NW1</b>) — <span class="p">66.508.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT328CTR#XW</b>) — <span class="p">2.250.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh NEW STANDARD (<b>TVLM102NSR</b>) — <span class="p">2.268.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ (<b>TBW12400V</b>) — <span class="p">14.500.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-85.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-90"><a href="goi/goi-90.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-90"><a href="goi/goi-90.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-90.html">Gói 90 triệu — G5A hoàn thiện</a></h3>
 <div class="total">89.641.000 ₫</div>
 <p class="hl">G5A + chậu để bàn lớn + vòi LH + bát sen rời.</p><div class="swap">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
 <ul><li>Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp (<b>TCF76311GAA#NW1</b>) — <span class="p">66.508.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT367CR#XW</b>) — <span class="p">3.643.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh LH (<b>TLS06303V</b>) — <span class="p">3.350.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ (<b>TBW12400V</b>) — <span class="p">14.500.000 ₫</span></li><li>Bát sen cầm tay dòng L dáng tròn 1 chế độ (<b>TBW07008A</b>) — <span class="p">1.640.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-90.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-95"><a href="goi/goi-95.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-95"><a href="goi/goi-95.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-95.html">Gói 95 triệu — G5A sang</a></h3>
 <div class="total">93.607.000 ₫</div>
 <p class="hl">G5A + chậu để bàn cao cấp + bát sen massage dòng G.</p><div class="swap">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
 <ul><li>Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp (<b>TCF76311GAA#NW1</b>) — <span class="p">66.508.000 ₫</span></li><li>Chậu đặt trên bàn (<b>LT5716#XW</b>) — <span class="p">4.919.000 ₫</span></li><li>Vòi chậu gật gù nóng lạnh LH (<b>TLS06303V</b>) — <span class="p">3.350.000 ₫</span></li><li>Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ (<b>TBW12400V</b>) — <span class="p">14.500.000 ₫</span></li><li>Bát sen cầm tay dòng G — bát sen massage 3 chế độ (<b>TBW01035V</b>) — <span class="p">4.330.000 ₫</span></li></ul>
 <a class="btn" href="goi/goi-95.html">Xem chi tiết gói</a>
-<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-100"><a href="goi/goi-100.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"></a>
+<p style="margin:8px 0 0;font-size:13px;color:#66707f">hoặc gọi <a href="tel:0912056534"><b>0912 056 534</b></a> đọc tên gói để tư vấn</p></div></div><div class="pkg" id="goi-100"><a href="goi/goi-100.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1 — NEW Bàn cầu thông minh dòng G5A (220V) — #NW1 Nắp rửa điện tử WASHLET tích hợp: phun sương" loading="lazy"></a>
 <div class="bd"><h3><a href="goi/goi-100.html">Gói 100 triệu — Đỉnh cao</a></h3>
 <div class="total">99.909.000 ₫</div>
 <p class="hl">G5A + sen cây nhiệt độ dòng G.</p><div class="swap">Trung tâm gói: bộ G5A hoặc GG C971/TCF9433A — cùng giá 66.508.000 ₫, khách chọn 1 trong 2, tổng gói không đổi.</div>
@@ -215,6 +235,8 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

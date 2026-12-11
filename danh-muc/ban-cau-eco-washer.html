@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Bàn cầu nắp rửa ECO-WASHER | TOTO Phú Cường</title>
+<meta name="description" content="Bàn cầu nắp rửa ECO-WASHER TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 40 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912…"><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/ban-cau-eco-washer.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/ban-cau-eco-washer.html">
+<meta property="og:title" content="Bàn cầu nắp rửa ECO-WASHER | TOTO Phú Cường"><meta property="og:description" content="Bàn cầu nắp rửa ECO-WASHER TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 40 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912…"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Bàn cầu nắp rửa ECO-WASHER</nav><div class="wrap"><h1>Bàn cầu nắp rửa ECO-WASHER</h1><p class="sub">40 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="ewater+ for bowl"> EWATER+ FOR BOWL</label><label><input type="checkbox" class="f-tech" value="ewater+ cho lòng bàn cầu"> EWATER+ cho LÒNG BÀN CẦU</label><label><input type="checkbox" class="f-tech" value="men chống bám bẩn cefiontect"> MEN CHỐNG BÁM BẨN CEFIONTECT</label><label><input type="checkbox" class="f-tech" value="thiết kế vành kín"> THIẾT KẾ VÀNH KÍN</label><label><input type="checkbox" class="f-tech" value="tiết kiệm nước"> TIẾT KIỆM NƯỚC</label><label><input type="checkbox" class="f-tech" value="xả xoáy tornado"> XẢ XOÁY TORNADO</label>
@@ -47,241 +67,241 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/CS302DE2-W.html"
  data-tech="tiết kiệm nước" data-badges="Sale" data-price="8012000"
  data-name="CS302DE2#W CS302DE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối kèm nắp rửa ECOWASHER TCW07S CS302DE2 cao cấp, chính hãng | TOTO CS302DE2#W CS302DE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=135jm4SxVqJsWC1usRvQqk-ShRcbvm65r&sz=w1600" alt="CS302DE2#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=135jm4SxVqJsWC1usRvQqk-ShRcbvm65r&sz=w600" alt="CS302DE2#W — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS302DE2#W</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">8.012.000 ₫</div></div></a><a class="card" href="../san-pham/CS302DE4-W.html"
  data-tech="tiết kiệm nước" data-badges="Sale" data-price="10339000"
  data-name="CS302DE4#W CS302DE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối kèm nắp rửa ECOWASHER TCW1211A CS302DE4 cao cấp, chính hãng | TOTO TCW1211A CS302DE4#W CS302DE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1oqg1BEr2K1F62e0fAlF5GLVZCKK2zXiY&sz=w1600" alt="CS302DE4#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1oqg1BEr2K1F62e0fAlF5GLVZCKK2zXiY&sz=w600" alt="CS302DE4#W — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS302DE4#W</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">10.339.000 ₫</div></div></a><a class="card" href="../san-pham/CS302DE6-W.html"
  data-tech="tiết kiệm nước" data-badges="New Sale" data-price="7373000"
  data-name="CS302DE6#W CS302DE6#W Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối kèm nắp rửa ECOWASHER TCW11S CS302DE6#W cao cấp, chính hãng | TOTO CS302DE6#W TCW11S CS302DE6#W CS302DE6#W TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1STvOBeFKTEVz9ATcecCZ6DlXBLfWCS1J&sz=w1600" alt="CS302DE6#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1STvOBeFKTEVz9ATcecCZ6DlXBLfWCS1J&sz=w600" alt="CS302DE6#W" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS302DE6#W</div>
- <div class="nm">CS302DE6#W</div>
+ <div class="nm"></div>
  <div class="price ">7.373.000 ₫</div></div></a><a class="card" href="../san-pham/CS326DE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="9072000"
  data-name="CS326DE2#XW CS326DE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu 2 khối kèm nắp rửa cơ ECOWASHER TCW07S CS326DE2 cao cấp, chính hãng | TOTO CS326DE2#XW CS326DE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1Jnlf21kiTASe9hOOWdIp9dSCU91F6phq&sz=w1600" alt="CS326DE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Jnlf21kiTASe9hOOWdIp9dSCU91F6phq&sz=w600" alt="CS326DE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS326DE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">9.072.000 ₫</div></div></a><a class="card" href="../san-pham/CS326DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="11399000"
  data-name="CS326DE4#XW CS326DE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu 2 khối kèm nắp rửa cơ ECOWASHER TCW1211A CS326DE4 cao cấp, chính hãng | TOTO TCW1211A CS326DE4#XW CS326DE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1kFZmIkAWzx78BMBN2U7l-UT3kDtsE-Ym&sz=w1600" alt="CS326DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1kFZmIkAWzx78BMBN2U7l-UT3kDtsE-Ym&sz=w600" alt="CS326DE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS326DE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">11.399.000 ₫</div></div></a><a class="card" href="../san-pham/CS326DE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="8434000"
  data-name="CS326DE6#XW CS326DE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu 2 khối kèm nắp rửa cơ ECOWASHER TCW11S CS326DE6#XW cao cấp, chính hãng | TOTO CS326DE6#XW TCW11S CS326DE6#XW CS326DE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1p-kaSVoiPHglek1konIr8gqGO87acK8N&sz=w1600" alt="CS326DE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1p-kaSVoiPHglek1konIr8gqGO87acK8N&sz=w600" alt="CS326DE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS326DE6#XW</div>
- <div class="nm">CS326DE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">8.434.000 ₫</div></div></a><a class="card" href="../san-pham/CS735DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="12145000"
  data-name="CS735DE4#XW CS735DE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa TCW1211A CS735DE4 cao cấp, chính hãng | TOTO TCW1211A CS735DE4#XW CS735DE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1w5A__8JqygpkMXM_hz3puVwHErDW4XCb&sz=w1600" alt="CS735DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1w5A__8JqygpkMXM_hz3puVwHErDW4XCb&sz=w600" alt="CS735DE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS735DE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">12.145.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="12410000"
  data-name="CS767RE2#XW CS767RE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW07S CS767RE2 cao cấp, chính hãng | TOTO CS767RE2#XW CS767RE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1EKcknm0ThW-rPg-ea0Uk_hGx91tjvZ-r&sz=w1600" alt="CS767RE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EKcknm0ThW-rPg-ea0Uk_hGx91tjvZ-r&sz=w600" alt="CS767RE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS767RE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">12.410.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="14737000"
  data-name="CS767RE4#XW CS767RE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW1211A CS767RE4 cao cấp, chính hãng | TOTO TCW1211A CS767RE4#XW CS767RE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1O7-jspD9V21ji1-2_hEQv6RIwAevJ97e&sz=w1600" alt="CS767RE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1O7-jspD9V21ji1-2_hEQv6RIwAevJ97e&sz=w600" alt="CS767RE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS767RE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">14.737.000 ₫</div></div></a><a class="card" href="../san-pham/CS767RE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="11772000"
  data-name="CS767RE6#XW CS767RE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối kèm nắp rửa cơ ECOWASHER TCW11S CS767RE6#XW cao cấp, chính hãng | TOTO CS767RE6#XW TCW11S CS767RE6#XW CS767RE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1M7dMD6bakNHp0nS_3Ek09D_SICZBCm9D&sz=w1600" alt="CS767RE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1M7dMD6bakNHp0nS_3Ek09D_SICZBCm9D&sz=w600" alt="CS767RE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS767RE6#XW</div>
- <div class="nm">CS767RE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">11.772.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="12410000"
  data-name="CS769DRE2#XW CS769DRE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW07S CS769DRE2 cao cấp, chính hãng | TOTO CS769DRE2#XW CS769DRE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1Sip6q0nhLXaorHl4WVsxQpBG792s7lFK&sz=w1600" alt="CS769DRE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sip6q0nhLXaorHl4WVsxQpBG792s7lFK&sz=w600" alt="CS769DRE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS769DRE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">12.410.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="14737000"
  data-name="CS769DRE4#XW CS769DRE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW1211A CS769DRE4 cao cấp, chính hãng | TOTO TCW1211A CS769DRE4#XW CS769DRE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1-33rA-ItIC-7JswhklCKqrgshM0WJ8Yy&sz=w1600" alt="CS769DRE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-33rA-ItIC-7JswhklCKqrgshM0WJ8Yy&sz=w600" alt="CS769DRE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS769DRE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">14.737.000 ₫</div></div></a><a class="card" href="../san-pham/CS769DRE6-XW.html"
  data-tech="men chống bám bẩn cefiontect ewater+ cho lòng bàn cầu thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="11772000"
  data-name="CS769DRE6#XW CS769DRE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối kèm nắp rửa cơ ECOWASHER TCW11S CS769DRE6#XW cao cấp, chính hãng | TOTO CS769DRE6#XW TCW11S CS769DRE6#XW CS769DRE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1d2A31Gi4DG7ukYawGUOyxb2EVW9qEBY9&sz=w1600" alt="CS769DRE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1d2A31Gi4DG7ukYawGUOyxb2EVW9qEBY9&sz=w600" alt="CS769DRE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS769DRE6#XW</div>
- <div class="nm">CS769DRE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">11.772.000 ₫</div></div></a><a class="card" href="../san-pham/CS838DE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="12410000"
  data-name="CS838DE2#XW CS838DE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW07S CS838DE2 cao cấp, chính hãng | TOTO CS838DE2#XW CS838DE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1ykjo2SpxOx2Ly7vgTToNPOxsnPQtAmH1&sz=w1600" alt="CS838DE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ykjo2SpxOx2Ly7vgTToNPOxsnPQtAmH1&sz=w600" alt="CS838DE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS838DE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">12.410.000 ₫</div></div></a><a class="card" href="../san-pham/CS838DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="14737000"
  data-name="CS838DE4#XW CS838DE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW1211A CS838DE4 cao cấp, chính hãng | TOTO TCW1211A CS838DE4#XW CS838DE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1nZbRt-4ArVAIbkiwAbtOpc9pDZQqxVUY&sz=w1600" alt="CS838DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1nZbRt-4ArVAIbkiwAbtOpc9pDZQqxVUY&sz=w600" alt="CS838DE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS838DE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">14.737.000 ₫</div></div></a><a class="card" href="../san-pham/CS945PDE2-XW.html"
  data-tech="ewater+ for bowl" data-badges="" data-price="11909000"
  data-name="CS945PDE2#XW CS945PDE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Close-Coupled Toilet with Eco-washer Seat &amp; Cover TCW07S CS945PDE2 premium authentic | TOTO CS945PDE2#XW CS945PDE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1Nf0DxHcIV2FN9XRVlhvlJ7Q367XQTTJs&sz=w1600" alt="CS945PDE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Nf0DxHcIV2FN9XRVlhvlJ7Q367XQTTJs&sz=w600" alt="CS945PDE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS945PDE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">11.909.000 ₫</div></div></a><a class="card" href="../san-pham/CS948DE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="12410000"
  data-name="CS948DE2#XW CS948DE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW07S CS948DE2 cao cấp, chính hãng | TOTO CS948DE2#XW CS948DE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w1600" alt="CS948DE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w600" alt="CS948DE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS948DE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">12.410.000 ₫</div></div></a><a class="card" href="../san-pham/CS986GE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="16563000"
  data-name="CS986GE4#XW CS986GE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu hai khối, nắp đóng êm kèm vòi rửa nước lạnh TCW1211A CS986GE4 cao cấp, chính hãng | TOTO TCW1211A CS986GE4#XW CS986GE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1sr_hVlw8vuePq0XcpAYYmu_tAKGOUU2F&sz=w1600" alt="CS986GE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sr_hVlw8vuePq0XcpAYYmu_tAKGOUU2F&sz=w600" alt="CS986GE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS986GE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">16.563.000 ₫</div></div></a><a class="card" href="../san-pham/MS625DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="26666000"
  data-name="MS625DE4#XW MS625DE4 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER TCW1211A MS625DE4#XW MS625DE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1NcfjT8OxP91bXHR1GCgtcZie28yo_sHr&sz=w1600" alt="MS625DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1NcfjT8OxP91bXHR1GCgtcZie28yo_sHr&sz=w600" alt="MS625DE4#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS625DE4#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">26.666.000 ₫</div></div></a><a class="card" href="../san-pham/MS823DRE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="27000000"
  data-name="MS823DRE2#XW MS823DRE2 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ Ecowasher TCW07S MS823DRE2 cao cấp, chính hãng | TOTO MS823DRE2#XW MS823DRE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1Cd4AOQ9oofbESZaj8mIP_yZ8OGojB2tU&sz=w1600" alt="MS823DRE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Cd4AOQ9oofbESZaj8mIP_yZ8OGojB2tU&sz=w600" alt="MS823DRE2#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS823DRE2#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">27.000.000 ₫</div></div></a><a class="card" href="../san-pham/MS823DRE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="29327000"
  data-name="MS823DRE4#XW MS823DRE4 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER TCW1211A MS823DRE4#XW MS823DRE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w1600" alt="MS823DRE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cxswR6JiM_YFYr4EitlMZe-bmscD1MK6&sz=w600" alt="MS823DRE4#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS823DRE4#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">29.327.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect tiết kiệm nước xả xoáy tornado thiết kế vành kín" data-badges="Sale" data-price="15415000"
  data-name="MS857DE4#XW MS857DE4 Bàn cầu 1 khối nắp đóng êm kèm vòi rửa nước lạnh Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER MS857DE4 cao cấp, chính hãng | TOTO TCW1211A MS857DE4#XW MS857DE4">
- <img src="https://drive.google.com/thumbnail?id=1myO_gtUMFUIjYFC_8oAB-EBIXH_mB03M&sz=w1600" alt="MS857DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1myO_gtUMFUIjYFC_8oAB-EBIXH_mB03M&sz=w600" alt="MS857DE4#XW — Bàn cầu 1 khối nắp đóng êm kèm vòi rửa nước lạnh" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS857DE4#XW</div>
  <div class="nm">Bàn cầu 1 khối nắp đóng êm kèm vòi rửa nước lạnh</div>
  <div class="price ">15.415.000 ₫</div></div></a><a class="card" href="../san-pham/MS857DE6-XW.html"
  data-tech="men chống bám bẩn cefiontect tiết kiệm nước xả xoáy tornado thiết kế vành kín" data-badges="New Sale" data-price="12449000"
  data-name="MS857DE6#XW MS857DE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER TCW11S MS857DE6#XW cao cấp, chính hãng | TOTO MS857DE6#XW TCW11S MS857DE6#XW MS857DE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=10ZWbV_cySOmrrWX-Uazb39M7yLvGcYez&sz=w1600" alt="MS857DE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10ZWbV_cySOmrrWX-Uazb39M7yLvGcYez&sz=w600" alt="MS857DE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857DE6#XW</div>
- <div class="nm">MS857DE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">12.449.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="15385000"
  data-name="MS885DE2#XW MS885DE2 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối, nắp đóng êm kèm vòi rửa nước lạnh TCW07S MS885DE2 cao cấp, chính hãng | TOTO MS885DE2#XW MS885DE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1QDV9vnzK_t56rEHyhSMN4gUch4yS_c6L&sz=w1600" alt="MS885DE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QDV9vnzK_t56rEHyhSMN4gUch4yS_c6L&sz=w600" alt="MS885DE2#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS885DE2#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">15.385.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="17712000"
  data-name="MS885DE4#XW MS885DE4 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối, nắp đóng êm kèm vòi rửa nước lạnh TCW1211A MS885DE4 cao cấp, chính hãng | TOTO TCW1211A MS885DE4#XW MS885DE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1UhQhZa0FNcPsop5TJY-mrS1KXP0C8Z7u&sz=w1600" alt="MS885DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1UhQhZa0FNcPsop5TJY-mrS1KXP0C8Z7u&sz=w600" alt="MS885DE4#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS885DE4#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">17.712.000 ₫</div></div></a><a class="card" href="../san-pham/MS885DE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="14747000"
  data-name="MS885DE6#XW MS885DE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER TCW11S MS885DE6#XW cao cấp, chính hãng | TOTO MS885DE6#XW TCW11S MS885DE6#XW MS885DE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1xbwUKttlVvYCB5iAPzqpifEcg8xFD6wT&sz=w1600" alt="MS885DE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xbwUKttlVvYCB5iAPzqpifEcg8xFD6wT&sz=w600" alt="MS885DE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS885DE6#XW</div>
- <div class="nm">MS885DE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">14.747.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="20068000"
  data-name="MS887RE4#XW MS887RE4 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối MS887RE4 (Nắp đóng êm kèm vòi rửa nước lạnh TCW1211A) MS887RE4 cao cấp, chính hãng | TOTO TCW1211A MS887RE4#XW MS887RE4 TCW1211A Thân sứ : CW887V Mũ chụp : HF9A874 Bộ cố định : HF90590U Dây cấp : 260033-2 Van dừng : AP004A Đệm thoát sàn : T53P100VRJ1 Ống nối sàn : VM3D042Z Bệ ngồi &amp; nắp đậy : TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1B0rGHc1FLraoQy5JlyIuOByP5viEeynK&sz=w1600" alt="MS887RE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1B0rGHc1FLraoQy5JlyIuOByP5viEeynK&sz=w600" alt="MS887RE4#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS887RE4#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">20.068.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="17103000"
  data-name="MS887RE6#XW MS887RE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER TCW11S MS887RE6#XW cao cấp, chính hãng | TOTO MS887RE6#XW TCW11S MS887RE6#XW MS887RE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1Gx1Nn6ALNL64H0fPt0QFq-zP27zfy4aw&sz=w1600" alt="MS887RE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Gx1Nn6ALNL64H0fPt0QFq-zP27zfy4aw&sz=w600" alt="MS887RE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS887RE6#XW</div>
- <div class="nm">MS887RE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.103.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRE2-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="17741000"
  data-name="MS889DRE2#XW MS889DRE2 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối, nắp đóng êm kèm vòi rửa nước lạnh TCW07S MS889DRE2 cao cấp, chính hãng | TOTO MS889DRE2#XW MS889DRE2 TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1PFz_ZWkvmNdnjNo8e9WyJTW3a0r3qnvQ&sz=w1600" alt="MS889DRE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1PFz_ZWkvmNdnjNo8e9WyJTW3a0r3qnvQ&sz=w600" alt="MS889DRE2#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS889DRE2#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">17.741.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="20068000"
  data-name="MS889DRE4#XW MS889DRE4 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối, nắp đóng êm kèm vòi rửa nước lạnh TCW1211A MS889DRE4 cao cấp, chính hãng | TOTO TCW1211A MS889DRE4#XW MS889DRE4 TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=139yi4l-SHO65D5J84Sh7puqjpNI_HXPh&sz=w1600" alt="MS889DRE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=139yi4l-SHO65D5J84Sh7puqjpNI_HXPh&sz=w600" alt="MS889DRE4#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">MS889DRE4#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">20.068.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="17103000"
  data-name="MS889DRE6#XW MS889DRE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER TCW11S MS889DRE6#XW cao cấp, chính hãng | TOTO MS889DRE6#XW TCW11S MS889DRE6#XW MS889DRE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1HWK5ITb2YYhw-eBiN_llCZgH6Mp4fr0H&sz=w1600" alt="MS889DRE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HWK5ITb2YYhw-eBiN_llCZgH6Mp4fr0H&sz=w600" alt="MS889DRE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS889DRE6#XW</div>
- <div class="nm">MS889DRE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.103.000 ₫</div></div></a><a class="card" href="../san-pham/TCW07S.html"
  data-tech="" data-badges="Sale" data-price="5488000"
  data-name="TCW07S TCW07S Bàn cầu nắp rửa ECO-WASHER Nắp rửa cơ ECOWASHER TCW07S TCW07S cao cấp, chính hãng | TOTO TCW07S TCW07S TCW07S TCW07S">
- <img src="https://drive.google.com/thumbnail?id=1xHB5QNNbr13ytmQILE6Dk-RevvCxtc6L&sz=w1600" alt="TCW07S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xHB5QNNbr13ytmQILE6Dk-RevvCxtc6L&sz=w600" alt="TCW07S" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TCW07S</div>
- <div class="nm">TCW07S</div>
+ <div class="nm"></div>
  <div class="price ">5.488.000 ₫</div></div></a><a class="card" href="../san-pham/TCW09S.html"
  data-tech="" data-badges="" data-price="9691000"
  data-name="TCW09S TCW09S Bàn cầu nắp rửa ECO-WASHER Nắp rửa cơ ECOWASHER TCW09S TCW09S cao cấp, chính hãng | TOTO TCW09S TCW09S TCW09S TCW09S">
- <img src="https://drive.google.com/thumbnail?id=1aXK59mwB-UtUtpSyjLYmlG3GClSZTUrH&sz=w1600" alt="TCW09S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1aXK59mwB-UtUtpSyjLYmlG3GClSZTUrH&sz=w600" alt="TCW09S" loading="lazy">
  <div class="bd"><div class="code">TCW09S</div>
- <div class="nm">TCW09S</div>
+ <div class="nm"></div>
  <div class="price ">9.691.000 ₫</div></div></a><a class="card" href="../san-pham/TCW11S-W.html"
  data-tech="" data-badges="New" data-price="4850000"
  data-name="TCW11S#W TCW11S#W Bàn cầu nắp rửa ECO-WASHER Nắp rửa cơ ECOWASHER TCW11S cao cấp, chính hãng | TOTO TCW11S#W TCW11S TCW11S TCW11S#W">
- <img src="https://drive.google.com/thumbnail?id=1Mv4V5GZBMxWbbmoA3Rt3ZIyer2RGfEAR&sz=w1600" alt="TCW11S#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Mv4V5GZBMxWbbmoA3Rt3ZIyer2RGfEAR&sz=w600" alt="TCW11S#W" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TCW11S#W</div>
- <div class="nm">TCW11S#W</div>
+ <div class="nm"></div>
  <div class="price ">4.850.000 ₫</div></div></a><a class="card" href="../san-pham/TCW1211A.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="24840000"
  data-name="TCW1211A MS188VKE4/T53P100VR Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER Bàn cầu 1 khối kết hợp nắp rửa cơ Eco-washer TCW1211A MS188VKE4/T53P100VR cao cấp, chính hãng | TOTO TCW1211A MS188VKE4#XW MS188VKE4 T53P100VR TCW1211A">
- <img src="https://drive.google.com/thumbnail?id=1Lzy-nX61YTAdhROlPb9Du4K2jkRdPFTv&sz=w1600" alt="TCW1211A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Lzy-nX61YTAdhROlPb9Du4K2jkRdPFTv&sz=w600" alt="TCW1211A — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TCW1211A</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">24.840.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RE2-XW.html"
  data-tech="" data-badges="" data-price="17741000"
  data-name="MS887RE2#XW MS887RE2 Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER MS887RE2#XW MS887RE2#XW">
- <img src="https://drive.google.com/thumbnail?id=1B0rGHc1FLraoQy5JlyIuOByP5viEeynK&sz=w1600" alt="MS887RE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1B0rGHc1FLraoQy5JlyIuOByP5viEeynK&sz=w600" alt="MS887RE2#XW — Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">MS887RE2#XW</div>
  <div class="nm">Bàn cầu một khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">17.741.000 ₫</div></div></a><a class="card" href="../san-pham/CS986GE2-XW.html"
  data-tech="" data-badges="" data-price="14236000"
  data-name="CS986GE2#XW CS986GE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER CS986GE2#XW CS986GE2#XW">
- <img src="https://drive.google.com/thumbnail?id=1sr_hVlw8vuePq0XcpAYYmu_tAKGOUU2F&sz=w1600" alt="CS986GE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sr_hVlw8vuePq0XcpAYYmu_tAKGOUU2F&sz=w600" alt="CS986GE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS986GE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">14.236.000 ₫</div></div></a><a class="card" href="../san-pham/CS945PDE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="15876000"
  data-name="CS945PDE4#XW CS945PDE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER TCW1211A CS945PDE4#XW TCW1211A CS945PDE4#XW">
- <img src="https://drive.google.com/thumbnail?id=1Nf0DxHcIV2FN9XRVlhvlJ7Q367XQTTJs&sz=w1600" alt="CS945PDE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Nf0DxHcIV2FN9XRVlhvlJ7Q367XQTTJs&sz=w600" alt="CS945PDE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS945PDE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">15.876.000 ₫</div></div></a><a class="card" href="../san-pham/CS948DE4-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="14737000"
  data-name="CS948DE4#XW CS948DE4 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER TCW1211A CS948DE4#XW TCW1211A CS948DE4#XW">
- <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w1600" alt="CS948DE4#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZI3tRF2HT6VD9Ad3uIwgumucYaubfMIR&sz=w600" alt="CS948DE4#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS948DE4#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">14.737.000 ₫</div></div></a><a class="card" href="../san-pham/CS735DE2-XW.html"
  data-tech="" data-badges="" data-price="9818000"
  data-name="CS735DE2#XW CS735DE2 Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa Bàn cầu nắp rửa ECO-WASHER CS735DE2#XW CS735DE2#XW">
- <img src="https://drive.google.com/thumbnail?id=1w5A__8JqygpkMXM_hz3puVwHErDW4XCb&sz=w1600" alt="CS735DE2#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1w5A__8JqygpkMXM_hz3puVwHErDW4XCb&sz=w600" alt="CS735DE2#XW — Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa" loading="lazy">
  <div class="bd"><div class="code">CS735DE2#XW</div>
  <div class="nm">Bàn cầu hai khối kết hợp nắp đóng êm kèm vòi rửa</div>
  <div class="price ">9.818.000 ₫</div></div></a></div><script>
@@ -358,6 +378,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

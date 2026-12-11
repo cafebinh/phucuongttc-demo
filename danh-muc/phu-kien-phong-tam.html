@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Phụ kiện phòng tắm | TOTO Phú Cường</title>
+<meta name="description" content="Phụ kiện phòng tắm TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 47 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/phu-kien-phong-tam.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/phu-kien-phong-tam.html">
+<meta property="og:title" content="Phụ kiện phòng tắm | TOTO Phú Cường"><meta property="og:description" content="Phụ kiện phòng tắm TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 47 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Phụ kiện phòng tắm</nav><div class="wrap"><h1>Phụ kiện phòng tắm</h1><p class="sub">47 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="kiểm soát nhiệt độ nhanh chóng"> KIỂM SOÁT NHIỆT ĐỘ NHANH CHÓNG</label><label><input type="checkbox" class="f-tech" value="phụ kiện âm tường"> PHỤ KIỆN ÂM TƯỜNG</label><label><input type="checkbox" class="f-tech" value="tay gạt siêu êm"> TAY GẠT SIÊU ÊM</label>
@@ -47,285 +67,285 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/HAP004A.html"
  data-tech="" data-badges="" data-price="569000"
  data-name="HAP004A HAP004A-F Van khóa kèm dây cấp nước , đóng gói Phụ kiện phòng tắm Van khóa kèm dây cấp HAP004A-F cao cấp, chính hãng | TOTO HAP004A HAP004A">
- <img src="https://drive.google.com/thumbnail?id=1DFHihszwM822vIDa4bWq3j_OzjswJ9Aa&sz=w1600" alt="HAP004A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DFHihszwM822vIDa4bWq3j_OzjswJ9Aa&sz=w600" alt="HAP004A — Van khóa kèm dây cấp nước , đóng gói" loading="lazy">
  <div class="bd"><div class="code">HAP004A</div>
  <div class="nm">Van khóa kèm dây cấp nước , đóng gói</div>
  <div class="price ">569.000 ₫</div></div></a><a class="card" href="../san-pham/TBG01303BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="7835000"
  data-name="TBG01303BA TBG01303BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GO kèm phụ kiện âm tường TBG01303BA/TBN01001B cao cấp, chính hãng | TOTO TBG01303BA TBN01001B TBG01303BA TBN01001B TBG01303BA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1nuSkEFyjEQGLc2OvsirJiINjuVektMS4&sz=w1600" alt="TBG01303BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1nuSkEFyjEQGLc2OvsirJiINjuVektMS4&sz=w600" alt="TBG01303BA" loading="lazy">
  <div class="bd"><div class="code">TBG01303BA</div>
- <div class="nm">TBG01303BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">7.835.000 ₫</div></div></a><a class="card" href="../san-pham/TBG01304BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="9475000"
  data-name="TBG01304BA TBG01304BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GO kèm nút chuyển hướng và phụ kiện âm tường TBG01304BA/TBN01001B cao cấp, chính hãng | TOTO TBG01304BA TBN01001B TBG01304BA TBN01001B TBG01304BA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1x545gBKi5AwEvwq9u0bEyZAGf8-3vNMx&sz=w1600" alt="TBG01304BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1x545gBKi5AwEvwq9u0bEyZAGf8-3vNMx&sz=w600" alt="TBG01304BA" loading="lazy">
  <div class="bd"><div class="code">TBG01304BA</div>
- <div class="nm">TBG01304BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">9.475.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02303BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="7265000"
  data-name="TBG02303BA TBG02303BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GR kèm phụ kiện âm tường TBG02303BA/TBN01001B cao cấp, chính hãng | TOTO TBG02303BA TBN01001B TBG02303BA TBN01001B TBG02303BA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1QZ9dfQ-q1VCrJTuks0wThkmNHAfYFCW9&sz=w1600" alt="TBG02303BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QZ9dfQ-q1VCrJTuks0wThkmNHAfYFCW9&sz=w600" alt="TBG02303BA" loading="lazy">
  <div class="bd"><div class="code">TBG02303BA</div>
- <div class="nm">TBG02303BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">7.265.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02304BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="8689000"
  data-name="TBG02304BA TBG02304BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GR kèm nút chuyển hướng và phụ kiện âm tường TBG02304BA/TBN01001B cao cấp, chính hãng | TOTO TBG02304BA TBN01001B TBG02304BA TBN01001B TBG02304BA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1QtIxBdnySDSuCjtkcLtemFMAbbL2Z_6x&sz=w1600" alt="TBG02304BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QtIxBdnySDSuCjtkcLtemFMAbbL2Z_6x&sz=w600" alt="TBG02304BA" loading="lazy">
  <div class="bd"><div class="code">TBG02304BA</div>
- <div class="nm">TBG02304BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">8.689.000 ₫</div></div></a><a class="card" href="../san-pham/TBG04303BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="6293000"
  data-name="TBG04303BA TBG04303BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GA kèm phụ kiện âm tường TBG04303BA/TBN01001B cao cấp, chính hãng | TOTO TBG04303BA TBN01001B TBG04303BA TBN01001B TBG04303BA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1tgj9B8I9_2yaVFypgb4PfI-YduNg_AZr&sz=w1600" alt="TBG04303BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1tgj9B8I9_2yaVFypgb4PfI-YduNg_AZr&sz=w600" alt="TBG04303BA" loading="lazy">
  <div class="bd"><div class="code">TBG04303BA</div>
- <div class="nm">TBG04303BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">6.293.000 ₫</div></div></a><a class="card" href="../san-pham/TBG04304BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="Sale" data-price="7462000"
  data-name="TBG04304BA TBG04304BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GA kèm nút chuyển hướng và phụ kiện âm tường TBG04304BA/TBN01001B cao cấp, chính hãng | TOTO TBG04304BA TBN01001B TBG04304BA TBN01001B TBG04304BA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w1600" alt="TBG04304BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w600" alt="TBG04304BA" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBG04304BA</div>
- <div class="nm">TBG04304BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">7.462.000 ₫</div></div></a><a class="card" href="../san-pham/TBG07303BB-MBL.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="13363000"
  data-name="TBG07303BB#MBL TBG07303BB#MBL Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GE kèm phụ kiện âm tường TBG07303BB#MBL cao cấp, chính hãng | TOTO TBG07303BB#MBL TBG07303BB#MBL TBG07303BB#MBL">
- <img src="https://drive.google.com/thumbnail?id=1l3hn0WWNpjObpCM1r3td1q45oSH2qrNu&sz=w1600" alt="TBG07303BB#MBL" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1l3hn0WWNpjObpCM1r3td1q45oSH2qrNu&sz=w600" alt="TBG07303BB#MBL" loading="lazy">
  <div class="bd"><div class="code">TBG07303BB#MBL</div>
- <div class="nm">TBG07303BB#MBL</div>
+ <div class="nm"></div>
  <div class="price ">13.363.000 ₫</div></div></a><a class="card" href="../san-pham/TBG07303VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="10839000"
  data-name="TBG07303VA TBG07303VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GE kèm phụ kiện âm tường TBG07303VA/TBN01001B cao cấp, chính hãng | TOTO TBG07303VA TBN01001B TBG07303VA TBN01001B TBG07303VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1iYXNaCMVYZ5xUO9BJuRsroiAud05surX&sz=w1600" alt="TBG07303VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1iYXNaCMVYZ5xUO9BJuRsroiAud05surX&sz=w600" alt="TBG07303VA" loading="lazy">
  <div class="bd"><div class="code">TBG07303VA</div>
- <div class="nm">TBG07303VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">10.839.000 ₫</div></div></a><a class="card" href="../san-pham/TBG07304VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="13353000"
  data-name="TBG07304VA TBG07304VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GE kèm nút chuyển hướng và phụ kiện âm tường TBG07304VA/TBN01001B cao cấp, chính hãng | TOTO TBG07304VA TBN01001B TBG07304VA TBN01001B TBG07304VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=18oOLv0YlvFb_j7oCwchPuIPc976DV2wY&sz=w1600" alt="TBG07304VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18oOLv0YlvFb_j7oCwchPuIPc976DV2wY&sz=w600" alt="TBG07304VA" loading="lazy">
  <div class="bd"><div class="code">TBG07304VA</div>
- <div class="nm">TBG07304VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">13.353.000 ₫</div></div></a><a class="card" href="../san-pham/TBG08303VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="10839000"
  data-name="TBG08303VA TBG08303VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GC kèm phụ kiện âm tường TBG08303VA/TBN01001B cao cấp, chính hãng | TOTO TBG08303VA TBN01001B TBG08303VA TBN01001B TBG08303VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1PD4Dl2qxPxbvX3g_zV5q_gQPwJWlzXYd&sz=w1600" alt="TBG08303VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1PD4Dl2qxPxbvX3g_zV5q_gQPwJWlzXYd&sz=w600" alt="TBG08303VA" loading="lazy">
  <div class="bd"><div class="code">TBG08303VA</div>
- <div class="nm">TBG08303VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">10.839.000 ₫</div></div></a><a class="card" href="../san-pham/TBG08304VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="13353000"
  data-name="TBG08304VA TBG08304VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GC kèm nút chuyển hướng và phụ kiện âm tường TBG08304VA/TBN01001B cao cấp, chính hãng | TOTO TBG08304VA TBN01001B TBG08304VA TBN01001B TBG08304VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1b7ybiV7g6GHUBRsVYpG9l7sV7wm_VLPV&sz=w1600" alt="TBG08304VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1b7ybiV7g6GHUBRsVYpG9l7sV7wm_VLPV&sz=w600" alt="TBG08304VA" loading="lazy">
  <div class="bd"><div class="code">TBG08304VA</div>
- <div class="nm">TBG08304VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">13.353.000 ₫</div></div></a><a class="card" href="../san-pham/TBG09303VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="Sale" data-price="8512000"
  data-name="TBG09303VA TBG09303VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GM kèm phụ kiện âm tường TBG09303VA/TBN01001B cao cấp, chính hãng | TOTO TBG09303VA TBN01001B TBG09303VA TBN01001B TBG09303VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1V8-5AhqsZ66n-e5RWsGsjW6ly16x9o7z&sz=w1600" alt="TBG09303VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1V8-5AhqsZ66n-e5RWsGsjW6ly16x9o7z&sz=w600" alt="TBG09303VA" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBG09303VA</div>
- <div class="nm">TBG09303VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">8.512.000 ₫</div></div></a><a class="card" href="../san-pham/TBG09304VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="10329000"
  data-name="TBG09304VA TBG09304VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GM kèm nút chuyển hướng và phụ kiện âm tường TBG09304VA/TBN01001B cao cấp, chính hãng | TOTO TBG09304VA TBN01001B TBG09304VA TBN01001B TBG09304VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1nvyLWsIceV8_6AMf1c3EF30L3buc3tpY&sz=w1600" alt="TBG09304VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1nvyLWsIceV8_6AMf1c3EF30L3buc3tpY&sz=w600" alt="TBG09304VA" loading="lazy">
  <div class="bd"><div class="code">TBG09304VA</div>
- <div class="nm">TBG09304VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">10.329.000 ₫</div></div></a><a class="card" href="../san-pham/TBG10304VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="10142000"
  data-name="TBG10304VA TBG10304VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GB kèm nút chuyển hướng và phụ kiện âm tường TBG10304VA/TBN01001B cao cấp, chính hãng | TOTO TBG10304VA TBN01001B TBG10304VA TBN01001B TBG10304VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w1600" alt="TBG10304VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w600" alt="TBG10304VA" loading="lazy">
  <div class="bd"><div class="code">TBG10304VA</div>
- <div class="nm">TBG10304VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">10.142.000 ₫</div></div></a><a class="card" href="../san-pham/TBG11303V.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="Sale" data-price="7265000"
  data-name="TBG11303V TBG11303V/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GF kèm phụ kiện âm tường TBG11303V/TBN01001B cao cấp, chính hãng | TOTO TBG11303V TBN01001B TBG11303V TBN01001B TBG11303V TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=14AAQwWDTNa3QOe60kpr4uybP_KriEpbk&sz=w1600" alt="TBG11303V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14AAQwWDTNa3QOe60kpr4uybP_KriEpbk&sz=w600" alt="TBG11303V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBG11303V</div>
- <div class="nm">TBG11303V/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">7.265.000 ₫</div></div></a><a class="card" href="../san-pham/TBG11304VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="8689000"
  data-name="TBG11304VA TBG11304VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GF kèm nút chuyển hướng và phụ kiện âm tường TBG11304VA/TBN01001B cao cấp, chính hãng | TOTO TBG11304VA TBN01001B TBG11304VA TBN01001B TBG11304VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1qMJv78t6LJczLbEmod49LTa1E6D09TlL&sz=w1600" alt="TBG11304VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1qMJv78t6LJczLbEmod49LTa1E6D09TlL&sz=w600" alt="TBG11304VA" loading="lazy">
  <div class="bd"><div class="code">TBG11304VA</div>
- <div class="nm">TBG11304VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">8.689.000 ₫</div></div></a><a class="card" href="../san-pham/TBN01001B.html"
  data-tech="phụ kiện âm tường" data-badges="Sale" data-price="2484000"
  data-name="TBN01001B TBN01001B Phụ kiện phòng tắm Phụ kiện âm tường TBN01001B cao cấp, chính hãng | TOTO TBN01001B TBN01001B TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1b3SoeIkLy2QzvtoJt3O0-s57JuUWKNSU&sz=w1600" alt="TBN01001B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1b3SoeIkLy2QzvtoJt3O0-s57JuUWKNSU&sz=w600" alt="TBN01001B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBN01001B</div>
- <div class="nm">TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">2.484.000 ₫</div></div></a><a class="card" href="../san-pham/TBN01102B.html"
  data-tech="phụ kiện âm tường" data-badges="" data-price="4526000"
  data-name="TBN01102B TBN01102B Phụ kiện phòng tắm Phụ kiện âm tường cho van chuyển hướng (2 đường nước ra) TBN01102B cao cấp, chính hãng | TOTO TBN01102B TBN01102B TBN01102B">
- <img src="https://drive.google.com/thumbnail?id=1Vju_kKcX19JjchEb6HnJokj3MriqfBSX&sz=w1600" alt="TBN01102B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Vju_kKcX19JjchEb6HnJokj3MriqfBSX&sz=w600" alt="TBN01102B" loading="lazy">
  <div class="bd"><div class="code">TBN01102B</div>
- <div class="nm">TBN01102B</div>
+ <div class="nm"></div>
  <div class="price ">4.526.000 ₫</div></div></a><a class="card" href="../san-pham/TBP02302BA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="22592000"
  data-name="TBP02302BA TBP02302BA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh ZL kèm nút chuyển hướng và phụ kiện âm tường TBP02302BA/TBN01001B cao cấp, chính hãng | TOTO TBP02302BA TBN01001B TBP02302BA TBN01001B TBN01001B TBP02302BA">
- <img src="https://drive.google.com/thumbnail?id=1D5wqmXzItEyt_bV_B1amS_G206JCzlH5&sz=w1600" alt="TBP02302BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1D5wqmXzItEyt_bV_B1amS_G206JCzlH5&sz=w600" alt="TBP02302BA" loading="lazy">
  <div class="bd"><div class="code">TBP02302BA</div>
- <div class="nm">TBP02302BA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">22.592.000 ₫</div></div></a><a class="card" href="../san-pham/TBV01101B.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="" data-price="5243000"
  data-name="TBV01101B TBV01101B/TBN01104B Phụ kiện phòng tắm Van dừng kèm phụ kiện âm tường TBV01101B/TBN01104B cao cấp, chính hãng | TOTO TBV01101B TBN01104B TBV01101B TBN01104B TBN01104B TBV01101B">
- <img src="https://drive.google.com/thumbnail?id=16z8OPebRtZUv885uPZPgS3YALFG1av25&sz=w1600" alt="TBV01101B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=16z8OPebRtZUv885uPZPgS3YALFG1av25&sz=w600" alt="TBV01101B" loading="lazy">
  <div class="bd"><div class="code">TBV01101B</div>
- <div class="nm">TBV01101B/TBN01104B</div>
+ <div class="nm"></div>
  <div class="price ">5.243.000 ₫</div></div></a><a class="card" href="../san-pham/TBV01102B.html"
  data-tech="phụ kiện âm tường tay gạt siêu êm" data-badges="Sale" data-price="6431000"
  data-name="TBV01102B TBV01102B/TBN01101B Phụ kiện phòng tắm Van chuyển hướng cho sen nhiệt độ kèm phụ kiện âm tường TBV01102B/TBN01101B cao cấp, chính hãng | TOTO TBV01102B TBN01101B TBV01102B TBN01101B TBN01101B TBV01102B">
- <img src="https://drive.google.com/thumbnail?id=1KTdEajD2EVhvEsjHYHBV7xqnvo9BoTRy&sz=w1600" alt="TBV01102B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1KTdEajD2EVhvEsjHYHBV7xqnvo9BoTRy&sz=w600" alt="TBV01102B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBV01102B</div>
- <div class="nm">TBV01102B/TBN01101B</div>
+ <div class="nm"></div>
  <div class="price ">6.431.000 ₫</div></div></a><a class="card" href="../san-pham/TBV01103B.html"
  data-tech="phụ kiện âm tường" data-badges="" data-price="6431000"
  data-name="TBV01103B TBV01103B/TBN01102B Phụ kiện phòng tắm Van chuyển hướng (2 đường nước ra) kèm phụ kiện âm tường, không kèm van dừng TBV01103B/TBN01102B cao cấp, chính hãng | TOTO TBV01103B TBN01102B TBV01103B TBN01102B TBN01102B TBV01103B">
- <img src="https://drive.google.com/thumbnail?id=1r09IKRk5tzlZwELTlDudCxVq9HoHQhgA&sz=w1600" alt="TBV01103B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1r09IKRk5tzlZwELTlDudCxVq9HoHQhgA&sz=w600" alt="TBV01103B" loading="lazy">
  <div class="bd"><div class="code">TBV01103B</div>
- <div class="nm">TBV01103B/TBN01102B</div>
+ <div class="nm"></div>
  <div class="price ">6.431.000 ₫</div></div></a><a class="card" href="../san-pham/TBV01406B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng tay gạt siêu êm" data-badges="Sale" data-price="12715000"
  data-name="TBV01406B TBV01406B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm phụ kiện âm tường TBV01406B/TBN01001B cao cấp, chính hãng | TOTO TBV01406B TBN01001B TBV01406B TBN01001B TBN01001B TBV01406B">
- <img src="https://drive.google.com/thumbnail?id=17POH3_FuUtxiy1OQGSF3qGH-ELXPpy6W&sz=w1600" alt="TBV01406B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17POH3_FuUtxiy1OQGSF3qGH-ELXPpy6W&sz=w600" alt="TBV01406B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBV01406B</div>
- <div class="nm">TBV01406B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">12.715.000 ₫</div></div></a><a class="card" href="../san-pham/TBV01407B.html"
  data-tech="" data-badges="" data-price="15189000"
  data-name="TBV01407B TBV01407B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm van dừng và phụ kiện âm tường TBV01407B/TBN01001B cao cấp, chính hãng | TOTO TBV01407B TBN01001B TBV01407B TBN01001B TBN01001B TBV01407B">
- <img src="https://drive.google.com/thumbnail?id=1ndTs7JGpGgNlnyuFAEVQSY8_O03kibM2&sz=w1600" alt="TBV01407B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ndTs7JGpGgNlnyuFAEVQSY8_O03kibM2&sz=w600" alt="TBV01407B" loading="lazy">
  <div class="bd"><div class="code">TBV01407B</div>
- <div class="nm">TBV01407B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">15.189.000 ₫</div></div></a><a class="card" href="../san-pham/TBV01408B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="16279000"
  data-name="TBV01408B TBV01408B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm phụ kiện âm tường TBV01408B/TBN01001B cao cấp, chính hãng | TOTO TBV01408B TBN01001B TBV01408B TBN01001B TBN01001B TBV01408B">
- <img src="https://drive.google.com/thumbnail?id=1VlCvdfsxvEAnBrsCndz1TCg5Y9EV140B&sz=w1600" alt="TBV01408B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VlCvdfsxvEAnBrsCndz1TCg5Y9EV140B&sz=w600" alt="TBV01408B" loading="lazy">
  <div class="bd"><div class="code">TBV01408B</div>
- <div class="nm">TBV01408B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">16.279.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02102B.html"
  data-tech="" data-badges="Sale" data-price="6666000"
  data-name="TBV02102B TBV02102B/TBN01101B Phụ kiện phòng tắm Van chuyển hướng 03 đường nước cho sen nhiệt độ kèm phụ kiện âm tường TBV02102B/TBN01101B cao cấp, chính hãng | TOTO TBV02102B TBN01101B TBV02102B TBN01101B TBN01101B TBV02102B">
- <img src="https://drive.google.com/thumbnail?id=1meQU0W5YZGOGTg-iggDaoI8SAK62BoKO&sz=w1600" alt="TBV02102B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1meQU0W5YZGOGTg-iggDaoI8SAK62BoKO&sz=w600" alt="TBV02102B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBV02102B</div>
- <div class="nm">TBV02102B/TBN01101B</div>
+ <div class="nm"></div>
  <div class="price ">6.666.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02105B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="18183000"
  data-name="TBV02105B TBV02105B/TBN01001B Phụ kiện phòng tắm Van chuyển hướng kèm phụ kiện âm tường TBV02105B/TBN01001B cao cấp, chính hãng | TOTO TBV02105B TBN01001B TBV02105B TBN01001B TBN01001B TBV02105B">
- <img src="https://drive.google.com/thumbnail?id=1-b0MYTEIXHHkUEyUiuhEk9CQiZkbzfug&sz=w1600" alt="TBV02105B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-b0MYTEIXHHkUEyUiuhEk9CQiZkbzfug&sz=w600" alt="TBV02105B" loading="lazy">
  <div class="bd"><div class="code">TBV02105B</div>
- <div class="nm">TBV02105B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">18.183.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02401B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="Sale" data-price="12970000"
  data-name="TBV02401B TBV02401B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm phụ kiện âm tường TBV02401B/TBN01001B cao cấp, chính hãng | TOTO TBV02401B TBN01001B TBV02401B TBN01001B TBN01001B TBV02401B">
- <img src="https://drive.google.com/thumbnail?id=1lAyqW_RcqcPWgimplDwnjk6AAGE_X_qW&sz=w1600" alt="TBV02401B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1lAyqW_RcqcPWgimplDwnjk6AAGE_X_qW&sz=w600" alt="TBV02401B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBV02401B</div>
- <div class="nm">TBV02401B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">12.970.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02402B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="12931000"
  data-name="TBV02402B TBV02402B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ dùng cho loại nút nhấn, kèm phụ kiện âm tường TBV02402B/TBN01001B cao cấp, chính hãng | TOTO TBV02402B TBN01001B TBV02402B TBN01001B TBN01001B TBV02402B">
- <img src="https://drive.google.com/thumbnail?id=1qLjcbbjx_Ep41HaIRsInOdd8LZM0UiB0&sz=w1600" alt="TBV02402B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1qLjcbbjx_Ep41HaIRsInOdd8LZM0UiB0&sz=w600" alt="TBV02402B" loading="lazy">
  <div class="bd"><div class="code">TBV02402B</div>
- <div class="nm">TBV02402B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">12.931.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02403B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="15405000"
  data-name="TBV02403B TBV02403B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm van dừng và phụ kiện âm tường TBV02403B/TBN01001B cao cấp, chính hãng | TOTO TBV02403B TBN01001B TBV02403B TBN01001B TBN01001B TBV02403B">
- <img src="https://drive.google.com/thumbnail?id=1M11UwAQio11cG0M3Oi2J6iULvud_cFPk&sz=w1600" alt="TBV02403B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1M11UwAQio11cG0M3Oi2J6iULvud_cFPk&sz=w600" alt="TBV02403B" loading="lazy">
  <div class="bd"><div class="code">TBV02403B</div>
- <div class="nm">TBV02403B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">15.405.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02404B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="16455000"
  data-name="TBV02404B TBV02404B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm van chuyển hướng và phụ kiện âm tường TBV02404B/TBN01001B cao cấp, chính hãng | TOTO TBV02404B TBN01001B TBV02404B TBN01001B TBN01001B TBV02404B">
- <img src="https://drive.google.com/thumbnail?id=1XfAkkIPwkX-jXL5R_-uMXR0YgCwNcwJs&sz=w1600" alt="TBV02404B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1XfAkkIPwkX-jXL5R_-uMXR0YgCwNcwJs&sz=w600" alt="TBV02404B" loading="lazy">
  <div class="bd"><div class="code">TBV02404B</div>
- <div class="nm">TBV02404B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">16.455.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02405B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="17987000"
  data-name="TBV02405B TBV02405B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm van dừng và phụ kiện âm tường TBV02405B/TBN01001B cao cấp, chính hãng | TOTO TBV02405B TBN01001B TBV02405B TBN01001B TBN01001B TBV02405B">
- <img src="https://drive.google.com/thumbnail?id=1QqXr70Atwpo5rh-kSVdil_GROm3CwiiH&sz=w1600" alt="TBV02405B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QqXr70Atwpo5rh-kSVdil_GROm3CwiiH&sz=w600" alt="TBV02405B" loading="lazy">
  <div class="bd"><div class="code">TBV02405B</div>
- <div class="nm">TBV02405B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">17.987.000 ₫</div></div></a><a class="card" href="../san-pham/TBV02406B.html"
  data-tech="phụ kiện âm tường kiểm soát nhiệt độ nhanh chóng" data-badges="" data-price="21413000"
  data-name="TBV02406B TBV02406B/TBN01001B Phụ kiện phòng tắm Van điều chỉnh nhiệt độ kèm van chuyển hướng và phụ kiện âm tường TBV02406B/TBN01001B cao cấp, chính hãng | TOTO TBV02406B TBN01001B TBV02406B TBN01001B TBN01001B TBV02406B">
- <img src="https://drive.google.com/thumbnail?id=1WcWIljLzqckqgXYpbMvCGmhJVtTmJlbh&sz=w1600" alt="TBV02406B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1WcWIljLzqckqgXYpbMvCGmhJVtTmJlbh&sz=w600" alt="TBV02406B" loading="lazy">
  <div class="bd"><div class="code">TBV02406B</div>
- <div class="nm">TBV02406B/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">21.413.000 ₫</div></div></a><a class="card" href="../san-pham/TL516GV.html"
  data-tech="" data-badges="" data-price="1355000"
  data-name="TL516GV TL516GV Bộ giá đỡ chậu âm bàn Phụ kiện phòng tắm Bộ giá đỡ chậu âm bàn TL516GV cao cấp, chính hãng | TOTO TL516GV TL516GV">
- <img src="https://drive.google.com/thumbnail?id=1efbcAxBMJKfBet1uQDrTZy-WqdHwMc4O&sz=w1600" alt="TL516GV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1efbcAxBMJKfBet1uQDrTZy-WqdHwMc4O&sz=w600" alt="TL516GV — Bộ giá đỡ chậu âm bàn" loading="lazy">
  <div class="bd"><div class="code">TL516GV</div>
  <div class="nm">Bộ giá đỡ chậu âm bàn</div>
  <div class="price ">1.355.000 ₫</div></div></a><a class="card" href="../san-pham/TS125RV.html"
  data-tech="" data-badges="" data-price="1718000"
  data-name="TS125RV TS125RV Phụ kiện phòng tắm Hộp đựng xà phòng TS125RV cao cấp, chính hãng | TOTO TS125RV TS125RV">
- <img src="https://drive.google.com/thumbnail?id=1fEQQ_C21y30m-rAJyYYBWDFby_pRelJ8&sz=w1600" alt="TS125RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fEQQ_C21y30m-rAJyYYBWDFby_pRelJ8&sz=w600" alt="TS125RV" loading="lazy">
  <div class="bd"><div class="code">TS125RV</div>
- <div class="nm">TS125RV</div>
+ <div class="nm"></div>
  <div class="price ">1.718.000 ₫</div></div></a><a class="card" href="../san-pham/TVBA407.html"
  data-tech="" data-badges="" data-price="1443000"
  data-name="TVBA407 TVBA407 Phụ kiện phòng tắm TVBA407 TVBA407">
- <img src="https://drive.google.com/thumbnail?id=1_aLkMGN5wkx02ZRD634FXBRdFzesuK_w&sz=w1600" alt="TVBA407" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_aLkMGN5wkx02ZRD634FXBRdFzesuK_w&sz=w600" alt="TVBA407" loading="lazy">
  <div class="bd"><div class="code">TVBA407</div>
- <div class="nm">TVBA407</div>
+ <div class="nm"></div>
  <div class="price ">1.443.000 ₫</div></div></a><a class="card" href="../san-pham/TVBA413.html"
  data-tech="" data-badges="" data-price="1640000"
  data-name="TVBA413 TVBA413 Phụ kiện phòng tắm TVBA413 TVBA413">
- <img src="https://drive.google.com/thumbnail?id=1EWu-IFpeSPhppBghHWnr2uOR49j6QPPz&sz=w1600" alt="TVBA413" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EWu-IFpeSPhppBghHWnr2uOR49j6QPPz&sz=w600" alt="TVBA413" loading="lazy">
  <div class="bd"><div class="code">TVBA413</div>
- <div class="nm">TVBA413</div>
+ <div class="nm"></div>
  <div class="price ">1.640.000 ₫</div></div></a><a class="card" href="../san-pham/TVCF201.html"
  data-tech="" data-badges="" data-price="1060000"
  data-name="TVCF201 TVCF201 Phụ kiện phòng tắm Dây xịt TVCF201 cao cấp, chính hãng | TOTO TVCF201 TVCF201">
- <img src="https://drive.google.com/thumbnail?id=1eEA1mLzhBuEMT_c0VStkfkkdKTiGkm36&sz=w1600" alt="TVCF201" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1eEA1mLzhBuEMT_c0VStkfkkdKTiGkm36&sz=w600" alt="TVCF201" loading="lazy">
  <div class="bd"><div class="code">TVCF201</div>
- <div class="nm">TVCF201</div>
+ <div class="nm"></div>
  <div class="price ">1.060.000 ₫</div></div></a><a class="card" href="../san-pham/TVCF202.html"
  data-tech="" data-badges="New" data-price="1208000"
  data-name="TVCF202 TVCF202 Phụ kiện phòng tắm Vòi xịt TVCF202 cao cấp, chính hãng | TOTO TVCF202 TVCF202">
- <img src="https://drive.google.com/thumbnail?id=1Epmh9jtsgc5dwMl_CHK6OyZSE3B6L5D3&sz=w1600" alt="TVCF202" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Epmh9jtsgc5dwMl_CHK6OyZSE3B6L5D3&sz=w600" alt="TVCF202" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TVCF202</div>
- <div class="nm">TVCF202</div>
+ <div class="nm"></div>
  <div class="price ">1.208.000 ₫</div></div></a><a class="card" href="../san-pham/TVLF401.html"
  data-tech="" data-badges="" data-price="650000"
  data-name="TVLF401 TVLF401 Phụ kiện phòng tắm Ống thải chữ P TVLF401 cao cấp, chính hãng | TOTO TVLF401 TVLF401">
- <img src="https://drive.google.com/thumbnail?id=18k2NT-0SWc2U1AuwCFV9xe5hEd_VYBnQ&sz=w1600" alt="TVLF401" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18k2NT-0SWc2U1AuwCFV9xe5hEd_VYBnQ&sz=w600" alt="TVLF401" loading="lazy">
  <div class="bd"><div class="code">TVLF401</div>
- <div class="nm">TVLF401</div>
+ <div class="nm"></div>
  <div class="price ">650.000 ₫</div></div></a><a class="card" href="../san-pham/TVLF402.html"
  data-tech="" data-badges="" data-price="760000"
  data-name="TVLF402 TVLF402 Phụ kiện phòng tắm Ống thải chữ P TVLF402 cao cấp, chính hãng | TOTO TVLF402 TVLF402">
- <img src="https://drive.google.com/thumbnail?id=1bcit-FAOarNkr-ZM8f7iz9PA-ZOQHfao&sz=w1600" alt="TVLF402" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bcit-FAOarNkr-ZM8f7iz9PA-ZOQHfao&sz=w600" alt="TVLF402" loading="lazy">
  <div class="bd"><div class="code">TVLF402</div>
- <div class="nm">TVLF402</div>
+ <div class="nm"></div>
  <div class="price ">760.000 ₫</div></div></a><a class="card" href="../san-pham/TVLF403.html"
  data-tech="" data-badges="" data-price="800000"
  data-name="TVLF403 TVLF403 Phụ kiện phòng tắm Ống thải chữ P TVLF403 cao cấp, chính hãng | TOTO TVLF403 TVLF403">
- <img src="https://drive.google.com/thumbnail?id=1SuF08AzmmYG1-a7m4hDMTB7IS-7eT8EJ&sz=w1600" alt="TVLF403" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1SuF08AzmmYG1-a7m4hDMTB7IS-7eT8EJ&sz=w600" alt="TVLF403" loading="lazy">
  <div class="bd"><div class="code">TVLF403</div>
- <div class="nm">TVLF403</div>
+ <div class="nm"></div>
  <div class="price ">800.000 ₫</div></div></a><a class="card" href="../san-pham/TVLF404.html"
  data-tech="" data-badges="" data-price="880000"
  data-name="TVLF404 TVLF404 Phụ kiện phòng tắm Ống thải chữ P TVLF404 cao cấp, chính hãng | TOTO TVLF404 TVLF404">
- <img src="https://drive.google.com/thumbnail?id=1KqSc0t9OuUWy1jdIGIzDRnd7hOYKk8fz&sz=w1600" alt="TVLF404" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1KqSc0t9OuUWy1jdIGIzDRnd7hOYKk8fz&sz=w600" alt="TVLF404" loading="lazy">
  <div class="bd"><div class="code">TVLF404</div>
- <div class="nm">TVLF404</div>
+ <div class="nm"></div>
  <div class="price ">880.000 ₫</div></div></a><a class="card" href="../san-pham/TVLF405.html"
  data-tech="" data-badges="" data-price="1160000"
  data-name="TVLF405 TVLF405 Phụ kiện phòng tắm Cổ thoát vòi nước kèm ống thải chữ P TVLF405 cao cấp, chính hãng | TOTO TVLF405 TVLF405">
- <img src="https://drive.google.com/thumbnail?id=19uJA2C2jnXaRPVpNPvAGGygmQaOkKttw&sz=w1600" alt="TVLF405" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19uJA2C2jnXaRPVpNPvAGGygmQaOkKttw&sz=w600" alt="TVLF405" loading="lazy">
  <div class="bd"><div class="code">TVLF405</div>
- <div class="nm">TVLF405</div>
+ <div class="nm"></div>
  <div class="price ">1.160.000 ₫</div></div></a><a class="card" href="../san-pham/TX7.html"
  data-tech="" data-badges="" data-price="2111000"
  data-name="TX7 TX7 Phụ kiện phòng tắm TX7 | Phụ kiện | TOTO TX7 TX7 TX7">
- <img src="https://drive.google.com/thumbnail?id=14c1PFmXi31Z02yQy_9mQ71tYtdPVhD8W&sz=w1600" alt="TX7" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14c1PFmXi31Z02yQy_9mQ71tYtdPVhD8W&sz=w600" alt="TX7" loading="lazy">
  <div class="bd"><div class="code">TX7</div>
- <div class="nm">TX7</div>
+ <div class="nm"></div>
  <div class="price ">2.111.000 ₫</div></div></a><a class="card" href="../san-pham/TX728AEV1Z.html"
  data-tech="" data-badges="" data-price="2916000"
  data-name="TX728AEV1Z TX728AEV1Z Phụ kiện phòng tắm Hộp đựng xà phòng loại gắn chậu TX728AEV1Z cao cấp, chính hãng | TOTO TX728AEV1Z TX728AEV1Z">
- <img src="https://drive.google.com/thumbnail?id=118yTZP4cjRlVkbPIAF_nzt8DDBe9tZLS&sz=w1600" alt="TX728AEV1Z" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=118yTZP4cjRlVkbPIAF_nzt8DDBe9tZLS&sz=w600" alt="TX728AEV1Z" loading="lazy">
  <div class="bd"><div class="code">TX728AEV1Z</div>
- <div class="nm">TX728AEV1Z</div>
+ <div class="nm"></div>
  <div class="price ">2.916.000 ₫</div></div></a></div><script>
 function applyF(){
   var techs=[...document.querySelectorAll('.f-tech:checked')].map(e=>e.value);
@@ -400,6 +420,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

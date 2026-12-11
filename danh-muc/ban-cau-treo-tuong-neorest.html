@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Bàn cầu treo tường - NEOREST | TOTO Phú Cường</title>
+<meta name="description" content="Bàn cầu treo tường - NEOREST TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 52 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline…"><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/ban-cau-treo-tuong-neorest.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/ban-cau-treo-tuong-neorest.html">
+<meta property="og:title" content="Bàn cầu treo tường - NEOREST | TOTO Phú Cường"><meta property="og:description" content="Bàn cầu treo tường - NEOREST TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 52 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline…"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Bàn cầu treo tường - NEOREST</nav><div class="wrap"><h1>Bàn cầu treo tường - NEOREST</h1><p class="sub">52 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="ewater+"> EWATER+</label><label><input type="checkbox" class="f-tech" value="ewater+ cho lòng bàn cầu"> EWATER+ cho LÒNG BÀN CẦU</label><label><input type="checkbox" class="f-tech" value="ewater+ cho vòi rửa"> EWATER+ cho VÒI RỬA</label><label><input type="checkbox" class="f-tech" value="hệ thống hybrid sinh thái"> HỆ THỐNG HYBRID SINH THÁI</label><label><input type="checkbox" class="f-tech" value="khử mùi"> KHỬ MÙI</label><label><input type="checkbox" class="f-tech" value="men chống bám bẩn cefiontect"> MEN CHỐNG BÁM BẨN CEFIONTECT</label><label><input type="checkbox" class="f-tech" value="men xúc tác quang actilight"> MEN XÚC TÁC QUANG ACTILIGHT</label><label><input type="checkbox" class="f-tech" value="phun sương premist"> PHUN SƯƠNG PREMIST</label><label><input type="checkbox" class="f-tech" value="sưởi ấm bệ ngồi"> SƯỞI ẤM BỆ NGỒI</label><label><input type="checkbox" class="f-tech" value="sấy khô"> SẤY KHÔ</label><label><input type="checkbox" class="f-tech" value="thiết kế vành kín"> THIẾT KẾ VÀNH KÍN</label><label><input type="checkbox" class="f-tech" value="tiết kiệm nước"> TIẾT KIỆM NƯỚC</label><label><input type="checkbox" class="f-tech" value="tự động xả"> TỰ ĐỘNG XẢ</label><label><input type="checkbox" class="f-tech" value="tự động đóng / mở nắp"> TỰ ĐỘNG ĐÓNG / MỞ NẮP</label><label><input type="checkbox" class="f-tech" value="vòi rửa phun bọt khí"> VÒI RỬA PHUN BỌT KHÍ</label><label><input type="checkbox" class="f-tech" value="xả xoáy tornado"> XẢ XOÁY TORNADO</label>
@@ -47,315 +67,315 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/CS900KVT.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="256785000"
  data-name="CS900KVT CS900KVT/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST NX I CS900KVT/T53P100VR cao cấp, chính hãng | TOTO CS900KVT T53P100VR CS900KVT T53P100VR CS900KVT T53P100VR 1 Thân cầu:CS901KVT 1 Bộ bệ ngồi và nắp đậy 1 Bộ phụ kiện chống trộm của điều khiển từ xa 1 Bảng hiển thị Và các phụ kiện lắp đặt khác đi kèm">
- <img src="https://drive.google.com/thumbnail?id=1JwGUwR6w3vfVMPg93YmjQ5wPScTYsocq&sz=w1600" alt="CS900KVT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JwGUwR6w3vfVMPg93YmjQ5wPScTYsocq&sz=w600" alt="CS900KVT" loading="lazy">
  <div class="bd"><div class="code">CS900KVT</div>
- <div class="nm">CS900KVT/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">256.785.000 ₫</div></div></a><a class="card" href="../san-pham/CS900VT.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="234488000"
  data-name="CS900VT CS900VT/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST NX I NEOREST NX I/CS900VT/T53P100VR cao cấp, chính hãng | TOTO CS900VT T53P100VR CS900VT T53P100VR CS900VT T53P100VR 1 Thân cầu:CS901KVT 1 Bộ bệ ngồi và nắp đậy 1 Bộ phụ kiện chống trộm của điều khiển từ xa 1 Bảng hiển thị Và các phụ kiện lắp đặt khác đi kèm">
- <img src="https://drive.google.com/thumbnail?id=1LixV-ltx_I28aoy43bcn6q6ktO-pZN5q&sz=w1600" alt="CS900VT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LixV-ltx_I28aoy43bcn6q6ktO-pZN5q&sz=w600" alt="CS900VT" loading="lazy">
  <div class="bd"><div class="code">CS900VT</div>
- <div class="nm">CS900VT/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">234.488.000 ₫</div></div></a><a class="card" href="../san-pham/CS901KVT.html"
  data-tech="men xúc tác quang actilight vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="390577000"
  data-name="CS901KVT NEOREST NX II/CS901KVT/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST NX II NEOREST NX II/CS901KVT/T53P100VR cao cấp, chính hãng | TOTO CS901KVT T53P100VR CS901KVT T53P100VR CS901KVT T53P100VR 1 Thân cầu:CS901KVT 1 Bảng điều khiển Và các phụ kiện lắp đặt khác đi kèm">
- <img src="https://drive.google.com/thumbnail?id=13Xt6a9krrn2vNEkdTd-MCFuOjaiKQafe&sz=w1600" alt="CS901KVT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=13Xt6a9krrn2vNEkdTd-MCFuOjaiKQafe&sz=w600" alt="CS901KVT" loading="lazy">
  <div class="bd"><div class="code">CS901KVT</div>
- <div class="nm">NEOREST NX II/CS901KVT/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">390.577.000 ₫</div></div></a><a class="card" href="../san-pham/CS901VT.html"
  data-tech="men xúc tác quang actilight vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="390577000"
  data-name="CS901VT NEOREST NX II/CS901VT/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST NX II NEOREST NX II/CS901VT/T53P100VR cao cấp, chính hãng | TOTO CS901VT T53P100VR CS901VT T53P100VR CS901VT T53P100VR 1 Thân cầu:CS901KVT 1 Điều khiển từ xa Và các phụ kiện lắp đặt khác đi kèm">
- <img src="https://drive.google.com/thumbnail?id=17cN8TWZR8grptZXloN1tba8U6hY_o71O&sz=w1600" alt="CS901VT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17cN8TWZR8grptZXloN1tba8U6hY_o71O&sz=w600" alt="CS901VT" loading="lazy">
  <div class="bd"><div class="code">CS901VT</div>
- <div class="nm">NEOREST NX II/CS901VT/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">390.577.000 ₫</div></div></a><a class="card" href="../san-pham/CS902VT.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp tự động xả vòi rửa phun bọt khí xả xoáy tornado" data-badges="New Sale" data-price="234488000"
  data-name="CS902VT CS902VT/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST NX CS902VT/T53P100VR cao cấp, chính hãng | TOTO CS902VT T53P100VR CS902VT T53P100VR CS902VT T53P100VR">
- <img src="https://drive.google.com/thumbnail?id=1Y3ZhU0KurO4EV7JYPc_YjTXvqH3HhKGN&sz=w1600" alt="CS902VT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Y3ZhU0KurO4EV7JYPc_YjTXvqH3HhKGN&sz=w600" alt="CS902VT" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">CS902VT</div>
- <div class="nm">CS902VT/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">234.488.000 ₫</div></div></a><a class="card" href="../san-pham/CS903KVT.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect men xúc tác quang actilight sấy khô phun sương premist sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp tự động xả vòi rửa phun bọt khí xả xoáy tornado" data-badges="New" data-price="390577000"
  data-name="CS903KVT CS903KVT T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST NX CS903KVT/T53P100VR cao cấp, chính hãng | TOTO CS903KVT T53P100VR CS903KVT T53P100VR CS903KVT T53P100VR">
- <img src="https://drive.google.com/thumbnail?id=1H9fbuU6FcBrWuxVdUIpdX6UbI_BlMbWw&sz=w1600" alt="CS903KVT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1H9fbuU6FcBrWuxVdUIpdX6UbI_BlMbWw&sz=w600" alt="CS903KVT" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS903KVT</div>
- <div class="nm">CS903KVT T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">390.577.000 ₫</div></div></a><a class="card" href="../san-pham/CS911MBZT-MBL.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa hệ thống hybrid sinh thái khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp tự động xả vòi rửa phun bọt khí xả xoáy tornado" data-badges="New" data-price="195194000"
  data-name="CS911MBZT#MBL CS911MBZT#MBL/TCF87820GAA#MBL/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST LS CS911MBZT#MBL/TCF87820GAA#MBL/T53P100VR cao cấp, chính hãng | TOTO CS911MBZT#MBL TCF87820GAA#MBL T53P100VR CS911MBZT#MBL TCF87820GAA#MBL T53P100VR CS911MBZT#MBL T53P100VR TCF87820GAA#MBL">
- <img src="https://drive.google.com/thumbnail?id=1Oh50w5-3tVf0B8Emy0EwVVb341CprRtO&sz=w1600" alt="CS911MBZT#MBL" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Oh50w5-3tVf0B8Emy0EwVVb341CprRtO&sz=w600" alt="CS911MBZT#MBL" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS911MBZT#MBL</div>
- <div class="nm">CS911MBZT#MBL/TCF87820GAA#MBL/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">195.194.000 ₫</div></div></a><a class="card" href="../san-pham/CS911MWZT-MW.html"
  data-tech="ewater+ ewater+ cho lòng bàn cầu ewater+ cho vòi rửa hệ thống hybrid sinh thái khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp tự động xả vòi rửa phun bọt khí xả xoáy tornado" data-badges="New" data-price="195194000"
  data-name="CS911MWZT#MW CS911MWZT#MW/TCF87820GAA#MW/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST LS CS911MWZT#MW/TCF87820GAA#MW/T53P100VR cao cấp, chính hãng | TOTO CS911MWZT#MW TCF87820GAA#MW T53P100VR CS911MWZT#MW TCF87820GAA#MW T53P100VR CS911MWZT#MW T53P100VR TCF87820GAA#MW">
- <img src="https://drive.google.com/thumbnail?id=18Dn2Z9MnAG-8cRnIfWugzQKIPbCRZ94o&sz=w1600" alt="CS911MWZT#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18Dn2Z9MnAG-8cRnIfWugzQKIPbCRZ94o&sz=w600" alt="CS911MWZT#MW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CS911MWZT#MW</div>
- <div class="nm">CS911MWZT#MW/TCF87820GAA#MW/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">195.194.000 ₫</div></div></a><a class="card" href="../san-pham/CS911VT.html"
  data-tech="vòi rửa phun bọt khí tự động xả tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="Sale" data-price="150228000"
  data-name="CS911VT CS911VT/TCF87120GAA/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST LS CS911VT/TCF87120GAA/T53P100VR cao cấp, chính hãng | TOTO CS911VT TCF87120GAA T53P100VR CS911VT TCF87120GAA T53P100VR CS911VT T53P100VR TCF87120GAA">
- <img src="https://drive.google.com/thumbnail?id=17YNX9hSywAxieBt_-OlHD0mlvCxyYi8U&sz=w1600" alt="CS911VT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17YNX9hSywAxieBt_-OlHD0mlvCxyYi8U&sz=w600" alt="CS911VT" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS911VT</div>
- <div class="nm">CS911VT/TCF87120GAA/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">150.228.000 ₫</div></div></a><a class="card" href="../san-pham/CS921VT.html"
  data-tech="tự động xả tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="Sale" data-price="97799000"
  data-name="CS921VT CS921VT/TCF83410GAA/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST RS CS921VT/TCF83410GAA/T53P100VR cao cấp, chính hãng | TOTO CS921VT TCF83410GAA T53P100VR CS921VT TCF83410GAA T53P100VR CS921VT T53P100VR TCF83410GAA">
- <img src="https://drive.google.com/thumbnail?id=18lltpTcjB6K0_I02oxe4NwE2d-0Io8AP&sz=w1600" alt="CS921VT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18lltpTcjB6K0_I02oxe4NwE2d-0Io8AP&sz=w600" alt="CS921VT" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CS921VT</div>
- <div class="nm">CS921VT/TCF83410GAA/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">97.799.000 ₫</div></div></a><a class="card" href="../san-pham/CS989PVT.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước tự động xả sấy khô" data-badges="" data-price="122275000"
  data-name="CS989PVT CS989PVT/TCF9788WZ Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST AH CS989PVT/TCF9788WZ cao cấp, chính hãng | TOTO CS989PVT TCF9788WZ CS989PVT TCF9788WZ CS989PVT TCF9788WZ">
- <img src="https://drive.google.com/thumbnail?id=14lmEnEkKcpB6On8Px7GPcLNEcz9atpxo&sz=w1600" alt="CS989PVT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14lmEnEkKcpB6On8Px7GPcLNEcz9atpxo&sz=w600" alt="CS989PVT" loading="lazy">
  <div class="bd"><div class="code">CS989PVT</div>
- <div class="nm">CS989PVT/TCF9788WZ</div>
+ <div class="nm"></div>
  <div class="price ">122.275.000 ₫</div></div></a><a class="card" href="../san-pham/CS989VT.html"
  data-tech="vòi rửa phun bọt khí tự động xả men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="121481000"
  data-name="CS989VT CS989VT/TCF9788WZ/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST AH CS989VT/TCF9788WZ/T53P100VR cao cấp, chính hãng | TOTO CS989VT TCF9788WZ T53P100VR CS989VT TCF9788WZ T53P100VR CS989VT T53P100VR TCF9788WZ Thân cầu: CS989VT Nắp đậy: TCF9788WZ Bộ bích nối sàn: T53P100VR Dây điện: 1200 (mm) Hướng dẫn sử dụng và lắp đặt: 1 quyển Thân cầu: CS989VT Nắp đậy: TCF9788WZ Bộ bích nối sàn: T53P100VR Dây điện: 1200 (mm) Hướng dẫn sử dụng và lắp đặt: 1 quyển Thân cầu: CS989VT Nắp đậy: TCF9788WZ Bộ bích nối sàn: T53P100VR Dây điện: 1200 (mm) Hướng dẫn sử dụng và lắp đặt: 1 quyển">
- <img src="https://drive.google.com/thumbnail?id=1penDUoxHB9onaEXsfn_01_q-A0JxhDv8&sz=w1600" alt="CS989VT" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1penDUoxHB9onaEXsfn_01_q-A0JxhDv8&sz=w600" alt="CS989VT" loading="lazy">
  <div class="bd"><div class="code">CS989VT</div>
- <div class="nm">CS989VT/TCF9788WZ/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">121.481.000 ₫</div></div></a><a class="card" href="../san-pham/CW522A.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="51300000"
  data-name="CW522A CW522A/WH172A/TC512A/MB171M#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường CW522A/WH172A/TC512A/MB171M#SS cao cấp, chính hãng | TOTO CW522A WH172A TC512A MB171M#SS CW522A WH172A TC512A MB171M#SS CW522A MB171M#SS TC512A WH172A">
- <img src="https://drive.google.com/thumbnail?id=1Dtz9jZ6BaXlZicMP70QLDHBvzof0KYDM&sz=w1600" alt="CW522A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Dtz9jZ6BaXlZicMP70QLDHBvzof0KYDM&sz=w600" alt="CW522A" loading="lazy">
  <div class="bd"><div class="code">CW522A</div>
- <div class="nm">CW522A/WH172A/TC512A/MB171M#SS</div>
+ <div class="nm"></div>
  <div class="price ">51.300.000 ₫</div></div></a><a class="card" href="../san-pham/CW522EA.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="115403000"
  data-name="CW522EA CW522EA/TCF804C2Z/WH172AAT/MB171M#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng SW (Có tính năng xả tự động) CW522EA/TCF804C2Z/WH172AAT/MB171M#SS cao cấp, chính hãng | TOTO CW522EA TCF804C2Z WH172AAT MB171M#SS CW522EA TCF804C2Z WH172AAT MB171M#SS CW522EA MB171M#SS TCF804C2Z WH172AAT">
- <img src="https://drive.google.com/thumbnail?id=130NX5Xc4pAb5PPzJe8Ym8b6vcAalTNjY&sz=w1600" alt="CW522EA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=130NX5Xc4pAb5PPzJe8Ym8b6vcAalTNjY&sz=w600" alt="CW522EA" loading="lazy">
  <div class="bd"><div class="code">CW522EA</div>
- <div class="nm">CW522EA/TCF804C2Z/WH172AAT/MB171M#SS</div>
+ <div class="nm"></div>
  <div class="price ">115.403.000 ₫</div></div></a><a class="card" href="../san-pham/CW542EME5UMBL.html"
  data-tech="ewater+ cho vòi rửa ewater+ cho lòng bàn cầu khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp xả xoáy tornado tự động xả" data-badges="New" data-price="150595000"
  data-name="CW542EME5UMBL CW542EME5UMBL/TCF802EBZ#MBL/WH172AAT/MB175M#B Bàn cầu treo tường - NEOREST Bàn cầu treo tường dòng RW CW542EME5UMBL/TCF802EBZ#MBL/WH172AAT/MB175M#B cao cấp, chính hãng | TOTO CW542EME5UMBL TCF802EBZ#MBL WH172AAT MB175M#B CW542EME5UMBL TCF802EBZ#MBL WH172AAT MB175M#B CW542EME5UMBL MB175M#B TCF802EBZ#MBL WH172AAT">
- <img src="https://drive.google.com/thumbnail?id=1t0M9rk4nhZTLLrzIcXdbRus9hLgCOUow&sz=w1600" alt="CW542EME5UMBL" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1t0M9rk4nhZTLLrzIcXdbRus9hLgCOUow&sz=w600" alt="CW542EME5UMBL" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW542EME5UMBL</div>
- <div class="nm">CW542EME5UMBL/TCF802EBZ#MBL/WH172AAT/MB175M#B</div>
+ <div class="nm"></div>
  <div class="price ">150.595.000 ₫</div></div></a><a class="card" href="../san-pham/CW542EME5UMW.html"
  data-tech="ewater+ cho vòi rửa ewater+ cho lòng bàn cầu khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước tự động đóng / mở nắp xả xoáy tornado tự động xả" data-badges="New" data-price="151195000"
  data-name="CW542EME5UMW CW542EME5UMW/ TCF802EBZ#MW/ WH172AAT/ MB175M#W Bàn cầu treo tường - NEOREST Bàn cầu treo tường dòng RW CW542EME5UMW/ TCF802EBZ#MW/ WH172AAT/ MB175M#W cao cấp, chính hãng | TOTO CW542EME5UMW TCF802EBZ#MW WH172AAT MB175M#W CW542EME5UMW TCF802EBZ#MW WH172AAT MB175M#W CW542EME5UMW MB175M#W TCF802EBZ#MW WH172AAT">
- <img src="https://drive.google.com/thumbnail?id=1CqIyqFFehYOFtIInqDoUoMAyxcqoEE_F&sz=w1600" alt="CW542EME5UMW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1CqIyqFFehYOFtIInqDoUoMAyxcqoEE_F&sz=w600" alt="CW542EME5UMW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW542EME5UMW</div>
- <div class="nm">CW542EME5UMW/ TCF802EBZ#MW/ WH172AAT/ MB175M#W</div>
+ <div class="nm"></div>
  <div class="price ">151.195.000 ₫</div></div></a><a class="card" href="../san-pham/CW542HME5UNW1.html"
  data-tech="vòi rửa phun bọt khí tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô tự động xả" data-badges="" data-price="115884000"
  data-name="CW542HME5UNW1 CW542HME5UNW1/TCF802E2Z/WH172AAT/MB175M#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET seri RW (Có tính năng xả tự động) CW542HME5UNW1/TCF802E2Z/WH172AAT/MB175M#SS cao cấp, chính hãng | TOTO CW542HME5UNW1 TCF802E2Z WH172AAT MB175M#SS CW542HME5UNW1 TCF802E2Z WH172AAT MB175M#SS CW542HME5UNW1 MB175M#SS TCF802E2Z WH172AAT">
- <img src="https://drive.google.com/thumbnail?id=1RuaQ-A2wnDFMRUKzLAuLVTLntJOHkHlo&sz=w1600" alt="CW542HME5UNW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RuaQ-A2wnDFMRUKzLAuLVTLntJOHkHlo&sz=w600" alt="CW542HME5UNW1" loading="lazy">
  <div class="bd"><div class="code">CW542HME5UNW1</div>
- <div class="nm">CW542HME5UNW1/TCF802E2Z/WH172AAT/MB175M#SS</div>
+ <div class="nm"></div>
  <div class="price ">115.884.000 ₫</div></div></a><a class="card" href="../san-pham/CW542ME5UNW1.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="51761000"
  data-name="CW542ME5UNW1 CW542ME5UNW1/WH172A/TC513A/MB175M#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường CW542ME5UNW1/WH172A/TC513A/MB175M#SS cao cấp, chính hãng | TOTO CW542ME5UNW1 WH172A TC513A MB175M#SS CW542ME5UNW1 WH172A TC513A MB175M#SS CW542ME5UNW1 MB175M#SS TC513A WH172A">
- <img src="https://drive.google.com/thumbnail?id=1AVeG5rqBSlWgJt9LT_vXDofemqRvNyqK&sz=w1600" alt="CW542ME5UNW1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1AVeG5rqBSlWgJt9LT_vXDofemqRvNyqK&sz=w600" alt="CW542ME5UNW1" loading="lazy">
  <div class="bd"><div class="code">CW542ME5UNW1</div>
- <div class="nm">CW542ME5UNW1/WH172A/TC513A/MB175M#SS</div>
+ <div class="nm"></div>
  <div class="price ">51.761.000 ₫</div></div></a><a class="card" href="../san-pham/CW553.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="Sale" data-price="24300000"
  data-name="CW553 CW553/TC384CVK/WH172A/MB170P Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp đóng êm CW553/TC384CVK/WH172A/MB170P cao cấp, chính hãng | TOTO CW553 TC384CVK WH172A MB170P CW553 TC384CVK WH172A MB170P CW553 MB170P TC384CVK WH172A">
- <img src="https://drive.google.com/thumbnail?id=19pqHspcRKSTSn1eKpqFSS3Vz5yOGEaj8&sz=w1600" alt="CW553" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19pqHspcRKSTSn1eKpqFSS3Vz5yOGEaj8&sz=w600" alt="CW553" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CW553</div>
- <div class="nm">CW553/TC384CVK/WH172A/MB170P</div>
+ <div class="nm"></div>
  <div class="price ">24.300.000 ₫</div></div></a><a class="card" href="../san-pham/CW553-TCF33320GAA-WH172A-MB170P-SS.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="Sale" data-price="44643000"
  data-name="CW553/TCF33320GAA/WH172A/MB170P#SS CW553/TCF33320GAA/WH172A/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử dòng S2 CW553/TCF33320GAA/WH172A/MB170P#SS cao cấp, chính hãng | TOTO CW553 TCF33320GAA WH172A MB170P#SS S2 CW553 TCF33320GAA WH172A MB170P#SS CW553 MB170P#SS S2 TCF33320GAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1dt1COQBjOUZ4LZ_8KYFBzBwTjlmGNv45&sz=w1600" alt="CW553/TCF33320GAA/WH172A/MB170P#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1dt1COQBjOUZ4LZ_8KYFBzBwTjlmGNv45&sz=w600" alt="CW553/TCF33320GAA/WH172A/MB170P#SS" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CW553/TCF33320GAA/WH172A/MB170P#SS</div>
- <div class="nm">CW553/TCF33320GAA/WH172A/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">44.643.000 ₫</div></div></a><a class="card" href="../san-pham/CW553-TCF34320GAA-WH172A-MB170-SS.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="Sale" data-price="53548000"
  data-name="CW553/TCF34320GAA/WH172A/MB170#SS CW553/TCF34320GAA/WH172A/MB170#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử dòng S5 CW553/TCF34320GAA/WH172A/MB170P#SS cao cấp, chính hãng | TOTO CW553 TCF34320GAA WH172A MB170#SS S5 CW553 TCF34320GAA WH172A MB170P#SS CW553 MB170#SS MB170P#SS S5 TCF34320GAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1c8-giD0HHg0kG1UiUQ0hd3tkvIRVkyWQ&sz=w1600" alt="CW553/TCF34320GAA/WH172A/MB170#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1c8-giD0HHg0kG1UiUQ0hd3tkvIRVkyWQ&sz=w600" alt="CW553/TCF34320GAA/WH172A/MB170#SS" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CW553/TCF34320GAA/WH172A/MB170#SS</div>
- <div class="nm">CW553/TCF34320GAA/WH172A/MB170#SS</div>
+ <div class="nm"></div>
  <div class="price ">53.548.000 ₫</div></div></a><a class="card" href="../san-pham/CW553C-TCF33370GAA-WH172AT-TCA465.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="Sale" data-price="45811000"
  data-name="CW553C/TCF33370GAA/WH172AT/TCA465 CW553C/TCF33370GAA/WH172AT/TCA465/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử dòng S2 CW553C/TCF33370GAA/WH172AT/TCA465/MB170P#SS cao cấp, chính hãng | TOTO CW553C TCF33370GAA WH172AT TCA465 MB170P#SS S2 CW553C TCF33370GAA WH172AT TCA465 MB170P#SS CW553C MB170P#SS S2 TCA465 TCF33370GAA WH172AT">
- <img src="https://drive.google.com/thumbnail?id=10HXarx0b345hJ_PJh98yaSKnOJ1RSFjr&sz=w1600" alt="CW553C/TCF33370GAA/WH172AT/TCA465" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10HXarx0b345hJ_PJh98yaSKnOJ1RSFjr&sz=w600" alt="CW553C/TCF33370GAA/WH172AT/TCA465" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CW553C/TCF33370GAA/WH172AT/TCA465</div>
- <div class="nm">CW553C/TCF33370GAA/WH172AT/TCA465/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">45.811.000 ₫</div></div></a><a class="card" href="../san-pham/CW553C-TCF34570GAA-WH172AAT-TCA502.html"
  data-tech="tự động xả men chống bám bẩn cefiontect khử mùi sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô ewater+ cho vòi rửa" data-badges="Sale" data-price="65596000"
  data-name="CW553C/TCF34570GAA/WH172AAT/TCA502 CW553C/TCF34570GAA/WH172AAT/TCA502/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử dòng S5 (Có tính năng xả tự động) CW553C/ TCF34570GAA/ WH172AAT /TCA502 /MB170P#SS cao cấp, chính hãng | TOTO CW553C TCF34570GAA WH172AAT TCA502 MB170P#SS S5 CW553C TCF34570GAA WH172AAT TCA502 MB170P#SS CW553C MB170P#SS S5 TCA502 TCF34570GAA WH172AAT">
- <img src="https://drive.google.com/thumbnail?id=1rTM6R88oeXB5taiAS8F0KFCxeBtxm_xp&sz=w1600" alt="CW553C/TCF34570GAA/WH172AAT/TCA502" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1rTM6R88oeXB5taiAS8F0KFCxeBtxm_xp&sz=w600" alt="CW553C/TCF34570GAA/WH172AAT/TCA502" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">CW553C/TCF34570GAA/WH172AAT/TCA502</div>
- <div class="nm">CW553C/TCF34570GAA/WH172AAT/TCA502/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">65.596.000 ₫</div></div></a><a class="card" href="../san-pham/CW762.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado" data-badges="" data-price="29680000"
  data-name="CW762 CW762/TC384CVK/WH172A/MB176G#WH Bàn cầu treo tường - NEOREST Bàn cầu treo tường CW762/TC384CVK/WH172A/MB176G#WH cao cấp, chính hãng | TOTO CW762 TC384CVK WH172A MB176G#WH CW762 TC384CVK WH172A MB176G#WH CW762 MB176G#WH TC384CVK WH172A">
- <img src="https://drive.google.com/thumbnail?id=1bD3yV7_Y0TfE_mhb45WcE-7QCbYv0dB5&sz=w1600" alt="CW762" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bD3yV7_Y0TfE_mhb45WcE-7QCbYv0dB5&sz=w600" alt="CW762" loading="lazy">
  <div class="bd"><div class="code">CW762</div>
- <div class="nm">CW762/TC384CVK/WH172A/MB176G#WH</div>
+ <div class="nm"></div>
  <div class="price ">29.680.000 ₫</div></div></a><a class="card" href="../san-pham/CW812RA.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado" data-badges="" data-price="26675000"
  data-name="CW812RA CW812RA/WH172A/TC811SJ/MB174P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường CW812RA/WH172A/TC811SJ/MB174P#SS cao cấp, chính hãng | TOTO CW812RA WH172A TC811SJ MB174P#SS CW812RA WH172A TC811SJ MB174P#SS CW812RA MB174P#SS TC811SJ WH172A">
- <img src="https://drive.google.com/thumbnail?id=1QZ5CvBgRHQzLFfvPMRB7pKhXr5wo5kYm&sz=w1600" alt="CW812RA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QZ5CvBgRHQzLFfvPMRB7pKhXr5wo5kYm&sz=w600" alt="CW812RA" loading="lazy">
  <div class="bd"><div class="code">CW812RA</div>
- <div class="nm">CW812RA/WH172A/TC811SJ/MB174P#SS</div>
+ <div class="nm"></div>
  <div class="price ">26.675.000 ₫</div></div></a><a class="card" href="../san-pham/CW812RA-TCF33461GAA-WH172A-MB174P-SS.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="40048000"
  data-name="CW812RA/TCF33461GAA/WH172A/MB174P#SS CW812RA/TCF33461GAA/WH172A/MB174P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CW812RA/TCF33461GAA/WH172A/MB174P#SS cao cấp, chính hãng | TOTO CW812RA TCF33461GAA WH172A MB174P#SS S2 TCF33461GAA CW812RA TCF33461GAA WH172A MB174P#SS CW812RA MB174P#SS S2 TCF33461GAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1F-acKjZvL7KSudDN366rrcMqRVs0vSc5&sz=w1600" alt="CW812RA/TCF33461GAA/WH172A/MB174P#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1F-acKjZvL7KSudDN366rrcMqRVs0vSc5&sz=w600" alt="CW812RA/TCF33461GAA/WH172A/MB174P#SS" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW812RA/TCF33461GAA/WH172A/MB174P#SS</div>
- <div class="nm">CW812RA/TCF33461GAA/WH172A/MB174P#SS</div>
+ <div class="nm"></div>
  <div class="price ">40.048.000 ₫</div></div></a><a class="card" href="../san-pham/CW812RA-TCF34461GAA-WH172A-MB174P-SS.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="48138000"
  data-name="CW812RA/TCF34461GAA/WH172A/MB174P#SS CW812RA/TCF34461GAA/WH172A/MB174P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S5 - TCF35461GAA CW812RA/TCF34461GAA/WH172A/MB174P#SS cao cấp, chính hãng | TOTO CW812RA TCF34461GAA WH172A MB174P#SS S5 TCF35461GAA CW812RA TCF34461GAA WH172A MB174P#SS CW812RA MB174P#SS S5 TCF34461GAA TCF35461GAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1bEu33_L8buNE80TdLyz8D5aMcMWcs2Ze&sz=w1600" alt="CW812RA/TCF34461GAA/WH172A/MB174P#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bEu33_L8buNE80TdLyz8D5aMcMWcs2Ze&sz=w600" alt="CW812RA/TCF34461GAA/WH172A/MB174P#SS" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW812RA/TCF34461GAA/WH172A/MB174P#SS</div>
- <div class="nm">CW812RA/TCF34461GAA/WH172A/MB174P#SS</div>
+ <div class="nm"></div>
  <div class="price ">48.138.000 ₫</div></div></a><a class="card" href="../san-pham/CW812RA-WH172A-TCF24410AAA-MB174P-WH.html"
  data-tech="men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="47301000"
  data-name="CW812RA/WH172A/TCF24410AAA/MB174P#WH CW812RA/WH172A/TCF24410AAA/MB174P#WH Bàn cầu treo tường - NEOREST Bàn cầu treo tường LP Series kèm nắp rửa điện tử WASHLET C5 CW812RA/WH172A/TCF24410AAA/MB174P#WH cao cấp, chính hãng | TOTO CW812RA WH172A TCF24410AAA MB174P#WH C5 CW812RA WH172A TCF24410AAA MB174P#WH C5 CW812RA MB174P#WH TCF24410AAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1YRBUeP7K-pEgSpbNZ2fRet7EMMBImUVa&sz=w1600" alt="CW812RA/WH172A/TCF24410AAA/MB174P#WH" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1YRBUeP7K-pEgSpbNZ2fRet7EMMBImUVa&sz=w600" alt="CW812RA/WH172A/TCF24410AAA/MB174P#WH" loading="lazy">
  <div class="bd"><div class="code">CW812RA/WH172A/TCF24410AAA/MB174P#WH</div>
- <div class="nm">CW812RA/WH172A/TCF24410AAA/MB174P#WH</div>
+ <div class="nm"></div>
  <div class="price ">47.301.000 ₫</div></div></a><a class="card" href="../san-pham/CW812REA-TCF33461GAA-WH172AT-TCA465.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="41275000"
  data-name="CW812REA/TCF33461GAA/WH172AT/TCA465 CW812REA/TCF33461GAA/WH172AT/TCA465/MB174P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CW812REA/TCF33461GAA/WH172AT/TCA465/MB174P#SS cao cấp, chính hãng | TOTO CW812REA TCF33461GAA WH172AT TCA465 MB174P#SS S2 TCF33461GAA CW812REA TCF33461GAA WH172AT TCA465 MB174P#SS CW812REA MB174P#SS S2 TCA465 TCF33461GAA WH172AT">
- <img src="https://drive.google.com/thumbnail?id=1EsVQ6UaDy_F-OWxLcs8nWcoJls9EVCBw&sz=w1600" alt="CW812REA/TCF33461GAA/WH172AT/TCA465" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EsVQ6UaDy_F-OWxLcs8nWcoJls9EVCBw&sz=w600" alt="CW812REA/TCF33461GAA/WH172AT/TCA465" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW812REA/TCF33461GAA/WH172AT/TCA465</div>
- <div class="nm">CW812REA/TCF33461GAA/WH172AT/TCA465/MB174P#SS</div>
+ <div class="nm"></div>
  <div class="price ">41.275.000 ₫</div></div></a><a class="card" href="../san-pham/CW812REA-TCF34461GAA-WH172AT-TCA465.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="49365000"
  data-name="CW812REA/TCF34461GAA/WH172AT/TCA465 CW812REA/TCF34461GAA/WH172AT/TCA465/MB174P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S5 - TCF35461GAA CW812REA/TCF34461GAA/WH172AT/TCA465/MB174P#SS cao cấp, chính hãng | TOTO CW812REA TCF34461GAA WH172AT TCA465 MB174P#SS S5 TCF35461GAA CW812REA TCF34461GAA WH172AT TCA465 MB174P#SS CW812REA MB174P#SS S5 TCA465 TCF34461GAA TCF35461GAA WH172AT">
- <img src="https://drive.google.com/thumbnail?id=10f4bZCkAlFovv9aZW42flAHJ3za8VS4k&sz=w1600" alt="CW812REA/TCF34461GAA/WH172AT/TCA465" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10f4bZCkAlFovv9aZW42flAHJ3za8VS4k&sz=w600" alt="CW812REA/TCF34461GAA/WH172AT/TCA465" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW812REA/TCF34461GAA/WH172AT/TCA465</div>
- <div class="nm">CW812REA/TCF34461GAA/WH172AT/TCA465/MB174P#SS</div>
+ <div class="nm"></div>
  <div class="price ">49.365.000 ₫</div></div></a><a class="card" href="../san-pham/CW822RA-TC600VS-WH172A-MB170P-SS.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="24407000"
  data-name="CW822RA/TC600VS/WH172A/MB170P#SS CW822RA/TC600VS/WH172A/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kết hợp nắp đóng êm TC600VS CW822RA/TC600VS/WH172A/MB170P#SS cao cấp, chính hãng | TOTO CW822RA TC600VS WH172A MB170P#SS TC600VS CW822RA TC600VS WH172A MB170P#SS CW822RA MB170P#SS TC600VS WH172A">
- <img src="https://drive.google.com/thumbnail?id=1Bc26fBTGLvvIe5SRoQqq2Gy85-i1vRav&sz=w1600" alt="CW822RA/TC600VS/WH172A/MB170P#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Bc26fBTGLvvIe5SRoQqq2Gy85-i1vRav&sz=w600" alt="CW822RA/TC600VS/WH172A/MB170P#SS" loading="lazy">
  <div class="bd"><div class="code">CW822RA/TC600VS/WH172A/MB170P#SS</div>
- <div class="nm">CW822RA/TC600VS/WH172A/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">24.407.000 ₫</div></div></a><a class="card" href="../san-pham/CW822RA-TCF33461GAA-WH172A-MB170P-SS.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="40048000"
  data-name="CW822RA/TCF33461GAA/WH172A/MB170P#SS CW822RA/TCF33461GAA/WH172A/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CW822RA/TCF33461GAA/WH172A/MB170P#SS cao cấp, chính hãng | TOTO CW822RA TCF33461GAA WH172A MB170P#SS S2 TCF33461GAA CW822RA TCF33461GAA WH172A MB170P#SS CW822RA MB170P#SS S2 TCF33461GAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1DjbiX_gg4jAwfk42QPNIp91m1Px4AD2G&sz=w1600" alt="CW822RA/TCF33461GAA/WH172A/MB170P#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DjbiX_gg4jAwfk42QPNIp91m1Px4AD2G&sz=w600" alt="CW822RA/TCF33461GAA/WH172A/MB170P#SS" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW822RA/TCF33461GAA/WH172A/MB170P#SS</div>
- <div class="nm">CW822RA/TCF33461GAA/WH172A/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">40.048.000 ₫</div></div></a><a class="card" href="../san-pham/CW822RA-TCF34461GAA-WH172A-MB170P.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước phun sương premist" data-badges="New" data-price="48138000"
  data-name="CW822RA/TCF34461GAA/WH172A/MB170P CW822RA/TCF34461GAA/WH172A/MB170P Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S5 - TCF34461GAA CW822RA/TCF34461GAA/WH172A/MB170P#SS cao cấp, chính hãng | TOTO CW822RA TCF34461GAA WH172A MB170P S5 TCF34461GAA CW822RA TCF34461GAA WH172A MB170P#SS CW822RA MB170P MB170P#SS S5 TCF34461GAA WH172A">
- <img src="https://drive.google.com/thumbnail?id=1BIabBSfROG1MGPIzi7VLdCorP5peeZIM&sz=w1600" alt="CW822RA/TCF34461GAA/WH172A/MB170P" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1BIabBSfROG1MGPIzi7VLdCorP5peeZIM&sz=w600" alt="CW822RA/TCF34461GAA/WH172A/MB170P" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW822RA/TCF34461GAA/WH172A/MB170P</div>
- <div class="nm">CW822RA/TCF34461GAA/WH172A/MB170P</div>
+ <div class="nm"></div>
  <div class="price ">48.138.000 ₫</div></div></a><a class="card" href="../san-pham/CW822RA-WH172A-TC385VS-MB170P-SS.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="23720000"
  data-name="CW822RA/WH172A/TC385VS/MB170P#SS CW822RA/WH172A/TC385VS/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường CW822RA/WH172A/TC385VS/MB170P#SS cao cấp, chính hãng | TOTO CW822RA WH172A TC385VS MB170P#SS CW822RA WH172A TC385VS MB170P#SS CW822RA MB170P#SS TC385VS WH172A">
- <img src="https://drive.google.com/thumbnail?id=1rTQHNS6WP8GzXDmVmPZl2vTyFnjios4C&sz=w1600" alt="CW822RA/WH172A/TC385VS/MB170P#SS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1rTQHNS6WP8GzXDmVmPZl2vTyFnjios4C&sz=w600" alt="CW822RA/WH172A/TC385VS/MB170P#SS" loading="lazy">
  <div class="bd"><div class="code">CW822RA/WH172A/TC385VS/MB170P#SS</div>
- <div class="nm">CW822RA/WH172A/TC385VS/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">23.720.000 ₫</div></div></a><a class="card" href="../san-pham/CW822REA-TCF33461GAA-WH172AT-TCA465.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="41275000"
  data-name="CW822REA/TCF33461GAA/WH172AT/TCA465 CW822REA/TCF33461GAA/WH172AT/TCA465/MB170P#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S2 - TCF33461GAA CW822REA/TCF33461GAA/WH172AT/TCA465/MB170P#SS cao cấp, chính hãng | TOTO CW822REA TCF33461GAA WH172AT TCA465 MB170P#SS S2 TCF33461GAA CW822REA TCF33461GAA WH172AT TCA465 MB170P#SS CW822REA MB170P#SS S2 TCA465 TCF33461GAA WH172AT">
- <img src="https://drive.google.com/thumbnail?id=1U9a1kiurzKpaFmehFYLt1rUba2zFzOk5&sz=w1600" alt="CW822REA/TCF33461GAA/WH172AT/TCA465" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1U9a1kiurzKpaFmehFYLt1rUba2zFzOk5&sz=w600" alt="CW822REA/TCF33461GAA/WH172AT/TCA465" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW822REA/TCF33461GAA/WH172AT/TCA465</div>
- <div class="nm">CW822REA/TCF33461GAA/WH172AT/TCA465/MB170P#SS</div>
+ <div class="nm"></div>
  <div class="price ">41.275.000 ₫</div></div></a><a class="card" href="../san-pham/CW822REA-TCF34461GAA-WH172AT-TCA465.html"
  data-tech="ewater+ cho vòi rửa khử mùi men chống bám bẩn cefiontect phun sương premist sấy khô sưởi ấm bệ ngồi thiết kế vành kín tiết kiệm nước xả xoáy tornado" data-badges="New" data-price="49365000"
  data-name="CW822REA/TCF34461GAA/WH172AT/TCA465 CW822REA/TCF34461GAA/WH172AT/TCA465/MB175M#SS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kèm nắp rửa điện tử WASHLET dòng S5 - TCF34461GAA CW822REA/TCF34461GAA/WH172AT/TCA465/MB170P#SS cao cấp, chính hãng | TOTO CW822REA TCF34461GAA WH172AT TCA465 MB175M#SS S5 TCF34461GAA CW822REA TCF34461GAA WH172AT TCA465 MB170P#SS CW822REA MB170P#SS MB175M#SS S5 TCA465 TCF34461GAA WH172AT">
- <img src="https://drive.google.com/thumbnail?id=18x6OMlo15B1kLtAuo7NLsh1iV3yEQF32&sz=w1600" alt="CW822REA/TCF34461GAA/WH172AT/TCA465" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18x6OMlo15B1kLtAuo7NLsh1iV3yEQF32&sz=w600" alt="CW822REA/TCF34461GAA/WH172AT/TCA465" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">CW822REA/TCF34461GAA/WH172AT/TCA465</div>
- <div class="nm">CW822REA/TCF34461GAA/WH172AT/TCA465/MB175M#SS</div>
+ <div class="nm"></div>
  <div class="price ">49.365.000 ₫</div></div></a><a class="card" href="../san-pham/CW822RFVA1-TREF35L2A-WH005A-TC600VS.html"
  data-tech="tự động xả men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="" data-price="36003000"
  data-name="CW822RFVA1/TREF35L2A/WH005A/TC600VS CW822RFVA1/TREF35L2A/WH005A/TC600VS Bàn cầu treo tường - NEOREST Bàn cầu treo tường kết hợp van xả cảm ứng CW822RFVA1/TREF35L2A/WH005A/TC600VS cao cấp, chính hãng | TOTO CW822RFVA1 TREF35L2A WH005A TC600VS CW822RFVA1 TREF35L2A WH005A TC600VS CW822RFVA1 TC600VS TREF35L2A WH005A">
- <img src="https://drive.google.com/thumbnail?id=1Zc31aNwf8sdUXflRkmgDB9jy2mxe6z70&sz=w1600" alt="CW822RFVA1/TREF35L2A/WH005A/TC600VS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Zc31aNwf8sdUXflRkmgDB9jy2mxe6z70&sz=w600" alt="CW822RFVA1/TREF35L2A/WH005A/TC600VS" loading="lazy">
  <div class="bd"><div class="code">CW822RFVA1/TREF35L2A/WH005A/TC600VS</div>
- <div class="nm">CW822RFVA1/TREF35L2A/WH005A/TC600VS</div>
+ <div class="nm"></div>
  <div class="price ">36.003.000 ₫</div></div></a><a class="card" href="../san-pham/CW992VA.html"
  data-tech="tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="143424000"
  data-name="CW992VA NEOREST XH I/CW992VA/TCF992WA/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST XH I NEOREST XH I/CW992VA/TCF992WA/T53P100VR cao cấp, chính hãng | TOTO CW992VA TCF992WA T53P100VR CW992VA TCF992WA T53P100VR CW992VA T53P100VR TCF992WA">
- <img src="https://drive.google.com/thumbnail?id=1O_DcXGtN89r0t8uDjDVfoaPcM2kkO1cx&sz=w1600" alt="CW992VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1O_DcXGtN89r0t8uDjDVfoaPcM2kkO1cx&sz=w600" alt="CW992VA" loading="lazy">
  <div class="bd"><div class="code">CW992VA</div>
- <div class="nm">NEOREST XH I/CW992VA/TCF992WA/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">143.424.000 ₫</div></div></a><a class="card" href="../san-pham/CW993VA.html"
  data-tech="men xúc tác quang actilight tự động đóng / mở nắp men chống bám bẩn cefiontect khử mùi ewater+ cho vòi rửa sưởi ấm bệ ngồi phun sương premist thiết kế vành kín xả xoáy tornado tiết kiệm nước sấy khô" data-badges="" data-price="319484000"
  data-name="CW993VA CW993VA/TCF993WA/T53P100VR Bàn cầu treo tường - NEOREST Bàn cầu thông minh NEOREST XH II CW993VA/TCF993WA/T53P100VR cao cấp, chính hãng | TOTO CW993VA TCF993WA T53P100VR CW993VA TCF993WA T53P100VR CW993VA T53P100VR TCF993WA">
- <img src="https://drive.google.com/thumbnail?id=1UO26RfsmffacIR73WDxjBNsmjmGgn02W&sz=w1600" alt="CW993VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1UO26RfsmffacIR73WDxjBNsmjmGgn02W&sz=w600" alt="CW993VA" loading="lazy">
  <div class="bd"><div class="code">CW993VA</div>
- <div class="nm">CW993VA/TCF993WA/T53P100VR</div>
+ <div class="nm"></div>
  <div class="price ">319.484.000 ₫</div></div></a><a class="card" href="../san-pham/LHT333C.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New Sale" data-price="2200000"
  data-name="LHT333C LHT333C Bàn cầu treo tường - NEOREST Chậu treo tường LHT333C cao cấp, chính hãng | TOTO LHT333C LHT333C LHT333C">
- <img src="https://drive.google.com/thumbnail?id=1DEl3W5tUJxi9YGk00Hm7eUpGTuOg5x8w&sz=w1600" alt="LHT333C" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DEl3W5tUJxi9YGk00Hm7eUpGTuOg5x8w&sz=w600" alt="LHT333C" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">LHT333C</div>
- <div class="nm">LHT333C</div>
+ <div class="nm"></div>
  <div class="price ">2.200.000 ₫</div></div></a><a class="card" href="../san-pham/LT333C.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="1200000"
  data-name="LT333C LT333C Bàn cầu treo tường - NEOREST Chậu treo tường LT333C cao cấp, chính hãng | TOTO LT333C LT333C LT333C">
- <img src="https://drive.google.com/thumbnail?id=1nZZpQyQEhMkdj38V4Jn57mvfApg0mJpr&sz=w1600" alt="LT333C" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1nZZpQyQEhMkdj38V4Jn57mvfApg0mJpr&sz=w600" alt="LT333C" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT333C</div>
- <div class="nm">LT333C</div>
+ <div class="nm"></div>
  <div class="price ">1.200.000 ₫</div></div></a><a class="card" href="../san-pham/LW103JT1.html"
  data-tech="" data-badges="" data-price="8424000"
  data-name="LW103JT1 LW103JT1 Bàn cầu treo tường - NEOREST Chậu treo tường LW103JT1 cao cấp, chính hãng | TOTO LW103JT1 LW103JT1 LW103JT1">
- <img src="https://drive.google.com/thumbnail?id=1vzX57IzJ2bX9QjvX27dBmpjkxbSgtN2T&sz=w1600" alt="LW103JT1" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1vzX57IzJ2bX9QjvX27dBmpjkxbSgtN2T&sz=w600" alt="LW103JT1" loading="lazy">
  <div class="bd"><div class="code">LW103JT1</div>
- <div class="nm">LW103JT1</div>
+ <div class="nm"></div>
  <div class="price ">8.424.000 ₫</div></div></a><a class="card" href="../san-pham/PJY1886HPWMGE.html"
  data-tech="" data-badges="" data-price="247791000"
  data-name="PJY1886HPWMGE PJY1886HPWMGE Bàn cầu treo tường - NEOREST Bồn tắm đặt sàn NEOREST PJY1886HPWMGE cao cấp, chính hãng | TOTO PJY1886HPWMGE PJY1886HPWMGE PJY1886HPWMGE">
- <img src="https://drive.google.com/thumbnail?id=16A0CRd-YdXEKiBA_IliDRnoPMagFOnYb&sz=w1600" alt="PJY1886HPWMGE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=16A0CRd-YdXEKiBA_IliDRnoPMagFOnYb&sz=w600" alt="PJY1886HPWMGE" loading="lazy">
  <div class="bd"><div class="code">PJY1886HPWMGE</div>
- <div class="nm">PJY1886HPWMGE</div>
+ <div class="nm"></div>
  <div class="price ">247.791.000 ₫</div></div></a><a class="card" href="../san-pham/PJY1886HPWMNE.html"
  data-tech="" data-badges="" data-price="239809000"
  data-name="PJY1886HPWMNE PJY1886HPWMNE Bàn cầu treo tường - NEOREST Bồn tắm đặt sàn NEOREST PJY1886HPWMNE cao cấp, chính hãng | TOTO PJY1886HPWMNE PJY1886HPWMNE PJY1886HPWMNE">
- <img src="https://drive.google.com/thumbnail?id=1joWYn9ZTEctttaWHOBOGF75p_nKoBMps&sz=w1600" alt="PJY1886HPWMNE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1joWYn9ZTEctttaWHOBOGF75p_nKoBMps&sz=w600" alt="PJY1886HPWMNE" loading="lazy">
  <div class="bd"><div class="code">PJY1886HPWMNE</div>
- <div class="nm">PJY1886HPWMNE</div>
+ <div class="nm"></div>
  <div class="price ">239.809.000 ₫</div></div></a><a class="card" href="../san-pham/U104W.html"
  data-tech="tiết kiệm nước" data-badges="New" data-price="2867000"
  data-name="U104W U104W-F Bàn cầu treo tường - NEOREST Tiểu nam treo tường (đường cấp nước phía trên) U104W-F cao cấp, chính hãng | TOTO U104W U104W U104W">
- <img src="https://drive.google.com/thumbnail?id=1cz1Lg7NRM8EllV72k4gijJGZtUfnq6d0&sz=w1600" alt="U104W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cz1Lg7NRM8EllV72k4gijJGZtUfnq6d0&sz=w600" alt="U104W" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">U104W</div>
- <div class="nm">U104W-F</div>
+ <div class="nm"></div>
  <div class="price ">2.867.000 ₫</div></div></a><a class="card" href="../san-pham/USWN900A.html"
  data-tech="men chống bám bẩn cefiontect tự động xả tiết kiệm nước" data-badges="" data-price="35159000"
  data-name="USWN900A USWN900A/HHF90603 Bàn cầu treo tường - NEOREST Bồn tiểu nam cảm ứng tự động USWN900A/HHF90603 (treo tường) USWN900A/HHF90603 cao cấp, chính hãng | TOTO USWN900A HHF90603 USWN900A HHF90603 USWN900A HHF90603 HHF90603 USWN900A">
- <img src="https://drive.google.com/thumbnail?id=1ftkSTgXkMiHiJ1jkR_gc_TV6sTHxifVR&sz=w1600" alt="USWN900A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ftkSTgXkMiHiJ1jkR_gc_TV6sTHxifVR&sz=w600" alt="USWN900A" loading="lazy">
  <div class="bd"><div class="code">USWN900A</div>
- <div class="nm">USWN900A/HHF90603</div>
+ <div class="nm"></div>
  <div class="price ">35.159.000 ₫</div></div></a><a class="card" href="../san-pham/USWN900AE.html"
  data-tech="tự động xả men chống bám bẩn cefiontect" data-badges="" data-price="33490000"
  data-name="USWN900AE USWN900AE/HHF90603 Bàn cầu treo tường - NEOREST Bồn tiểu nam treo tường USWN900AE/HHF90603 (van cảm ứng tự động) USWN900AE/HHF90603 cao cấp, chính hãng | TOTO USWN900AE HHF90603 USWN900AE HHF90603 USWN900AE HHF90603 HHF90603 USWN900AE">
- <img src="https://drive.google.com/thumbnail?id=1bc7z7PPWR1w3k_MeM9wtv4YSZOylIbwS&sz=w1600" alt="USWN900AE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bc7z7PPWR1w3k_MeM9wtv4YSZOylIbwS&sz=w600" alt="USWN900AE" loading="lazy">
  <div class="bd"><div class="code">USWN900AE</div>
- <div class="nm">USWN900AE/HHF90603</div>
+ <div class="nm"></div>
  <div class="price ">33.490.000 ₫</div></div></a><a class="card" href="../san-pham/USWN900AS.html"
  data-tech="tự động xả men chống bám bẩn cefiontect ewater+ cho vòi rửa tiết kiệm nước" data-badges="" data-price="44908000"
  data-name="USWN900AS USWN900AS/HHF90603 Bàn cầu treo tường - NEOREST Bồn tiểu nam treo tường USWN900AS/HHF90603 (van cảm ứng tự động) USWN900AS/HHF90603 cao cấp, chính hãng | TOTO USWN900AS HHF90603 USWN900AS HHF90603 USWN900AS HHF90603 HHF90603 USWN900AS">
- <img src="https://drive.google.com/thumbnail?id=1mqpKxtaAQVRJiYuz-RmCbEgCh6YHWwL3&sz=w1600" alt="USWN900AS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1mqpKxtaAQVRJiYuz-RmCbEgCh6YHWwL3&sz=w600" alt="USWN900AS" loading="lazy">
  <div class="bd"><div class="code">USWN900AS</div>
- <div class="nm">USWN900AS/HHF90603</div>
+ <div class="nm"></div>
  <div class="price ">44.908.000 ₫</div></div></a><a class="card" href="../san-pham/USWN902AEV.html"
  data-tech="tự động xả men chống bám bẩn cefiontect tiết kiệm nước" data-badges="" data-price="33480000"
  data-name="USWN902AEV USWN902AEV Bàn cầu treo tường - NEOREST Tiểu nam treo tường kèm van cảm ứng tự động USWN902AEV cao cấp, chính hãng | TOTO USWN902AEV USWN902AEV USWN902AEV">
- <img src="https://drive.google.com/thumbnail?id=1QyX3ZSN1x_PMPVHxUISSgYv0p3KRZtkd&sz=w1600" alt="USWN902AEV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QyX3ZSN1x_PMPVHxUISSgYv0p3KRZtkd&sz=w600" alt="USWN902AEV" loading="lazy">
  <div class="bd"><div class="code">USWN902AEV</div>
- <div class="nm">USWN902AEV</div>
+ <div class="nm"></div>
  <div class="price ">33.480.000 ₫</div></div></a><a class="card" href="../san-pham/USWN902ASV.html"
  data-tech="tự động xả men chống bám bẩn cefiontect ewater+ cho vòi rửa tiết kiệm nước" data-badges="" data-price="44918000"
  data-name="USWN902ASV USWN902ASV Bàn cầu treo tường - NEOREST Bồn tiểu nam treo tường USWN902ASV (van cảm ứng tự động) USWN902ASV cao cấp, chính hãng | TOTO USWN902ASV USWN902ASV USWN902ASV USWN902ASV">
- <img src="https://drive.google.com/thumbnail?id=1LlwRWmXRNyVF9Lp7xXVmf7Z3iR-udy8P&sz=w1600" alt="USWN902ASV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LlwRWmXRNyVF9Lp7xXVmf7Z3iR-udy8P&sz=w600" alt="USWN902ASV" loading="lazy">
  <div class="bd"><div class="code">USWN902ASV</div>
- <div class="nm">USWN902ASV</div>
+ <div class="nm"></div>
  <div class="price ">44.918.000 ₫</div></div></a><a class="card" href="../san-pham/USWN925AEV.html"
  data-tech="tự động xả men chống bám bẩn cefiontect tiết kiệm nước" data-badges="" data-price="26244000"
  data-name="USWN925AEV USWN925AEV Bàn cầu treo tường - NEOREST Bệ tiểu nam treo tường USWN925AEV (van xả cảm ứng tự động) USWN925AEV cao cấp, chính hãng | TOTO USWN925AEV USWN925AEV USWN925AEV USWN925AEV">
- <img src="https://drive.google.com/thumbnail?id=1ci_SzwAwRtYRZTy42jHlkzeBnpaItiRC&sz=w1600" alt="USWN925AEV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ci_SzwAwRtYRZTy42jHlkzeBnpaItiRC&sz=w600" alt="USWN925AEV" loading="lazy">
  <div class="bd"><div class="code">USWN925AEV</div>
- <div class="nm">USWN925AEV</div>
+ <div class="nm"></div>
  <div class="price ">26.244.000 ₫</div></div></a><a class="card" href="../san-pham/UT445.html"
  data-tech="tiết kiệm nước" data-badges="" data-price="3868000"
  data-name="UT445 UT445 Bàn cầu treo tường - NEOREST Tiểu nam treo tường (Đường cấp nước phía trên) UT445 cao cấp, chính hãng | TOTO UT445 UT445 UT445">
- <img src="https://drive.google.com/thumbnail?id=16QWG0u4JJmWQ5gwiUqDNPiuWYBQcKm5Y&sz=w1600" alt="UT445" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=16QWG0u4JJmWQ5gwiUqDNPiuWYBQcKm5Y&sz=w600" alt="UT445" loading="lazy">
  <div class="bd"><div class="code">UT445</div>
- <div class="nm">UT445</div>
+ <div class="nm"></div>
  <div class="price ">3.868.000 ₫</div></div></a></div><script>
 function applyF(){
   var techs=[...document.querySelectorAll('.f-tech:checked')].map(e=>e.value);
@@ -430,6 +450,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Chậu đặt trên bàn | TOTO Phú Cường</title>
+<meta name="description" content="Chậu đặt trên bàn TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 116 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/chau-tren-ban.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/chau-tren-ban.html">
+<meta property="og:title" content="Chậu đặt trên bàn | TOTO Phú Cường"><meta property="og:description" content="Chậu đặt trên bàn TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 116 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Chậu đặt trên bàn</nav><div class="wrap"><h1>Chậu đặt trên bàn</h1><p class="sub">116 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="chậu vành mỏng linear ceram"> CHẬU VÀNH MỎNG LINEAR CERAM</label><label><input type="checkbox" class="f-tech" value="dòng chảy nhẹ nhàng"> DÒNG CHẢY NHẸ NHÀNG</label><label><input type="checkbox" class="f-tech" value="hydro electric power"> HYDRO ELECTRIC POWER</label><label><input type="checkbox" class="f-tech" value="kiểm soát nhiệt độ nhanh chóng"> KIỂM SOÁT NHIỆT ĐỘ NHANH CHÓNG</label><label><input type="checkbox" class="f-tech" value="men chống bám bẩn cefiontect"> MEN CHỐNG BÁM BẨN CEFIONTECT</label><label><input type="checkbox" class="f-tech" value="tay gạt siêu êm"> TAY GẠT SIÊU ÊM</label>
@@ -47,693 +67,693 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/DL345A1R.html"
  data-tech="" data-badges="" data-price="8640000"
  data-name="DL345A1R DL345A1R Chậu đặt trên bàn Vòi chậu gật gù nóng lạnh DL345A1R cao cấp, chính hãng | TOTO DL345A1R DL345A1R DL345A1R">
- <img src="https://drive.google.com/thumbnail?id=1wjRDh2f9Mt0Vub9t3Zv87kBq2ndPMHus&sz=w1600" alt="DL345A1R" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1wjRDh2f9Mt0Vub9t3Zv87kBq2ndPMHus&sz=w600" alt="DL345A1R" loading="lazy">
  <div class="bd"><div class="code">DL345A1R</div>
- <div class="nm">DL345A1R</div>
+ <div class="nm"></div>
  <div class="price ">8.640.000 ₫</div></div></a><a class="card" href="../san-pham/L1315C-XW.html"
  data-tech="" data-badges="New Sale" data-price="4500000"
  data-name="L1315C#XW L1315C#XW Chậu đặt trên bàn Chậu bán âm bàn L1315C cao cấp, chính hãng | TOTO L1315C#XW L1315C L1315C L1315C#XW">
- <img src="https://drive.google.com/thumbnail?id=1rqDoZ9my4bjIv0Lifel2yMnsFdKcXpz7&sz=w1600" alt="L1315C#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1rqDoZ9my4bjIv0Lifel2yMnsFdKcXpz7&sz=w600" alt="L1315C#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">L1315C#XW</div>
- <div class="nm">L1315C#XW</div>
+ <div class="nm"></div>
  <div class="price ">4.500.000 ₫</div></div></a><a class="card" href="../san-pham/L1616C.html"
  data-tech="" data-badges="" data-price="8561000"
  data-name="L1616C L1616C Chậu đặt trên bàn Chậu rửa lavabo đặt trên bàn L1616C L1616C cao cấp, chính hãng | TOTO L1616C L1616C L1616C L1616C">
- <img src="https://drive.google.com/thumbnail?id=1lJibZI4UnRBB3vXrQop-ShVRGFQ47ZT1&sz=w1600" alt="L1616C" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1lJibZI4UnRBB3vXrQop-ShVRGFQ47ZT1&sz=w600" alt="L1616C" loading="lazy">
  <div class="bd"><div class="code">L1616C</div>
- <div class="nm">L1616C</div>
+ <div class="nm"></div>
  <div class="price ">8.561.000 ₫</div></div></a><a class="card" href="../san-pham/L1704.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="7540000"
  data-name="L1704 L1704 Chậu đặt trên bàn Lavabo để bàn đá cao cấp L1704 hình tròn L1704 cao cấp, chính hãng | TOTO L1704 L1704 L1704 L1704">
- <img src="https://drive.google.com/thumbnail?id=1fi_jVoFUYVeb0jUcLQU70GIZXayAKcXM&sz=w1600" alt="L1704" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fi_jVoFUYVeb0jUcLQU70GIZXayAKcXM&sz=w600" alt="L1704" loading="lazy">
  <div class="bd"><div class="code">L1704</div>
- <div class="nm">L1704</div>
+ <div class="nm"></div>
  <div class="price ">7.540.000 ₫</div></div></a><a class="card" href="../san-pham/L1715.html"
  data-tech="" data-badges="" data-price="6873000"
  data-name="L1715 L1715 Chậu đặt trên bàn Chậu đặt trên bàn L1715 cao cấp, chính hãng | TOTO L1715 L1715 L1715">
- <img src="https://drive.google.com/thumbnail?id=19YS2YeU5U2bLbLDAMyeJdReqQCkrmcB1&sz=w1600" alt="L1715" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19YS2YeU5U2bLbLDAMyeJdReqQCkrmcB1&sz=w600" alt="L1715" loading="lazy">
  <div class="bd"><div class="code">L1715</div>
- <div class="nm">L1715</div>
+ <div class="nm"></div>
  <div class="price ">6.873.000 ₫</div></div></a><a class="card" href="../san-pham/L1716.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="7373000"
  data-name="L1716 L1716 Chậu đặt trên bàn Chậu đặt trên bàn L1716 cao cấp, chính hãng | TOTO L1716 L1716 L1716">
- <img src="https://drive.google.com/thumbnail?id=1Ubtm8ND8D7Bg3p4ykPyhRZ96DgRrxYha&sz=w1600" alt="L1716" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Ubtm8ND8D7Bg3p4ykPyhRZ96DgRrxYha&sz=w600" alt="L1716" loading="lazy">
  <div class="bd"><div class="code">L1716</div>
- <div class="nm">L1716</div>
+ <div class="nm"></div>
  <div class="price ">7.373.000 ₫</div></div></a><a class="card" href="../san-pham/L501C.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="1257000"
  data-name="L501C L501C Chậu đặt trên bàn Chậu dương vành L501CXW cao cấp, chính hãng | TOTO L501C L501CXW L501C L501CXW">
- <img src="https://drive.google.com/thumbnail?id=1RnqvlYZZd8-U4zdYwERxyct75kOAAiQj&sz=w1600" alt="L501C" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RnqvlYZZd8-U4zdYwERxyct75kOAAiQj&sz=w600" alt="L501C" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">L501C</div>
- <div class="nm">L501C</div>
+ <div class="nm"></div>
  <div class="price ">1.257.000 ₫</div></div></a><a class="card" href="../san-pham/L762.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="1836000"
  data-name="L762 L762 Chậu đặt trên bàn Chậu đặt dương vành L762 cao cấp, chính hãng | TOTO L762 L762 L762">
- <img src="https://drive.google.com/thumbnail?id=1YmyVKUKClo-bSCpVn95iOjrp10Y5YIQi&sz=w1600" alt="L762" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1YmyVKUKClo-bSCpVn95iOjrp10Y5YIQi&sz=w600" alt="L762" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">L762</div>
- <div class="nm">L762</div>
+ <div class="nm"></div>
  <div class="price ">1.836.000 ₫</div></div></a><a class="card" href="../san-pham/L763.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New Sale" data-price="1787000"
  data-name="L763 L763 Chậu đặt trên bàn Chậu đặt dương vành L763 cao cấp, chính hãng | TOTO L763 L763 L763">
- <img src="https://drive.google.com/thumbnail?id=1bFEDfAfHozD4j8INwbE-fSmX6Y7PpyPX&sz=w1600" alt="L763" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bFEDfAfHozD4j8INwbE-fSmX6Y7PpyPX&sz=w600" alt="L763" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">L763</div>
- <div class="nm">L763</div>
+ <div class="nm"></div>
  <div class="price ">1.787.000 ₫</div></div></a><a class="card" href="../san-pham/L909C.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="3309000"
  data-name="L909C L909C Chậu đặt trên bàn Chậu rửa dương vành L909C cao cấp, chính hãng | TOTO L909C L909C L909C">
- <img src="https://drive.google.com/thumbnail?id=1xSrmfhNQDy78s-5WEs27eScPb4pUvQXk&sz=w1600" alt="L909C" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xSrmfhNQDy78s-5WEs27eScPb4pUvQXk&sz=w600" alt="L909C" loading="lazy">
  <div class="bd"><div class="code">L909C</div>
- <div class="nm">L909C</div>
+ <div class="nm"></div>
  <div class="price ">3.309.000 ₫</div></div></a><a class="card" href="../san-pham/LT1515.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4860000"
  data-name="LT1515 LT1515 Chậu đặt trên bàn Chậu âm bàn LT1515 cao cấp, chính hãng | TOTO LT1515 LT1515 LT1515">
- <img src="https://drive.google.com/thumbnail?id=162_HA2rr_DxJcwkff2HPPZfpLRbnJzUT&sz=w1600" alt="LT1515" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=162_HA2rr_DxJcwkff2HPPZfpLRbnJzUT&sz=w600" alt="LT1515" loading="lazy">
  <div class="bd"><div class="code">LT1515</div>
- <div class="nm">LT1515</div>
+ <div class="nm"></div>
  <div class="price ">4.860.000 ₫</div></div></a><a class="card" href="../san-pham/LT1705.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="6087000"
  data-name="LT1705 LT1705 Chậu đặt trên bàn Chậu lavabo cao cấp đặt bàn LT1705 LT1705 cao cấp, chính hãng | TOTO LT1705 LT1705 LT1705 LT1705">
- <img src="https://drive.google.com/thumbnail?id=1wQz_eJjPv-6jxUar9khxVM7Kvxh2sgxa&sz=w1600" alt="LT1705" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1wQz_eJjPv-6jxUar9khxVM7Kvxh2sgxa&sz=w600" alt="LT1705" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT1705</div>
- <div class="nm">LT1705</div>
+ <div class="nm"></div>
  <div class="price ">6.087.000 ₫</div></div></a><a class="card" href="../san-pham/LT1706.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="6323000"
  data-name="LT1706 LT1706 Chậu đặt trên bàn Chậu lavabo đặt bàn cao cấp LT1706 LT1706 cao cấp, chính hãng | TOTO LT1706 LT1706 LT1706 LT1706">
- <img src="https://drive.google.com/thumbnail?id=1Xytfig52gUyGaMGeFu6YEIVb2gnP7gNN&sz=w1600" alt="LT1706" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Xytfig52gUyGaMGeFu6YEIVb2gnP7gNN&sz=w600" alt="LT1706" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT1706</div>
- <div class="nm">LT1706</div>
+ <div class="nm"></div>
  <div class="price ">6.323.000 ₫</div></div></a><a class="card" href="../san-pham/LT1717.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="10348000"
  data-name="LT1717 LT1717 Chậu đặt trên bàn Chậu rửa đặt bàn LT1717 cao cấp, chính hãng | TOTO LT1717 LT1717 LT1717">
- <img src="https://drive.google.com/thumbnail?id=1Se8_fcThWjZuwId5HZNqaZSb70c-Me7w&sz=w1600" alt="LT1717" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Se8_fcThWjZuwId5HZNqaZSb70c-Me7w&sz=w600" alt="LT1717" loading="lazy">
  <div class="bd"><div class="code">LT1717</div>
- <div class="nm">LT1717</div>
+ <div class="nm"></div>
  <div class="price ">10.348.000 ₫</div></div></a><a class="card" href="../san-pham/LT1735.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New Sale" data-price="6087000"
  data-name="LT1735 LT1735 Chậu đặt trên bàn Chậu lavabo đặt bàn cao cấp LT1735 LT1735 cao cấp, chính hãng | TOTO LT1735 LT1735 LT1735 LT1735">
- <img src="https://drive.google.com/thumbnail?id=1HTStWB-zzlTKqzAi3Cy9bxpaicGtWoNn&sz=w1600" alt="LT1735" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HTStWB-zzlTKqzAi3Cy9bxpaicGtWoNn&sz=w600" alt="LT1735" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">LT1735</div>
- <div class="nm">LT1735</div>
+ <div class="nm"></div>
  <div class="price ">6.087.000 ₫</div></div></a><a class="card" href="../san-pham/LT1735-MBE.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New" data-price="7030000"
  data-name="LT1735#MBE LT1735#MBE Chậu đặt trên bàn Chậu lavabo đặt bàn cao cấp LT1735 LT1735#MBE #MBE cao cấp, chính hãng | TOTO LT1735#MBE LT1735 LT1735#MBE LT1735 LT1735#MBE">
- <img src="https://drive.google.com/thumbnail?id=1Iux8gaR3H4phNmMlgmZ0SR1J4hrKMz9d&sz=w1600" alt="LT1735#MBE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Iux8gaR3H4phNmMlgmZ0SR1J4hrKMz9d&sz=w600" alt="LT1735#MBE" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT1735#MBE</div>
- <div class="nm">LT1735#MBE</div>
+ <div class="nm"></div>
  <div class="price ">7.030.000 ₫</div></div></a><a class="card" href="../san-pham/LT1735-MGR.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New" data-price="7030000"
  data-name="LT1735#MGR LT1735#MGR Chậu đặt trên bàn Chậu đặt bàn LT1735#MGR #MGR cao cấp, chính hãng | TOTO LT1735#MGR LT1735#MGR LT1735#MGR">
- <img src="https://drive.google.com/thumbnail?id=1jY_rSmBbTWI-3f_128rJeePUTfX9cfU3&sz=w1600" alt="LT1735#MGR" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1jY_rSmBbTWI-3f_128rJeePUTfX9cfU3&sz=w600" alt="LT1735#MGR" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT1735#MGR</div>
- <div class="nm">LT1735#MGR</div>
+ <div class="nm"></div>
  <div class="price ">7.030.000 ₫</div></div></a><a class="card" href="../san-pham/LT1735-MW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New" data-price="7160000"
  data-name="LT1735#MW LT1735#MW Chậu đặt trên bàn Chậu lavabo đặt bàn cao cấp LT1735 LT1735#MW #MW cao cấp, chính hãng | TOTO LT1735#MW LT1735 LT1735#MW LT1735 LT1735#MW">
- <img src="https://drive.google.com/thumbnail?id=1Vpdc0VEcU4EUxyJNyXKW37x0WuxSRZ7h&sz=w1600" alt="LT1735#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Vpdc0VEcU4EUxyJNyXKW37x0WuxSRZ7h&sz=w600" alt="LT1735#MW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT1735#MW</div>
- <div class="nm">LT1735#MW</div>
+ <div class="nm"></div>
  <div class="price ">7.160.000 ₫</div></div></a><a class="card" href="../san-pham/LT1735LT1735-MBL.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="7570000"
  data-name="LT1735LT1735#MBL LT1735LT1735#MBL Chậu đặt trên bàn Chậu lavabo đặt bàn cao cấp LT1735 LT1735#MBL #MBL cao cấp, chính hãng | TOTO LT1735LT1735#MBL LT1735 LT1735#MBL LT1735 LT1735#MBL LT1735LT1735#MBL">
- <img src="https://drive.google.com/thumbnail?id=1k3qep_GqL8qfw_kqmRq7AQWX6WcW-vFP&sz=w1600" alt="LT1735LT1735#MBL" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1k3qep_GqL8qfw_kqmRq7AQWX6WcW-vFP&sz=w600" alt="LT1735LT1735#MBL" loading="lazy">
  <div class="bd"><div class="code">LT1735LT1735#MBL</div>
- <div class="nm">LT1735LT1735#MBL</div>
+ <div class="nm"></div>
  <div class="price ">7.570.000 ₫</div></div></a><a class="card" href="../san-pham/LT328CTR-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New Sale" data-price="2250000"
  data-name="LT328CTR#XW LT328CTR#XW Chậu đặt trên bàn Chậu đặt trên bàn Chậu đặt trên bàn LT328CTR cao cấp, chính hãng | TOTO LT328CTR#XW LT328CTR LT328CTR#XW">
- <img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" alt="LT328CTR#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w600" alt="LT328CTR#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">LT328CTR#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">2.250.000 ₫</div></div></a><a class="card" href="../san-pham/LT367CR-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="3643000"
  data-name="LT367CR#XW LT367CR Chậu đặt trên bàn Chậu đặt trên bàn Chậu rửa lavabo cao cấp LT367CR hình tròn LT367CR cao cấp, chính hãng | TOTO LT367CR#XW LT367CR">
- <img src="https://drive.google.com/thumbnail?id=1g0P4BJik4s7h9FCCUAv2fcDUe1_pRP1p&sz=w1600" alt="LT367CR#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1g0P4BJik4s7h9FCCUAv2fcDUe1_pRP1p&sz=w600" alt="LT367CR#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT367CR#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">3.643.000 ₫</div></div></a><a class="card" href="../san-pham/LT4704G17.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="19980000"
  data-name="LT4704G17 LT4704G17 Chậu đặt trên bàn Chậu đặt trên bàn Linear Ceram LT4704G17 cao cấp, chính hãng | TOTO LT4704G17 LT4704G17 LT4704G17">
- <img src="https://drive.google.com/thumbnail?id=19_T2M4xLJ3-w1zeYg1PMK7ChxHbeZNBR&sz=w1600" alt="LT4704G17" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19_T2M4xLJ3-w1zeYg1PMK7ChxHbeZNBR&sz=w600" alt="LT4704G17" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4704G17</div>
- <div class="nm">LT4704G17</div>
+ <div class="nm"></div>
  <div class="price ">19.980.000 ₫</div></div></a><a class="card" href="../san-pham/LT4704G19.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="19980000"
  data-name="LT4704G19 LT4704G19 Chậu đặt trên bàn Chậu đặt bàn vành mỏng Linear Ceram LT4704G19 cao cấp, chính hãng | TOTO LT4704G19 LT4704G19 LT4704G19">
- <img src="https://drive.google.com/thumbnail?id=1Gm1uqnJuEbGydEVh94AHMe9kGcTdDPC1&sz=w1600" alt="LT4704G19" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Gm1uqnJuEbGydEVh94AHMe9kGcTdDPC1&sz=w600" alt="LT4704G19" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4704G19</div>
- <div class="nm">LT4704G19</div>
+ <div class="nm"></div>
  <div class="price ">19.980.000 ₫</div></div></a><a class="card" href="../san-pham/LT4706.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="24987000"
  data-name="LT4706 LT4706 Chậu đặt trên bàn Chậu đặt trên bàn LT4706 cao cấp, chính hãng | TOTO LT4706 LT4706 LT4706">
- <img src="https://drive.google.com/thumbnail?id=1K1baLpEer8SzD8hOuv4-TuBjwRS4zHQQ&sz=w1600" alt="LT4706" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1K1baLpEer8SzD8hOuv4-TuBjwRS4zHQQ&sz=w600" alt="LT4706" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4706</div>
- <div class="nm">LT4706</div>
+ <div class="nm"></div>
  <div class="price ">24.987.000 ₫</div></div></a><a class="card" href="../san-pham/LT4715G17.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="19312000"
  data-name="LT4715G17 LT4715G17 Chậu đặt trên bàn Chậu đặt bàn vành mỏng Linear Ceram LT4715G17 cao cấp, chính hãng | TOTO LT4715G17 LT4715G17 LT4715G17">
- <img src="https://drive.google.com/thumbnail?id=1F9kQ4iVfDPQZWnJHnk22aovCWqyfaJdQ&sz=w1600" alt="LT4715G17" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1F9kQ4iVfDPQZWnJHnk22aovCWqyfaJdQ&sz=w600" alt="LT4715G17" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4715G17</div>
- <div class="nm">LT4715G17</div>
+ <div class="nm"></div>
  <div class="price ">19.312.000 ₫</div></div></a><a class="card" href="../san-pham/LT4715G19.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="19312000"
  data-name="LT4715G19 LT4715G19 Chậu đặt trên bàn Chậu Linear Ceram đặt trên bàn LT4715G19 cao cấp, chính hãng | TOTO LT4715G19 LT4715G19 LT4715G19">
- <img src="https://drive.google.com/thumbnail?id=1-geEuP6pBs89PbQ7b8MU_qLMgPWzWIGM&sz=w1600" alt="LT4715G19" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-geEuP6pBs89PbQ7b8MU_qLMgPWzWIGM&sz=w600" alt="LT4715G19" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4715G19</div>
- <div class="nm">LT4715G19</div>
+ <div class="nm"></div>
  <div class="price ">19.312.000 ₫</div></div></a><a class="card" href="../san-pham/LT4716G17.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="20579000"
  data-name="LT4716G17 LT4716G17 Chậu đặt trên bàn Chậu Linear Ceram đặt trên bàn LT4716G17 cao cấp, chính hãng | TOTO LT4716G17 LT4716G17 LT4716G17">
- <img src="https://drive.google.com/thumbnail?id=10C9UyT4fIRs2zMI0z4bPzRWh4HJ9p1SZ&sz=w1600" alt="LT4716G17" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10C9UyT4fIRs2zMI0z4bPzRWh4HJ9p1SZ&sz=w600" alt="LT4716G17" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4716G17</div>
- <div class="nm">LT4716G17</div>
+ <div class="nm"></div>
  <div class="price ">20.579.000 ₫</div></div></a><a class="card" href="../san-pham/LT4716G19.html"
  data-tech="men chống bám bẩn cefiontect chậu vành mỏng linear ceram" data-badges="New" data-price="20579000"
  data-name="LT4716G19 LT4716G19 Chậu đặt trên bàn Chậu đặt bàn vành mỏng Linear Ceram LT4716G19 cao cấp, chính hãng | TOTO LT4716G19 LT4716G19 LT4716G19">
- <img src="https://drive.google.com/thumbnail?id=1S753ltcZAn0uyHwcfutGsRMAiRH3YLS6&sz=w1600" alt="LT4716G19" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1S753ltcZAn0uyHwcfutGsRMAiRH3YLS6&sz=w600" alt="LT4716G19" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LT4716G19</div>
- <div class="nm">LT4716G19</div>
+ <div class="nm"></div>
  <div class="price ">20.579.000 ₫</div></div></a><a class="card" href="../san-pham/LT523S-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="2759000"
  data-name="LT523S#XW LT523S Chậu đặt trên bàn Chậu đặt trên bàn Chậu rửa mặt lavabo LT523S LT523S cao cấp, chính hãng | TOTO LT523S#XW LT523S">
- <img src="https://drive.google.com/thumbnail?id=1-nv4JH1_uS5vLH-xWMHbAkFn9_cyEQso&sz=w1600" alt="LT523S#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-nv4JH1_uS5vLH-xWMHbAkFn9_cyEQso&sz=w600" alt="LT523S#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT523S#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">2.759.000 ₫</div></div></a><a class="card" href="../san-pham/LT5615C-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="4968000"
  data-name="LT5615C#XW LT5615C Chậu đặt trên bàn Chậu đặt trên bàn LT5615C#XW LT5615C">
- <img src="https://drive.google.com/thumbnail?id=14471BFQp019RfoLZbOe9yucJ9tpTLS_X&sz=w1600" alt="LT5615C#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14471BFQp019RfoLZbOe9yucJ9tpTLS_X&sz=w600" alt="LT5615C#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT5615C#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">4.968.000 ₫</div></div></a><a class="card" href="../san-pham/LT5616C-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="5213000"
  data-name="LT5616C#XW LT5616C Chậu đặt trên bàn Chậu đặt trên bàn LT5616C#XW LT5616C">
- <img src="https://drive.google.com/thumbnail?id=1gT6Q7zICLhFCeyO3YywhaSXisq5F-1e-&sz=w1600" alt="LT5616C#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1gT6Q7zICLhFCeyO3YywhaSXisq5F-1e-&sz=w600" alt="LT5616C#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT5616C#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">5.213.000 ₫</div></div></a><a class="card" href="../san-pham/LT5715-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4565000"
  data-name="LT5715#XW LT5715 Chậu đặt trên bàn Chậu đặt trên bàn Chậu đặt bàn LT5715 cao cấp, chính hãng | TOTO LT5715#XW LT5715">
- <img src="https://drive.google.com/thumbnail?id=1ynP1kX30j9sHTt7gyBJgSA5OlZtGQWdd&sz=w1600" alt="LT5715#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ynP1kX30j9sHTt7gyBJgSA5OlZtGQWdd&sz=w600" alt="LT5715#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT5715#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">4.565.000 ₫</div></div></a><a class="card" href="../san-pham/LT5716-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4919000"
  data-name="LT5716#XW LT5716 Chậu đặt trên bàn Chậu đặt trên bàn Chậu đặt bàn LT5716 cao cấp, chính hãng | TOTO LT5716#XW LT5716">
- <img src="https://drive.google.com/thumbnail?id=1yO7qgFlnKR1z-q20kH8Tpdih6icmUSbc&sz=w1600" alt="LT5716#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1yO7qgFlnKR1z-q20kH8Tpdih6icmUSbc&sz=w600" alt="LT5716#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT5716#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">4.919.000 ₫</div></div></a><a class="card" href="../san-pham/LT700CTR-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="Sale" data-price="3269000"
  data-name="LT700CTR#XW LT700CTR Chậu đặt trên bàn Chậu đặt trên bàn Chậu lavabo đặt bàn LT700CTR LT700CTR cao cấp, chính hãng | TOTO LT700CTR#XW LT700CTR">
- <img src="https://drive.google.com/thumbnail?id=1a5psLKm-v_k9nK7mHtppF9nkRg166O-n&sz=w1600" alt="LT700CTR#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1a5psLKm-v_k9nK7mHtppF9nkRg166O-n&sz=w600" alt="LT700CTR#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">LT700CTR#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">3.269.000 ₫</div></div></a><a class="card" href="../san-pham/LT710CSR-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="3269000"
  data-name="LT710CSR#XW LT710CSR Chậu đặt trên bàn Chậu đặt trên bàn Chậu rửa lavabo đặt bàn LT710CSR LT710CSR cao cấp, chính hãng | TOTO LT710CSR#XW LT710CSR">
- <img src="https://drive.google.com/thumbnail?id=1rDkSp8LujJxLd7nMq-9oivc2f1jG3oRx&sz=w1600" alt="LT710CSR#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1rDkSp8LujJxLd7nMq-9oivc2f1jG3oRx&sz=w600" alt="LT710CSR#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT710CSR#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">3.269.000 ₫</div></div></a><a class="card" href="../san-pham/LT710CTR-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="3161000"
  data-name="LT710CTR#XW LT710CTR Chậu đặt trên bàn Chậu đặt trên bàn Chậu đặt bàn LT710CTR cao cấp, chính hãng | TOTO LT710CTR#XW LT710CTR">
- <img src="https://drive.google.com/thumbnail?id=1mGk-tuO_pSRkIvx8isvyWni4jMR3aRig&sz=w1600" alt="LT710CTR#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1mGk-tuO_pSRkIvx8isvyWni4jMR3aRig&sz=w600" alt="LT710CTR#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT710CTR#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">3.161.000 ₫</div></div></a><a class="card" href="../san-pham/LT950C-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4065000"
  data-name="LT950C#XW LT950C Chậu đặt trên bàn Chậu đặt trên bàn Chậu đặt trên bàn LT950C cao cấp, chính hãng | TOTO LT950C#XW LT950C">
- <img src="https://drive.google.com/thumbnail?id=1prBB80fnelSGPz_PAYcSex0tAsrpqRx2&sz=w1600" alt="LT950C#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1prBB80fnelSGPz_PAYcSex0tAsrpqRx2&sz=w600" alt="LT950C#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT950C#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">4.065.000 ₫</div></div></a><a class="card" href="../san-pham/LT952-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4084000"
  data-name="LT952#XW LT952 Chậu đặt trên bàn Chậu đặt trên bàn Chậu đặt bàn LT952 cao cấp, chính hãng | TOTO LT952#XW LT952">
- <img src="https://drive.google.com/thumbnail?id=1diaxvJTnJWaB3RYlSqBQUcjjYwR53QfH&sz=w1600" alt="LT952#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1diaxvJTnJWaB3RYlSqBQUcjjYwR53QfH&sz=w600" alt="LT952#XW — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LT952#XW</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">4.084.000 ₫</div></div></a><a class="card" href="../san-pham/LW1617C.html"
  data-tech="" data-badges="" data-price="9425000"
  data-name="LW1617C LW1617C Chậu đặt trên bàn Chậu đặt bàn cao cấp LW1617C cao cấp, chính hãng | TOTO LW1617C LW1617C LW1617C">
- <img src="https://drive.google.com/thumbnail?id=1itHYNR9QEmNCMcAMaNgQ3ZdEojUF8sQ4&sz=w1600" alt="LW1617C" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1itHYNR9QEmNCMcAMaNgQ3ZdEojUF8sQ4&sz=w600" alt="LW1617C" loading="lazy">
  <div class="bd"><div class="code">LW1617C</div>
- <div class="nm">LW1617C</div>
+ <div class="nm"></div>
  <div class="price ">9.425.000 ₫</div></div></a><a class="card" href="../san-pham/LW181Y.html"
  data-tech="" data-badges="" data-price="16789000"
  data-name="LW181Y LW181Y Chậu đặt trên bàn Chậu đặt bàn LW181Y cao cấp, chính hãng | TOTO LW181Y LW181Y LW181Y">
- <img src="https://drive.google.com/thumbnail?id=1sennkZUkkSlduTzVoqwM0bg-q7xnhVh6&sz=w1600" alt="LW181Y" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sennkZUkkSlduTzVoqwM0bg-q7xnhVh6&sz=w600" alt="LW181Y" loading="lazy">
  <div class="bd"><div class="code">LW181Y</div>
- <div class="nm">LW181Y</div>
+ <div class="nm"></div>
  <div class="price ">16.789.000 ₫</div></div></a><a class="card" href="../san-pham/LW526NJU-W.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="3760000"
  data-name="LW526NJU#W LW526NJU Chậu đặt trên bàn Chậu đặt trên bàn Chậu rửa lavabo đặt bàn LW526NJU LW526NJU cao cấp, chính hãng | TOTO LW526NJU#W LW526NJU">
- <img src="https://drive.google.com/thumbnail?id=1TnZDXioFxEd97WHn5fEj7HOI8Uy-Q-lU&sz=w1600" alt="LW526NJU#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1TnZDXioFxEd97WHn5fEj7HOI8Uy-Q-lU&sz=w600" alt="LW526NJU#W — Chậu đặt trên bàn" loading="lazy">
  <div class="bd"><div class="code">LW526NJU#W</div>
  <div class="nm">Chậu đặt trên bàn</div>
  <div class="price ">3.760.000 ₫</div></div></a><a class="card" href="../san-pham/LW573JWF.html"
  data-tech="" data-badges="" data-price="4624000"
  data-name="LW573JWF LW573JWF Chậu đặt trên bàn Chậu đặt trên bàn LW573JWF cao cấp, chính hãng | TOTO LW573JWF LW573JWF LW573JWF">
- <img src="https://drive.google.com/thumbnail?id=1QnLBfJaWenhvG4lTj4MJ8emsHx9L64Nf&sz=w1600" alt="LW573JWF" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QnLBfJaWenhvG4lTj4MJ8emsHx9L64Nf&sz=w600" alt="LW573JWF" loading="lazy">
  <div class="bd"><div class="code">LW573JWF</div>
- <div class="nm">LW573JWF</div>
+ <div class="nm"></div>
  <div class="price ">4.624.000 ₫</div></div></a><a class="card" href="../san-pham/LW574JWF.html"
  data-tech="" data-badges="" data-price="4624000"
  data-name="LW574JWF LW574JWF Chậu đặt trên bàn Chậu đặt trên bàn LW574JWF cao cấp, chính hãng | TOTO LW574JWF LW574JWF LW574JWF">
- <img src="https://drive.google.com/thumbnail?id=1s__4-Vm9pbyTJq-B5_a-CQzocVi6t3bI&sz=w1600" alt="LW574JWF" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1s__4-Vm9pbyTJq-B5_a-CQzocVi6t3bI&sz=w600" alt="LW574JWF" loading="lazy">
  <div class="bd"><div class="code">LW574JWF</div>
- <div class="nm">LW574JWF</div>
+ <div class="nm"></div>
  <div class="price ">4.624.000 ₫</div></div></a><a class="card" href="../san-pham/LW630JDW.html"
  data-tech="" data-badges="New" data-price="6850000"
  data-name="LW630JDW LW630JDW/F#SCR Chậu đặt trên bàn Chậu đặt trên bàn LW630JDW/F#SCR cao cấp, chính hãng | TOTO LW630JDW LW630JDW LW630JDW">
- <img src="https://drive.google.com/thumbnail?id=1xXn4n2T630usTKQ-UDtQfPkTspBSreJM&sz=w1600" alt="LW630JDW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xXn4n2T630usTKQ-UDtQfPkTspBSreJM&sz=w600" alt="LW630JDW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">LW630JDW</div>
- <div class="nm">LW630JDW/F#SCR</div>
+ <div class="nm"></div>
  <div class="price ">6.850.000 ₫</div></div></a><a class="card" href="../san-pham/LW646JW.html"
  data-tech="" data-badges="" data-price="5086000"
  data-name="LW646JW LW646JW-F Chậu đặt trên bàn Chậu rửa mặt cao cấp lavabo bán âm bàn LW646JWFW LW646JW-F#W cao cấp, chính hãng | TOTO LW646JW LW646JWFW LW646JW LW646JW LW646JWFW">
- <img src="https://drive.google.com/thumbnail?id=1MK5pE2B_th4o-6uW0Lg8lgbEMdJYusAD&sz=w1600" alt="LW646JW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1MK5pE2B_th4o-6uW0Lg8lgbEMdJYusAD&sz=w600" alt="LW646JW" loading="lazy">
  <div class="bd"><div class="code">LW646JW</div>
- <div class="nm">LW646JW-F</div>
+ <div class="nm"></div>
  <div class="price ">5.086.000 ₫</div></div></a><a class="card" href="../san-pham/LW893CJW.html"
  data-tech="" data-badges="" data-price="3358000"
  data-name="LW893CJW LW893CJW-F Chậu đặt trên bàn Chậu đặt trên bàn LW893CJW-F cao cấp, chính hãng | TOTO LW893CJW LW893CJW LW893CJW">
- <img src="https://drive.google.com/thumbnail?id=125f_QLe1SdZy6tRURhA7IeMAOApv_cQv&sz=w1600" alt="LW893CJW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=125f_QLe1SdZy6tRURhA7IeMAOApv_cQv&sz=w600" alt="LW893CJW" loading="lazy">
  <div class="bd"><div class="code">LW893CJW</div>
- <div class="nm">LW893CJW-F</div>
+ <div class="nm"></div>
  <div class="price ">3.358.000 ₫</div></div></a><a class="card" href="../san-pham/LW895JW.html"
  data-tech="" data-badges="" data-price="3299000"
  data-name="LW895JW LW895JW-F Chậu đặt trên bàn Chậu đặt trên bàn LW895JW-F cao cấp, chính hãng | TOTO LW895JW LW895JW LW895JW">
- <img src="https://drive.google.com/thumbnail?id=1RaaUnyZ2KmKR-WdadrJTJhpQBlSAX27M&sz=w1600" alt="LW895JW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RaaUnyZ2KmKR-WdadrJTJhpQBlSAX27M&sz=w600" alt="LW895JW" loading="lazy">
  <div class="bd"><div class="code">LW895JW</div>
- <div class="nm">LW895JW-F</div>
+ <div class="nm"></div>
  <div class="price ">3.299.000 ₫</div></div></a><a class="card" href="../san-pham/LW896JW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4536000"
  data-name="LW896JW LW896JW-F Chậu đặt trên bàn Chậu đặt trên bàn LW896JW-F cao cấp, chính hãng | TOTO LW896JW LW896JW LW896JW">
- <img src="https://drive.google.com/thumbnail?id=10g8e3QbjneeUBn7Bdt6iqSrD2oIjtvQm&sz=w1600" alt="LW896JW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10g8e3QbjneeUBn7Bdt6iqSrD2oIjtvQm&sz=w600" alt="LW896JW" loading="lazy">
  <div class="bd"><div class="code">LW896JW</div>
- <div class="nm">LW896JW-F</div>
+ <div class="nm"></div>
  <div class="price ">4.536.000 ₫</div></div></a><a class="card" href="../san-pham/PJS01WE-GW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS01WE#GW PJS01WE#GW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS01WE#GW cao cấp, chính hãng | TOTO PJS01WE#GW PJS01WE#GW PJS01WE#GW">
- <img src="https://drive.google.com/thumbnail?id=1X0x95tOW-yL6yqsRHn6SZiAE_X1TlSWB&sz=w1600" alt="PJS01WE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1X0x95tOW-yL6yqsRHn6SZiAE_X1TlSWB&sz=w600" alt="PJS01WE#GW" loading="lazy">
  <div class="bd"><div class="code">PJS01WE#GW</div>
- <div class="nm">PJS01WE#GW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS01WE-MW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS01WE#MW PJS01WE#MW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS01WE#MW cao cấp, chính hãng | TOTO PJS01WE#MW PJS01WE#MW PJS01WE#MW">
- <img src="https://drive.google.com/thumbnail?id=1Opfygv7VBXWOJ8aa0z1S4-KGi_wo9PRd&sz=w1600" alt="PJS01WE#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Opfygv7VBXWOJ8aa0z1S4-KGi_wo9PRd&sz=w600" alt="PJS01WE#MW" loading="lazy">
  <div class="bd"><div class="code">PJS01WE#MW</div>
- <div class="nm">PJS01WE#MW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS02WE-GW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS02WE#GW PJS02WE#GW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS02WE#GW cao cấp, chính hãng | TOTO PJS02WE#GW PJS02WE#GW PJS02WE#GW">
- <img src="https://drive.google.com/thumbnail?id=1eWKmV_MQXyszdJ8t7u8KGGOH3oed_UJS&sz=w1600" alt="PJS02WE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1eWKmV_MQXyszdJ8t7u8KGGOH3oed_UJS&sz=w600" alt="PJS02WE#GW" loading="lazy">
  <div class="bd"><div class="code">PJS02WE#GW</div>
- <div class="nm">PJS02WE#GW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS03WE-GW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS03WE#GW PJS03WE#GW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS03WE#GW cao cấp, chính hãng | TOTO PJS03WE#GW PJS03WE#GW PJS03WE#GW">
- <img src="https://drive.google.com/thumbnail?id=1eC_8MsgjP_6BuLBQV-xYPmmELTo4XTNx&sz=w1600" alt="PJS03WE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1eC_8MsgjP_6BuLBQV-xYPmmELTo4XTNx&sz=w600" alt="PJS03WE#GW" loading="lazy">
  <div class="bd"><div class="code">PJS03WE#GW</div>
- <div class="nm">PJS03WE#GW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS03WE-MW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS03WE#MW PJS03WE#MW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS03WE#MW cao cấp, chính hãng | TOTO PJS03WE#MW PJS03WE#MW PJS03WE#MW">
- <img src="https://drive.google.com/thumbnail?id=1Fx3yqPhN3jq34QrxjS4xlMKjMEGo3zL5&sz=w1600" alt="PJS03WE#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Fx3yqPhN3jq34QrxjS4xlMKjMEGo3zL5&sz=w600" alt="PJS03WE#MW" loading="lazy">
  <div class="bd"><div class="code">PJS03WE#MW</div>
- <div class="nm">PJS03WE#MW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS05WE-GW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS05WE#GW PJS05WE#GW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS05WE#GW cao cấp, chính hãng | TOTO PJS05WE#GW PJS05WE#GW PJS05WE#GW">
- <img src="https://drive.google.com/thumbnail?id=1_R5mDDTd0qU-3VcnKmHNIUy_xJ8DLHJp&sz=w1600" alt="PJS05WE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_R5mDDTd0qU-3VcnKmHNIUy_xJ8DLHJp&sz=w600" alt="PJS05WE#GW" loading="lazy">
  <div class="bd"><div class="code">PJS05WE#GW</div>
- <div class="nm">PJS05WE#GW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS05WE-MW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS05WE#MW PJS05WE#MW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS05WE#MW cao cấp, chính hãng | TOTO PJS05WE#MW PJS05WE#MW PJS05WE#MW">
- <img src="https://drive.google.com/thumbnail?id=1Cy-XcS0Vvah0xnw-lUsA0cAAb3ukx51P&sz=w1600" alt="PJS05WE#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Cy-XcS0Vvah0xnw-lUsA0cAAb3ukx51P&sz=w600" alt="PJS05WE#MW" loading="lazy">
  <div class="bd"><div class="code">PJS05WE#MW</div>
- <div class="nm">PJS05WE#MW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS06WE-GW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS06WE#GW PJS06WE#GW Chậu đặt trên bàn Chậu đá cẩm thạch nhân tạo đặt bàn PJS06WE#GW cao cấp, chính hãng | TOTO PJS06WE#GW PJS06WE#GW PJS06WE#GW">
- <img src="https://drive.google.com/thumbnail?id=110aGWH4O_cgrjZkUPXswgTA5t4Pv0bcs&sz=w1600" alt="PJS06WE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=110aGWH4O_cgrjZkUPXswgTA5t4Pv0bcs&sz=w600" alt="PJS06WE#GW" loading="lazy">
  <div class="bd"><div class="code">PJS06WE#GW</div>
- <div class="nm">PJS06WE#GW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS06WE-MW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS06WE#MW PJS06WE#MW Chậu đặt trên bàn Chậu đá cẩm thạch nhân tạo đặt bàn PJS06WE#MW cao cấp, chính hãng | TOTO PJS06WE#MW PJS06WE#MW PJS06WE#MW">
- <img src="https://drive.google.com/thumbnail?id=142CJt-uwduJzswJeHS1ZzT2hJeEDGDCe&sz=w1600" alt="PJS06WE#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=142CJt-uwduJzswJeHS1ZzT2hJeEDGDCe&sz=w600" alt="PJS06WE#MW" loading="lazy">
  <div class="bd"><div class="code">PJS06WE#MW</div>
- <div class="nm">PJS06WE#MW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS07WE-GW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS07WE#GW PJS07WE#GW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS07WE#GW cao cấp, chính hãng | TOTO PJS07WE#GW PJS07WE#GW PJS07WE#GW">
- <img src="https://drive.google.com/thumbnail?id=1ggTgRM5QHXBlLE1wd0xAmm3OozC3bgwx&sz=w1600" alt="PJS07WE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ggTgRM5QHXBlLE1wd0xAmm3OozC3bgwx&sz=w600" alt="PJS07WE#GW" loading="lazy">
  <div class="bd"><div class="code">PJS07WE#GW</div>
- <div class="nm">PJS07WE#GW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/PJS07WE-MW.html"
  data-tech="" data-badges="" data-price="24320000"
  data-name="PJS07WE#MW PJS07WE#MW Chậu đặt trên bàn Chậu đặt bàn đá cẩm thạch nhân tạo PJS07WE#MW cao cấp, chính hãng | TOTO PJS07WE#MW PJS07WE#MW PJS07WE#MW">
- <img src="https://drive.google.com/thumbnail?id=1u8BAMO4ddf4ijUTSXPy3EFPZpfZn67A-&sz=w1600" alt="PJS07WE#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1u8BAMO4ddf4ijUTSXPy3EFPZpfZn67A-&sz=w600" alt="PJS07WE#MW" loading="lazy">
  <div class="bd"><div class="code">PJS07WE#MW</div>
- <div class="nm">PJS07WE#MW</div>
+ <div class="nm"></div>
  <div class="price ">24.320.000 ₫</div></div></a><a class="card" href="../san-pham/SK322.html"
  data-tech="" data-badges="" data-price="15896000"
  data-name="SK322 SK322/SK322F#W Chậu đặt trên bàn Chậu dịch vụ SK322/SK322F#W cao cấp, chính hãng | TOTO SK322 SK322F#W SK322 SK322F#W SK322 SK322F#W">
- <img src="https://drive.google.com/thumbnail?id=1tOS1BHv0bNz3jTZJF77rxqSDCMGY_5Xx&sz=w1600" alt="SK322" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1tOS1BHv0bNz3jTZJF77rxqSDCMGY_5Xx&sz=w600" alt="SK322 — F#W" loading="lazy">
  <div class="bd"><div class="code">SK322</div>
- <div class="nm">SK322/SK322F#W</div>
+ <div class="nm">F#W</div>
  <div class="price ">15.896.000 ₫</div></div></a><a class="card" href="../san-pham/T26.html"
  data-tech="" data-badges="" data-price="1492000"
  data-name="T26 T26-13 Chậu đặt trên bàn Vòi chậu rửa T2613 lạnh (gắn tường) T26-13 cao cấp, chính hãng | TOTO T26 T2613 T26 T26 T2613 1 Thân vòi nước">
- <img src="https://drive.google.com/thumbnail?id=1S1LQcAwpdmT27B_il58fgTMnvZ7DVf9s&sz=w1600" alt="T26" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1S1LQcAwpdmT27B_il58fgTMnvZ7DVf9s&sz=w600" alt="T26" loading="lazy">
  <div class="bd"><div class="code">T26</div>
- <div class="nm">T26-13</div>
+ <div class="nm"></div>
  <div class="price ">1.492.000 ₫</div></div></a><a class="card" href="../san-pham/TLE20006A.html"
  data-tech="hydro electric power" data-badges="" data-price="20883000"
  data-name="TLE20006A TLE20006A Chậu đặt trên bàn Vòi chậu rửa TLE20006A cảm ứng (Loại gắn bàn) TLE20006A cao cấp, chính hãng | TOTO TLE20006A TLE20006A TLE20006A TLE20006A 1 Vòi cảm ứng 1 Khối chức năng 1 Bộ phụ kiện (gồm đai ốc, vít, đệm đỡ, chìa đóng mở) 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=1O82hlhzfR4OhoLxd9urYeTQaqlXdls_x&sz=w1600" alt="TLE20006A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1O82hlhzfR4OhoLxd9urYeTQaqlXdls_x&sz=w600" alt="TLE20006A" loading="lazy">
  <div class="bd"><div class="code">TLE20006A</div>
- <div class="nm">TLE20006A</div>
+ <div class="nm"></div>
  <div class="price ">20.883.000 ₫</div></div></a><a class="card" href="../san-pham/TLE22006A.html"
  data-tech="hydro electric power" data-badges="" data-price="16946000"
  data-name="TLE22006A TLE22006A Chậu đặt trên bàn Vòi chậu rửa TLE22006A cảm ứng (Loại gắn bàn) TLE22006A cao cấp, chính hãng | TOTO TLE22006A TLE22006A TLE22006A TLE22006A 1 Vòi cảm ứng 1 Khối chức năng 1 Bộ phụ kiện (gồm đai ốc, vít, đệm đỡ, chìa đóng mở) 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=135RjP2BrRELurQMy_vqeaCYT_Tgc9wH8&sz=w1600" alt="TLE22006A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=135RjP2BrRELurQMy_vqeaCYT_Tgc9wH8&sz=w600" alt="TLE22006A" loading="lazy">
  <div class="bd"><div class="code">TLE22006A</div>
- <div class="nm">TLE22006A</div>
+ <div class="nm"></div>
  <div class="price ">16.946.000 ₫</div></div></a><a class="card" href="../san-pham/TLE24006V.html"
  data-tech="dòng chảy nhẹ nhàng hydro electric power" data-badges="" data-price="11939000"
  data-name="TLE24006V TLE24006V Chậu đặt trên bàn Vòi chậu cảm ứng (Loại gắn bàn) TLE24006V cao cấp, chính hãng | TOTO TLE24006V TLE24006V TLE24006V 1 Vòi cảm ứng 1 Khối chức năng 1 Bộ phụ kiện lắp đặt (gồm đai ốc, vít, đệm đỡ,…) 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=1BM2U7IjKjc5V7jqrleaReLfNQBD7iEcb&sz=w1600" alt="TLE24006V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1BM2U7IjKjc5V7jqrleaReLfNQBD7iEcb&sz=w600" alt="TLE24006V" loading="lazy">
  <div class="bd"><div class="code">TLE24006V</div>
- <div class="nm">TLE24006V</div>
+ <div class="nm"></div>
  <div class="price ">11.939.000 ₫</div></div></a><a class="card" href="../san-pham/TLE24008V.html"
  data-tech="dòng chảy nhẹ nhàng hydro electric power" data-badges="" data-price="14315000"
  data-name="TLE24008V TLE24008V Chậu đặt trên bàn Vòi chậu cảm ứng (Loại gắn bàn) TLE24008V cao cấp, chính hãng | TOTO TLE24008V TLE24008V TLE24008V">
- <img src="https://drive.google.com/thumbnail?id=1X30t41U9lFBEM2YQ36McUQ2zqg2MA9n-&sz=w1600" alt="TLE24008V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1X30t41U9lFBEM2YQ36McUQ2zqg2MA9n-&sz=w600" alt="TLE24008V" loading="lazy">
  <div class="bd"><div class="code">TLE24008V</div>
- <div class="nm">TLE24008V</div>
+ <div class="nm"></div>
  <div class="price ">14.315.000 ₫</div></div></a><a class="card" href="../san-pham/TLG01309BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="10231000"
  data-name="TLG01309BB TLG01309BB Chậu đặt trên bàn Vòi chậu gật gù nóng lạnh TLG01309BB cao cấp, chính hãng | TOTO TLG01309BB TLG01309BB TLG01309BB 1 Thân chính vòi chậu 1 Bộ thoát thải 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=1EEw78te4nnHC8cpVv0WnU_mYrMEz6JkW&sz=w1600" alt="TLG01309BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EEw78te4nnHC8cpVv0WnU_mYrMEz6JkW&sz=w600" alt="TLG01309BB" loading="lazy">
  <div class="bd"><div class="code">TLG01309BB</div>
- <div class="nm">TLG01309BB</div>
+ <div class="nm"></div>
  <div class="price ">10.231.000 ₫</div></div></a><a class="card" href="../san-pham/TLG01310BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="11379000"
  data-name="TLG01310BB TLG01310BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG01310BB cao cấp, chính hãng | TOTO TLG01310BB TLG01310BB TLG01310BB">
- <img src="https://drive.google.com/thumbnail?id=1N3oKJgIrdVS45BNAZZA693GlhlVrZZ6A&sz=w1600" alt="TLG01310BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1N3oKJgIrdVS45BNAZZA693GlhlVrZZ6A&sz=w600" alt="TLG01310BB" loading="lazy">
  <div class="bd"><div class="code">TLG01310BB</div>
- <div class="nm">TLG01310BB</div>
+ <div class="nm"></div>
  <div class="price ">11.379.000 ₫</div></div></a><a class="card" href="../san-pham/TLG02201BB.html"
  data-tech="" data-badges="" data-price="10574000"
  data-name="TLG02201BB TLG02201BB Chậu đặt trên bàn Vòi chậu tay vặn nóng lạnh GR (3 lỗ) TLG02201BB cao cấp, chính hãng | TOTO TLG02201BB TLG02201BB TLG02201BB">
- <img src="https://drive.google.com/thumbnail?id=1_v7mf2PwcohZcWcaDaCobGkzffY600U_&sz=w1600" alt="TLG02201BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_v7mf2PwcohZcWcaDaCobGkzffY600U_&sz=w600" alt="TLG02201BB" loading="lazy">
  <div class="bd"><div class="code">TLG02201BB</div>
- <div class="nm">TLG02201BB</div>
+ <div class="nm"></div>
  <div class="price ">10.574.000 ₫</div></div></a><a class="card" href="../san-pham/TLG02309BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="9101000"
  data-name="TLG02309BB TLG02309BB Chậu đặt trên bàn Vòi chậu gật gù nóng lạnh TLG02309BB cao cấp, chính hãng | TOTO TLG02309BB TLG02309BB TLG02309BB">
- <img src="https://drive.google.com/thumbnail?id=1LsgolLGs34Z9dPnWGqo0nBI8i8PplvYn&sz=w1600" alt="TLG02309BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LsgolLGs34Z9dPnWGqo0nBI8i8PplvYn&sz=w600" alt="TLG02309BB" loading="lazy">
  <div class="bd"><div class="code">TLG02309BB</div>
- <div class="nm">TLG02309BB</div>
+ <div class="nm"></div>
  <div class="price ">9.101.000 ₫</div></div></a><a class="card" href="../san-pham/TLG02310BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="10103000"
  data-name="TLG02310BB TLG02310BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG02310BB cao cấp, chính hãng | TOTO TLG02310BB TLG02310BB TLG02310BB">
- <img src="https://drive.google.com/thumbnail?id=14AcT7SQY4RtcnO02n59keq1CFVzaJAa0&sz=w1600" alt="TLG02310BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14AcT7SQY4RtcnO02n59keq1CFVzaJAa0&sz=w600" alt="TLG02310BB" loading="lazy">
  <div class="bd"><div class="code">TLG02310BB</div>
- <div class="nm">TLG02310BB</div>
+ <div class="nm"></div>
  <div class="price ">10.103.000 ₫</div></div></a><a class="card" href="../san-pham/TLG02311BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="10339000"
  data-name="TLG02311BB TLG02311BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG02311BB cao cấp, chính hãng | TOTO TLG02311BB TLG02311BB TLG02311BB">
- <img src="https://drive.google.com/thumbnail?id=1cD5PSM6GZKje-GSOah3ttv4MeOFmr0E7&sz=w1600" alt="TLG02311BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cD5PSM6GZKje-GSOah3ttv4MeOFmr0E7&sz=w600" alt="TLG02311BB" loading="lazy">
  <div class="bd"><div class="code">TLG02311BB</div>
- <div class="nm">TLG02311BB</div>
+ <div class="nm"></div>
  <div class="price ">10.339.000 ₫</div></div></a><a class="card" href="../san-pham/TLG03308BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="9818000"
  data-name="TLG03308BB TLG03308BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG03308BB cao cấp, chính hãng | TOTO TLG03308BB TLG03308BB TLG03308BB">
- <img src="https://drive.google.com/thumbnail?id=169jbwTIQG0VpT4JnnPoCyKF9AN92b8fV&sz=w1600" alt="TLG03308BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=169jbwTIQG0VpT4JnnPoCyKF9AN92b8fV&sz=w600" alt="TLG03308BB" loading="lazy">
  <div class="bd"><div class="code">TLG03308BB</div>
- <div class="nm">TLG03308BB</div>
+ <div class="nm"></div>
  <div class="price ">9.818.000 ₫</div></div></a><a class="card" href="../san-pham/TLG04309BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="8090000"
  data-name="TLG04309BB TLG04309BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG04309BB cao cấp, chính hãng | TOTO TLG04309BB TLG04309BB TLG04309BB">
- <img src="https://drive.google.com/thumbnail?id=1Y8i6WqDHzfYwLr5Aim8SsVL7fBVRRFgQ&sz=w1600" alt="TLG04309BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Y8i6WqDHzfYwLr5Aim8SsVL7fBVRRFgQ&sz=w600" alt="TLG04309BB" loading="lazy">
  <div class="bd"><div class="code">TLG04309BB</div>
- <div class="nm">TLG04309BB</div>
+ <div class="nm"></div>
  <div class="price ">8.090.000 ₫</div></div></a><a class="card" href="../san-pham/TLG04310BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="8277000"
  data-name="TLG04310BB TLG04310BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG04310BB cao cấp, chính hãng | TOTO TLG04310BB TLG04310BB TLG04310BB">
- <img src="https://drive.google.com/thumbnail?id=1EFUE_NFb-9ZXuuto82vFDBLdtrujClsB&sz=w1600" alt="TLG04310BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EFUE_NFb-9ZXuuto82vFDBLdtrujClsB&sz=w600" alt="TLG04310BB" loading="lazy">
  <div class="bd"><div class="code">TLG04310BB</div>
- <div class="nm">TLG04310BB</div>
+ <div class="nm"></div>
  <div class="price ">8.277.000 ₫</div></div></a><a class="card" href="../san-pham/TLG07307BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="17653000"
  data-name="TLG07307BB TLG07307BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG07307BB cao cấp, chính hãng | TOTO TLG07307BB TLG07307BB TLG07307BB">
- <img src="https://drive.google.com/thumbnail?id=1p82WwJdzSZuA5l15604wmRZFAm3QnYka&sz=w1600" alt="TLG07307BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1p82WwJdzSZuA5l15604wmRZFAm3QnYka&sz=w600" alt="TLG07307BB" loading="lazy">
  <div class="bd"><div class="code">TLG07307BB</div>
- <div class="nm">TLG07307BB</div>
+ <div class="nm"></div>
  <div class="price ">17.653.000 ₫</div></div></a><a class="card" href="../san-pham/TLG07308BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="18056000"
  data-name="TLG07308BB TLG07308BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG07308BB cao cấp, chính hãng | TOTO TLG07308BB TLG07308BB TLG07308BB">
- <img src="https://drive.google.com/thumbnail?id=1H1JLRFjRP2Daa_n4QozrvIqoprqZOP7C&sz=w1600" alt="TLG07308BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1H1JLRFjRP2Daa_n4QozrvIqoprqZOP7C&sz=w600" alt="TLG07308BB" loading="lazy">
  <div class="bd"><div class="code">TLG07308BB</div>
- <div class="nm">TLG07308BB</div>
+ <div class="nm"></div>
  <div class="price ">18.056.000 ₫</div></div></a><a class="card" href="../san-pham/TLG08307BA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="17653000"
  data-name="TLG08307BA TLG08307BA Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG08307BA cao cấp, chính hãng | TOTO TLG08307BA TLG08307BA TLG08307BA">
- <img src="https://drive.google.com/thumbnail?id=1Qlzn7pB3qtJGD32VcWlmzaX9Bb24Rv4A&sz=w1600" alt="TLG08307BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Qlzn7pB3qtJGD32VcWlmzaX9Bb24Rv4A&sz=w600" alt="TLG08307BA" loading="lazy">
  <div class="bd"><div class="code">TLG08307BA</div>
- <div class="nm">TLG08307BA</div>
+ <div class="nm"></div>
  <div class="price ">17.653.000 ₫</div></div></a><a class="card" href="../san-pham/TLG08308BA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="18056000"
  data-name="TLG08308BA TLG08308BA Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG08308BA cao cấp, chính hãng | TOTO TLG08308BA TLG08308BA TLG08308BA">
- <img src="https://drive.google.com/thumbnail?id=1BWCqfJ_ABVOn3c6C6Yfo2sjWb6xPlQqf&sz=w1600" alt="TLG08308BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1BWCqfJ_ABVOn3c6C6Yfo2sjWb6xPlQqf&sz=w600" alt="TLG08308BA" loading="lazy">
  <div class="bd"><div class="code">TLG08308BA</div>
- <div class="nm">TLG08308BA</div>
+ <div class="nm"></div>
  <div class="price ">18.056.000 ₫</div></div></a><a class="card" href="../san-pham/TLG09307BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="12744000"
  data-name="TLG09307BB TLG09307BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG09307BB cao cấp, chính hãng | TOTO TLG09307BB TLG09307BB TLG09307BB">
- <img src="https://drive.google.com/thumbnail?id=1KEeJtVS-H073Zvb52cfuwJBCIc-auNyu&sz=w1600" alt="TLG09307BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1KEeJtVS-H073Zvb52cfuwJBCIc-auNyu&sz=w600" alt="TLG09307BB" loading="lazy">
  <div class="bd"><div class="code">TLG09307BB</div>
- <div class="nm">TLG09307BB</div>
+ <div class="nm"></div>
  <div class="price ">12.744.000 ₫</div></div></a><a class="card" href="../san-pham/TLG09308BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="13029000"
  data-name="TLG09308BB TLG09308BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG09308BB cao cấp, chính hãng | TOTO TLG09308BB TLG09308BB TLG09308BB">
- <img src="https://drive.google.com/thumbnail?id=1KrIPoNW21RrPKmQWDFh9m0kJGUXdlt0z&sz=w1600" alt="TLG09308BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1KrIPoNW21RrPKmQWDFh9m0kJGUXdlt0z&sz=w600" alt="TLG09308BB" loading="lazy">
  <div class="bd"><div class="code">TLG09308BB</div>
- <div class="nm">TLG09308BB</div>
+ <div class="nm"></div>
  <div class="price ">13.029.000 ₫</div></div></a><a class="card" href="../san-pham/TLG10307BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="12449000"
  data-name="TLG10307BB TLG10307BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG10307BB cao cấp, chính hãng | TOTO TLG10307BB TLG10307BB TLG10307BB">
- <img src="https://drive.google.com/thumbnail?id=1fESkuE2Xpg3hms_18gDfh71rIMh-EYs6&sz=w1600" alt="TLG10307BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fESkuE2Xpg3hms_18gDfh71rIMh-EYs6&sz=w600" alt="TLG10307BB" loading="lazy">
  <div class="bd"><div class="code">TLG10307BB</div>
- <div class="nm">TLG10307BB</div>
+ <div class="nm"></div>
  <div class="price ">12.449.000 ₫</div></div></a><a class="card" href="../san-pham/TLG10308BB.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="12744000"
  data-name="TLG10308BB TLG10308BB Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG10308BB cao cấp, chính hãng | TOTO TLG10308BB TLG10308BB TLG10308BB">
- <img src="https://drive.google.com/thumbnail?id=19aMVcFNapg3tiFBZWFMcvxEJ6lZPsfd6&sz=w1600" alt="TLG10308BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19aMVcFNapg3tiFBZWFMcvxEJ6lZPsfd6&sz=w600" alt="TLG10308BB" loading="lazy">
  <div class="bd"><div class="code">TLG10308BB</div>
- <div class="nm">TLG10308BB</div>
+ <div class="nm"></div>
  <div class="price ">12.744.000 ₫</div></div></a><a class="card" href="../san-pham/TLG11201B.html"
  data-tech="" data-badges="" data-price="12557000"
  data-name="TLG11201B TLG11201B Chậu đặt trên bàn Vòi chậu tay vặn nóng lạnh GF (3 lỗ) TLG11201B cao cấp, chính hãng | TOTO TLG11201B TLG11201B TLG11201B 1 Thân vòi 2 Ống cấp nước 1 Bộ thoát thải 2 Thân van 2 Tay gạt 1 Phụ kiện tháo lắp vòi 1 Hướng dẫn lắp đặt 1 Hướng dẫn sử dụng">
- <img src="https://drive.google.com/thumbnail?id=12AQZT4kCK30_fJbe0AQ4PdYAITMrxMbT&sz=w1600" alt="TLG11201B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=12AQZT4kCK30_fJbe0AQ4PdYAITMrxMbT&sz=w600" alt="TLG11201B" loading="lazy">
  <div class="bd"><div class="code">TLG11201B</div>
- <div class="nm">TLG11201B</div>
+ <div class="nm"></div>
  <div class="price ">12.557.000 ₫</div></div></a><a class="card" href="../san-pham/TLG11307BA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="10093000"
  data-name="TLG11307BA TLG11307BA Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLG11307BA cao cấp, chính hãng | TOTO TLG11307BA TLG11307BA TLG11307BA">
- <img src="https://drive.google.com/thumbnail?id=1iqC4D-eFCeyi2om8AVCO7ScYYl2AXfrw&sz=w1600" alt="TLG11307BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1iqC4D-eFCeyi2om8AVCO7ScYYl2AXfrw&sz=w600" alt="TLG11307BA" loading="lazy">
  <div class="bd"><div class="code">TLG11307BA</div>
- <div class="nm">TLG11307BA</div>
+ <div class="nm"></div>
  <div class="price ">10.093.000 ₫</div></div></a><a class="card" href="../san-pham/TLG11308BA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="10329000"
  data-name="TLG11308BA TLG11308BA Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLG11308BA cao cấp, chính hãng | TOTO TLG11308BA TLG11308BA TLG11308BA">
- <img src="https://drive.google.com/thumbnail?id=18VYdWa-ARcE-hSDGmaUF8dqf2iW9Qeq_&sz=w1600" alt="TLG11308BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18VYdWa-ARcE-hSDGmaUF8dqf2iW9Qeq_&sz=w600" alt="TLG11308BA" loading="lazy">
  <div class="bd"><div class="code">TLG11308BA</div>
- <div class="nm">TLG11308BA</div>
+ <div class="nm"></div>
  <div class="price ">10.329.000 ₫</div></div></a><a class="card" href="../san-pham/TLG13307A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="11300000"
  data-name="TLG13307A TLG13307A/TLN103G0A Chậu đặt trên bàn Vòi chậu nóng lạnh gắn tường GT (Dáng vòi ngắn) TLG13307A/TLN103G0A cao cấp, chính hãng | TOTO TLG13307A TLN103G0A TLG13307A TLN103G0A TLG13307A TLN103G0A">
- <img src="https://drive.google.com/thumbnail?id=1L1gc_yh5vYSykZV6kcRDHY3GYrKprSAM&sz=w1600" alt="TLG13307A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1L1gc_yh5vYSykZV6kcRDHY3GYrKprSAM&sz=w600" alt="TLG13307A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG13307A</div>
- <div class="nm">TLG13307A/TLN103G0A</div>
+ <div class="nm"></div>
  <div class="price ">11.300.000 ₫</div></div></a><a class="card" href="../san-pham/TLG13308A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="11550000"
  data-name="TLG13308A TLG13308A/TLN103G0A Chậu đặt trên bàn Vòi chậu nóng lạnh gắn tường GT (Dáng vòi dài) TLG13308A/TLN103G0A cao cấp, chính hãng | TOTO TLG13308A TLN103G0A TLG13308A TLN103G0A TLG13308A TLN103G0A">
- <img src="https://drive.google.com/thumbnail?id=14zGzHU9FJVWwLJ3TTZXqtPEe8V1aJ4K5&sz=w1600" alt="TLG13308A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14zGzHU9FJVWwLJ3TTZXqtPEe8V1aJ4K5&sz=w600" alt="TLG13308A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG13308A</div>
- <div class="nm">TLG13308A/TLN103G0A</div>
+ <div class="nm"></div>
  <div class="price ">11.550.000 ₫</div></div></a><a class="card" href="../san-pham/TLG152A0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="35061000"
  data-name="TLG152A0A TLG152A0A Chậu đặt trên bàn Vòi chậu TLG152A0A cao cấp, chính hãng | TOTO TLG152A0A TLG152A0A TLG152A0A">
- <img src="https://drive.google.com/thumbnail?id=1jWf8Mt0Ia6NXodfDAAM9yxGqHhtwO3yk&sz=w1600" alt="TLG152A0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1jWf8Mt0Ia6NXodfDAAM9yxGqHhtwO3yk&sz=w600" alt="TLG152A0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG152A0A</div>
- <div class="nm">TLG152A0A</div>
+ <div class="nm"></div>
  <div class="price ">35.061.000 ₫</div></div></a><a class="card" href="../san-pham/TLG153A0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="14708000"
  data-name="TLG153A0A TLG153A0A Chậu đặt trên bàn Vòi chậu TLG153A0A cao cấp, chính hãng | TOTO TLG153A0A TLG153A0A TLG153A0A">
- <img src="https://drive.google.com/thumbnail?id=1bGDi6EEwskHA9HTWP0GFIOYKTNTRphNt&sz=w1600" alt="TLG153A0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bGDi6EEwskHA9HTWP0GFIOYKTNTRphNt&sz=w600" alt="TLG153A0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG153A0A</div>
- <div class="nm">TLG153A0A</div>
+ <div class="nm"></div>
  <div class="price ">14.708.000 ₫</div></div></a><a class="card" href="../san-pham/TLG153C0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="16337000"
  data-name="TLG153C0A TLG153C0A Chậu đặt trên bàn Vòi chậu TLG153C0A cao cấp, chính hãng | TOTO TLG153C0A TLG153C0A TLG153C0A">
- <img src="https://drive.google.com/thumbnail?id=10C04Cl8mDzpffy6kU5HTt_Z6gubqI5pR&sz=w1600" alt="TLG153C0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10C04Cl8mDzpffy6kU5HTt_Z6gubqI5pR&sz=w600" alt="TLG153C0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG153C0A</div>
- <div class="nm">TLG153C0A</div>
+ <div class="nm"></div>
  <div class="price ">16.337.000 ₫</div></div></a><a class="card" href="../san-pham/TLG153E0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="18380000"
  data-name="TLG153E0A TLG153E0A Chậu đặt trên bàn Vòi chậu TLG153E0A cao cấp, chính hãng | TOTO TLG153E0A TLG153E0A TLG153E0A">
- <img src="https://drive.google.com/thumbnail?id=17aNO09SwcE8shDCP2D3-eUBGQ488B-Gw&sz=w1600" alt="TLG153E0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17aNO09SwcE8shDCP2D3-eUBGQ488B-Gw&sz=w600" alt="TLG153E0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG153E0A</div>
- <div class="nm">TLG153E0A</div>
+ <div class="nm"></div>
  <div class="price ">18.380.000 ₫</div></div></a><a class="card" href="../san-pham/TLG153G0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="28246000"
  data-name="TLG153G0A TLG153G0A/TLN123G0A Chậu đặt trên bàn Vòi chậu TLG153G0A/TLN123G0A cao cấp, chính hãng | TOTO TLG153G0A TLN123G0A TLG153G0A TLN123G0A TLG153G0A TLN123G0A">
- <img src="https://drive.google.com/thumbnail?id=1b5_-k9TglgdRHg-0yIcwvZHvi3y50WTj&sz=w1600" alt="TLG153G0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1b5_-k9TglgdRHg-0yIcwvZHvi3y50WTj&sz=w600" alt="TLG153G0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG153G0A</div>
- <div class="nm">TLG153G0A/TLN123G0A</div>
+ <div class="nm"></div>
  <div class="price ">28.246.000 ₫</div></div></a><a class="card" href="../san-pham/TLG153H0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="28885000"
  data-name="TLG153H0A TLG153H0A/TLN123G0A Chậu đặt trên bàn Vòi chậu TLG153H0A/TLN123G0A cao cấp, chính hãng | TOTO TLG153H0A TLN123G0A TLG153H0A TLN123G0A TLG153H0A TLN123G0A">
- <img src="https://drive.google.com/thumbnail?id=1VeNpVvckJrD8DrIcZAOyRhGXhn3cFKlj&sz=w1600" alt="TLG153H0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VeNpVvckJrD8DrIcZAOyRhGXhn3cFKlj&sz=w600" alt="TLG153H0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG153H0A</div>
- <div class="nm">TLG153H0A/TLN123G0A</div>
+ <div class="nm"></div>
  <div class="price ">28.885.000 ₫</div></div></a><a class="card" href="../san-pham/TLG162A0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="35061000"
  data-name="TLG162A0A TLG162A0A Chậu đặt trên bàn Vòi chậu TLG162A0A cao cấp, chính hãng | TOTO TLG162A0A TLG162A0A TLG162A0A">
- <img src="https://drive.google.com/thumbnail?id=1xmpb7C3r44mg84vmXpqsaTcXKCtTWek2&sz=w1600" alt="TLG162A0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xmpb7C3r44mg84vmXpqsaTcXKCtTWek2&sz=w600" alt="TLG162A0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG162A0A</div>
- <div class="nm">TLG162A0A</div>
+ <div class="nm"></div>
  <div class="price ">35.061.000 ₫</div></div></a><a class="card" href="../san-pham/TLG163A0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="14708000"
  data-name="TLG163A0A TLG163A0A Chậu đặt trên bàn Vòi chậu TLG163A0A cao cấp, chính hãng | TOTO TLG163A0A TLG163A0A TLG163A0A">
- <img src="https://drive.google.com/thumbnail?id=1AFYouTruWZmHaF-vuCnhUijJGuTuDeFx&sz=w1600" alt="TLG163A0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1AFYouTruWZmHaF-vuCnhUijJGuTuDeFx&sz=w600" alt="TLG163A0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG163A0A</div>
- <div class="nm">TLG163A0A</div>
+ <div class="nm"></div>
  <div class="price ">14.708.000 ₫</div></div></a><a class="card" href="../san-pham/TLG163C0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="16337000"
  data-name="TLG163C0A TLG163C0A Chậu đặt trên bàn Vòi chậu TLG163C0A cao cấp, chính hãng | TOTO TLG163C0A TLG163C0A TLG163C0A">
- <img src="https://drive.google.com/thumbnail?id=1uQKnwDe9d0WZhDHL58-YYnwUq5oCY_W5&sz=w1600" alt="TLG163C0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1uQKnwDe9d0WZhDHL58-YYnwUq5oCY_W5&sz=w600" alt="TLG163C0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG163C0A</div>
- <div class="nm">TLG163C0A</div>
+ <div class="nm"></div>
  <div class="price ">16.337.000 ₫</div></div></a><a class="card" href="../san-pham/TLG163E0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="18380000"
  data-name="TLG163E0A TLG163E0A Chậu đặt trên bàn Vòi chậu TLG163E0A cao cấp, chính hãng | TOTO TLG163E0A TLG163E0A TLG163E0A">
- <img src="https://drive.google.com/thumbnail?id=1egxeIhGB7EsXVH0R-jgy6NtHKMk8RseD&sz=w1600" alt="TLG163E0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1egxeIhGB7EsXVH0R-jgy6NtHKMk8RseD&sz=w600" alt="TLG163E0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG163E0A</div>
- <div class="nm">TLG163E0A</div>
+ <div class="nm"></div>
  <div class="price ">18.380.000 ₫</div></div></a><a class="card" href="../san-pham/TLG163G0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="28246000"
  data-name="TLG163G0A TLG163G0A/TLN123G0A Chậu đặt trên bàn Vòi chậu TLG163G0A/TLN123G0A cao cấp, chính hãng | TOTO TLG163G0A TLN123G0A TLG163G0A TLN123G0A TLG163G0A TLN123G0A">
- <img src="https://drive.google.com/thumbnail?id=18qV35KazhIeI4bbLL19lVpfoQcE33JSq&sz=w1600" alt="TLG163G0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=18qV35KazhIeI4bbLL19lVpfoQcE33JSq&sz=w600" alt="TLG163G0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG163G0A</div>
- <div class="nm">TLG163G0A/TLN123G0A</div>
+ <div class="nm"></div>
  <div class="price ">28.246.000 ₫</div></div></a><a class="card" href="../san-pham/TLG163H0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="28246000"
  data-name="TLG163H0A TLG163H0A/TLN123G0A Chậu đặt trên bàn Vòi chậu TLG163H0A/TLN123G0A cao cấp, chính hãng | TOTO TLG163H0A TLN123G0A TLG163H0A TLN123G0A TLG163H0A TLN123G0A">
- <img src="https://drive.google.com/thumbnail?id=1unlnvzPQ5ADT_rplsbXbrsak0ZEKR3Z6&sz=w1600" alt="TLG163H0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1unlnvzPQ5ADT_rplsbXbrsak0ZEKR3Z6&sz=w600" alt="TLG163H0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLG163H0A</div>
- <div class="nm">TLG163H0A/TLN123G0A</div>
+ <div class="nm"></div>
  <div class="price ">28.246.000 ₫</div></div></a><a class="card" href="../san-pham/TLP01701J-BN.html"
  data-tech="kiểm soát nhiệt độ nhanh chóng dòng chảy nhẹ nhàng" data-badges="" data-price="75050000"
  data-name="TLP01701J#BN TLP01701J#BN/TLP01702S Chậu đặt trên bàn Vòi chậu tự động TLP01701J#BN/TLP01702S cao cấp, chính hãng | TOTO TLP01701J#BN TLP01702S TLP01701J#BN TLP01702S TLP01701J#BN TLP01702S">
- <img src="https://drive.google.com/thumbnail?id=14gHC-HfzyoYBtIwc1W3aBj4aOnPDYai0&sz=w1600" alt="TLP01701J#BN" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14gHC-HfzyoYBtIwc1W3aBj4aOnPDYai0&sz=w600" alt="TLP01701J#BN" loading="lazy">
  <div class="bd"><div class="code">TLP01701J#BN</div>
- <div class="nm">TLP01701J#BN/TLP01702S</div>
+ <div class="nm"></div>
  <div class="price ">75.050.000 ₫</div></div></a><a class="card" href="../san-pham/TLP02201BA.html"
  data-tech="" data-badges="" data-price="48934000"
  data-name="TLP02201BA TLP02201BA Chậu đặt trên bàn Vòi chậu tay vặn nóng lạnh ZL (3 lỗ) TLP02201BA cao cấp, chính hãng | TOTO TLP02201BA TLP02201BA TLP02201BA">
- <img src="https://drive.google.com/thumbnail?id=1rmnbvrEgDY1tfkDb3TbynbNlfDe4CPuz&sz=w1600" alt="TLP02201BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1rmnbvrEgDY1tfkDb3TbynbNlfDe4CPuz&sz=w600" alt="TLP02201BA" loading="lazy">
  <div class="bd"><div class="code">TLP02201BA</div>
- <div class="nm">TLP02201BA</div>
+ <div class="nm"></div>
  <div class="price ">48.934.000 ₫</div></div></a><a class="card" href="../san-pham/TLP02301B.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="39538000"
  data-name="TLP02301B TLP02301B Chậu đặt trên bàn Vòi chậu rửa mặt TOTO chính hãng TLP02301B gật gù TLP02301B cao cấp, chính hãng | TOTO TLP02301B TLP02301B TLP02301B TLP02301B 1 Vòi nước 1 Thân vòi nước 1 Thanh kéo 1 Bộ thoát thải 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=1VZos564q-7owIvMovc500Mg-O053LyAY&sz=w1600" alt="TLP02301B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VZos564q-7owIvMovc500Mg-O053LyAY&sz=w600" alt="TLP02301B" loading="lazy">
  <div class="bd"><div class="code">TLP02301B</div>
- <div class="nm">TLP02301B</div>
+ <div class="nm"></div>
  <div class="price ">39.538.000 ₫</div></div></a><a class="card" href="../san-pham/TLP02307B.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="46921000"
  data-name="TLP02307B TLP02307B Chậu đặt trên bàn Vòi chậu rửa mặt TLP02307B gật gù nóng lạnh ZL TLP02307B cao cấp, chính hãng | TOTO TLP02307B TLP02307B TLP02307B TLP02307B 1 Vòi nước 1 Thân vòi nước 1 Thanh kéo 1 Bộ thoát thải 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=1TSnydfdxDhWjmIajGy3UG7aY18sNzzyC&sz=w1600" alt="TLP02307B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1TSnydfdxDhWjmIajGy3UG7aY18sNzzyC&sz=w600" alt="TLP02307B" loading="lazy">
  <div class="bd"><div class="code">TLP02307B</div>
- <div class="nm">TLP02307B</div>
+ <div class="nm"></div>
  <div class="price ">46.921.000 ₫</div></div></a><a class="card" href="../san-pham/TLP02310BA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="60303000"
  data-name="TLP02310BA TLP02310BA Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLP02310BA cao cấp, chính hãng | TOTO TLP02310BA TLP02310BA TLP02310BA Linh kiện âm tường gồm 2 tấm chống nước Linh kiện bên ngoài gồm 1 vòi nước, 1 tay cầm, 1 đầu nối, 1 bộ nhấn xả Phụ tùng gồm 3 vít cố định, 2 vít nối, 2 đệm vênh 2 Cờ lê lục giác 1 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt">
- <img src="https://drive.google.com/thumbnail?id=1frBp63OYFtLa2cb3DiEDZF85-0k8tdo_&sz=w1600" alt="TLP02310BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1frBp63OYFtLa2cb3DiEDZF85-0k8tdo_&sz=w600" alt="TLP02310BA" loading="lazy">
  <div class="bd"><div class="code">TLP02310BA</div>
- <div class="nm">TLP02310BA</div>
+ <div class="nm"></div>
  <div class="price ">60.303.000 ₫</div></div></a><a class="card" href="../san-pham/TLS01310B.html"
  data-tech="" data-badges="" data-price="7570000"
  data-name="TLS01310B TLS01310B Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLS01310B cao cấp, chính hãng | TOTO TLS01310B TLS01310B TLS01310B">
- <img src="https://drive.google.com/thumbnail?id=1wUF3ArwqTC7f9lGb6ztj4_futksM2bgf&sz=w1600" alt="TLS01310B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1wUF3ArwqTC7f9lGb6ztj4_futksM2bgf&sz=w600" alt="TLS01310B" loading="lazy">
  <div class="bd"><div class="code">TLS01310B</div>
- <div class="nm">TLS01310B</div>
+ <div class="nm"></div>
  <div class="price ">7.570.000 ₫</div></div></a><a class="card" href="../san-pham/TLS02307B.html"
  data-tech="" data-badges="" data-price="7315000"
  data-name="TLS02307B TLS02307B Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLS02307B cao cấp, chính hãng | TOTO TLS02307B TLS02307B TLS02307B">
- <img src="https://drive.google.com/thumbnail?id=1EqOzGsk4LEUkcNRUhoszewAOTE8DzfuN&sz=w1600" alt="TLS02307B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EqOzGsk4LEUkcNRUhoszewAOTE8DzfuN&sz=w600" alt="TLS02307B" loading="lazy">
  <div class="bd"><div class="code">TLS02307B</div>
- <div class="nm">TLS02307B</div>
+ <div class="nm"></div>
  <div class="price ">7.315.000 ₫</div></div></a><a class="card" href="../san-pham/TLS02308B.html"
  data-tech="" data-badges="" data-price="7570000"
  data-name="TLS02308B TLS02308B Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLS02308B cao cấp, chính hãng | TOTO TLS02308B TLS02308B TLS02308B">
- <img src="https://drive.google.com/thumbnail?id=11UNI2cK_rzXWTYMWTifi4SxYHAnipQ6w&sz=w1600" alt="TLS02308B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=11UNI2cK_rzXWTYMWTifi4SxYHAnipQ6w&sz=w600" alt="TLS02308B" loading="lazy">
  <div class="bd"><div class="code">TLS02308B</div>
- <div class="nm">TLS02308B</div>
+ <div class="nm"></div>
  <div class="price ">7.570.000 ₫</div></div></a><a class="card" href="../san-pham/TLS04308B.html"
  data-tech="" data-badges="" data-price="7157000"
  data-name="TLS04308B TLS04308B Chậu đặt trên bàn Vòi chậu gắn tường (Vòi ngắn) TLS04308B cao cấp, chính hãng | TOTO TLS04308B TLS04308B TLS04308B">
- <img src="https://drive.google.com/thumbnail?id=1TWMt4DGba6fbHAzyEuYOgkLuXVZQRycw&sz=w1600" alt="TLS04308B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1TWMt4DGba6fbHAzyEuYOgkLuXVZQRycw&sz=w600" alt="TLS04308B" loading="lazy">
  <div class="bd"><div class="code">TLS04308B</div>
- <div class="nm">TLS04308B</div>
+ <div class="nm"></div>
  <div class="price ">7.157.000 ₫</div></div></a><a class="card" href="../san-pham/TLS04309B.html"
  data-tech="" data-badges="" data-price="7315000"
  data-name="TLS04309B TLS04309B Chậu đặt trên bàn Vòi chậu gắn tường (Vòi dài) TLS04309B cao cấp, chính hãng | TOTO TLS04309B TLS04309B TLS04309B">
- <img src="https://drive.google.com/thumbnail?id=1zbLgi8qjyS2MynM9sGCCYkpjZFD03zAH&sz=w1600" alt="TLS04309B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1zbLgi8qjyS2MynM9sGCCYkpjZFD03zAH&sz=w600" alt="TLS04309B" loading="lazy">
  <div class="bd"><div class="code">TLS04309B</div>
- <div class="nm">TLS04309B</div>
+ <div class="nm"></div>
  <div class="price ">7.315.000 ₫</div></div></a><a class="card" href="../san-pham/TLS073J0V.html"
  data-tech="" data-badges="New" data-price="4400000"
  data-name="TLS073J0V TLS073J0V Chậu đặt trên bàn Vòi chậu dây rút TLS073J0V cao cấp, chính hãng | TOTO TLS073J0V TLS073J0V TLS073J0V">
- <img src="https://drive.google.com/thumbnail?id=1yO8C-6le_ODgXWp6Fkf91E_S_EymvRgL&sz=w1600" alt="TLS073J0V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1yO8C-6le_ODgXWp6Fkf91E_S_EymvRgL&sz=w600" alt="TLS073J0V" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLS073J0V</div>
- <div class="nm">TLS073J0V</div>
+ <div class="nm"></div>
  <div class="price ">4.400.000 ₫</div></div></a><a class="card" href="../san-pham/TLS083J0V.html"
  data-tech="" data-badges="New" data-price="4050000"
  data-name="TLS083J0V TLS083J0V Chậu đặt trên bàn Vòi chậu dây rút TLS083J0V cao cấp, chính hãng | TOTO TLS083J0V TLS083J0V TLS083J0V">
- <img src="https://drive.google.com/thumbnail?id=1GxzTmJmTlC0cHW1ep0GTHOklz_wm6pGY&sz=w1600" alt="TLS083J0V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1GxzTmJmTlC0cHW1ep0GTHOklz_wm6pGY&sz=w600" alt="TLS083J0V" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLS083J0V</div>
- <div class="nm">TLS083J0V</div>
+ <div class="nm"></div>
  <div class="price ">4.050.000 ₫</div></div></a><a class="card" href="../san-pham/TLS093B0V.html"
  data-tech="" data-badges="New" data-price="3050000"
  data-name="TLS093B0V TLS093B0V Chậu đặt trên bàn Vòi chậu dây rút TLS093B0V cao cấp, chính hãng | TOTO TLS093B0V TLS093B0V TLS093B0V">
- <img src="https://drive.google.com/thumbnail?id=11Cyodys2-0FFT0FS5lLFyy6egaBDeEab&sz=w1600" alt="TLS093B0V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=11Cyodys2-0FFT0FS5lLFyy6egaBDeEab&sz=w600" alt="TLS093B0V" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TLS093B0V</div>
- <div class="nm">TLS093B0V</div>
+ <div class="nm"></div>
  <div class="price ">3.050.000 ₫</div></div></a><a class="card" href="../san-pham/TLS103A0V.html"
  data-tech="" data-badges="New Sale" data-price="2300000"
  data-name="TLS103A0V TLS103A0V Chậu đặt trên bàn Vòi chậu NEW STANDARD TLS103A0V cao cấp, chính hãng | TOTO TLS103A0V TLS103A0V TLS103A0V">
- <img src="https://drive.google.com/thumbnail?id=1A1pKd-lnEHyt1bYy47BxK-8elrWATi93&sz=w1600" alt="TLS103A0V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1A1pKd-lnEHyt1bYy47BxK-8elrWATi93&sz=w600" alt="TLS103A0V" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TLS103A0V</div>
- <div class="nm">TLS103A0V</div>
+ <div class="nm"></div>
  <div class="price ">2.300.000 ₫</div></div></a><a class="card" href="../san-pham/TLS103C0V.html"
  data-tech="" data-badges="New Sale" data-price="2950000"
  data-name="TLS103C0V TLS103C0V Chậu đặt trên bàn Vòi chậu NEW STANDARD TLS103C0V cao cấp, chính hãng | TOTO TLS103C0V TLS103C0V TLS103C0V">
- <img src="https://drive.google.com/thumbnail?id=1QlrL3uqlaN9s_R0Pd_i5DXftW4J2-VSA&sz=w1600" alt="TLS103C0V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QlrL3uqlaN9s_R0Pd_i5DXftW4J2-VSA&sz=w600" alt="TLS103C0V" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TLS103C0V</div>
- <div class="nm">TLS103C0V</div>
+ <div class="nm"></div>
  <div class="price ">2.950.000 ₫</div></div></a><a class="card" href="../san-pham/TLS103E0V.html"
  data-tech="" data-badges="New Sale" data-price="3500000"
  data-name="TLS103E0V TLS103E0V Chậu đặt trên bàn Vòi chậu NEW STANDARD TLS103E0V cao cấp, chính hãng | TOTO TLS103E0V TLS103E0V TLS103E0V">
- <img src="https://drive.google.com/thumbnail?id=1qieK3Bb-Zm9IcR-dopmw1DJmTrr1SnMD&sz=w1600" alt="TLS103E0V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1qieK3Bb-Zm9IcR-dopmw1DJmTrr1SnMD&sz=w600" alt="TLS103E0V" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TLS103E0V</div>
- <div class="nm">TLS103E0V</div>
+ <div class="nm"></div>
  <div class="price ">3.500.000 ₫</div></div></a><a class="card" href="../san-pham/LT951C-XW.html"
  data-tech="" data-badges="" data-price="4271000"
  data-name="LT951C#XW LT951C Chậu đặt trên bàn Chậu đặt trên bàn LT951C#XW LT951C#XW">
@@ -814,6 +834,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

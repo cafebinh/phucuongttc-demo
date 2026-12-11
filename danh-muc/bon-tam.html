@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Bồn tắm | TOTO Phú Cường</title>
+<meta name="description" content="Bồn tắm TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 74 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/bon-tam.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/bon-tam.html">
+<meta property="og:title" content="Bồn tắm | TOTO Phú Cường"><meta property="og:description" content="Bồn tắm TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 74 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Bồn tắm</nav><div class="wrap"><h1>Bồn tắm</h1><p class="sub">74 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="comfort wave | massage êm dịu"> COMFORT WAVE | MASSAGE ÊM DỊU</label><label><input type="checkbox" class="f-tech" value="hydrohands"> HYDROHANDS</label><label><input type="checkbox" class="f-tech" value="recline comfort"> RECLINE COMFORT</label><label><input type="checkbox" class="f-tech" value="tay gạt siêu êm"> TAY GẠT SIÊU ÊM</label><label><input type="checkbox" class="f-tech" value="zero dimension"> ZERO DIMENSION</label>
@@ -47,447 +67,447 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/FBY1756PTGE.html"
  data-tech="" data-badges="" data-price="201312000"
  data-name="FBY1756PTGE FBY1756PTGE Bồn tắm Bồn tắm có chân đặt sàn gang tráng men, chân mạ vàng FBY1756PTGE cao cấp, chính hãng | TOTO FBY1756PTGE FBY1756PTGE FBY1756PTGE">
- <img src="https://drive.google.com/thumbnail?id=130-os_8MUwnUIJO5TokjAu2tVo6i9Ga3&sz=w1600" alt="FBY1756PTGE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=130-os_8MUwnUIJO5TokjAu2tVo6i9Ga3&sz=w600" alt="FBY1756PTGE" loading="lazy">
  <div class="bd"><div class="code">FBY1756PTGE</div>
- <div class="nm">FBY1756PTGE</div>
+ <div class="nm"></div>
  <div class="price ">201.312.000 ₫</div></div></a><a class="card" href="../san-pham/FBYN1716CPTE.html"
  data-tech="" data-badges="" data-price="148097000"
  data-name="FBYN1716CPTE FBYN1716CPTE Bồn tắm Bồn tắm đặt sàn gang tráng men FBYN1716CPTE cao cấp, chính hãng | TOTO FBYN1716CPTE FBYN1716CPTE FBYN1716CPTE">
- <img src="https://drive.google.com/thumbnail?id=1wXhkcENVqjOe5aL30HEooif8E2gK8U0I&sz=w1600" alt="FBYN1716CPTE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1wXhkcENVqjOe5aL30HEooif8E2gK8U0I&sz=w600" alt="FBYN1716CPTE" loading="lazy">
  <div class="bd"><div class="code">FBYN1716CPTE</div>
- <div class="nm">FBYN1716CPTE</div>
+ <div class="nm"></div>
  <div class="price ">148.097.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1300PE-W-TVBF412-DB505R-PAY1300PE-W.html"
  data-tech="" data-badges="" data-price="33490000"
  data-name="PAY1300PE#W/TVBF412/DB505R/PAY1300PE#W PAY1300PE#W TVBF412 DB505R-2B Bồn tắm Bồn tắm nhựa PAY1300PE#W TVBF412 DB505R-2B cao cấp, chính hãng | TOTO PAY1300PE#W TVBF412 DB505R PAY1300PE#W TVBF412 DB505R DB505R PAY1300PE#W TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1bQMMlqBRFAk09vDuWaJC0phcPP1FLwAq&sz=w1600" alt="PAY1300PE#W/TVBF412/DB505R/PAY1300PE#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bQMMlqBRFAk09vDuWaJC0phcPP1FLwAq&sz=w600" alt="PAY1300PE#W/TVBF412/DB505R/PAY1300PE#W" loading="lazy">
  <div class="bd"><div class="code">PAY1300PE#W/TVBF412/DB505R/PAY1300PE#W</div>
- <div class="nm">PAY1300PE#W TVBF412 DB505R-2B</div>
+ <div class="nm"></div>
  <div class="price ">33.490.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1510HV-W.html"
  data-tech="" data-badges="" data-price="16976000"
  data-name="PAY1510HV#W PAY1510HV/TVBF411 Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1510HV/TVBF411 cao cấp, chính hãng | TOTO PAY1510HV#W TVBF411 PAY1510HV TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1JdJiZHsZwt9W4HAGaKJrY2w_dxYwslH1&sz=w1600" alt="PAY1510HV#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JdJiZHsZwt9W4HAGaKJrY2w_dxYwslH1&sz=w600" alt="PAY1510HV#W — Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1510HV#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">16.976.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1510V-W.html"
  data-tech="" data-badges="" data-price="14747000"
  data-name="PAY1510V#W PAY1510V/TVBF411 Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1510V/TVBF411 cao cấp, chính hãng | TOTO PAY1510V#W TVBF411 PAY1510V TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1i6hcRoaGmA5ItRQEfBYoRJqwqtbhUlpr&sz=w1600" alt="PAY1510V#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1i6hcRoaGmA5ItRQEfBYoRJqwqtbhUlpr&sz=w600" alt="PAY1510V#W — Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1510V#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">14.747.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1515HVC-W.html"
  data-tech="" data-badges="" data-price="22012000"
  data-name="PAY1515HVC#W PAY1515HVC#W/TVBF411 Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có tay vịn và yếm PAY1515HVC#W/TVBF411 cao cấp, chính hãng | TOTO PAY1515HVC#W TVBF411 PAY1515HVC#W TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1qpWVoAWyzqWcdfFSF14TFnMdN-qsM3JS&sz=w1600" alt="PAY1515HVC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1qpWVoAWyzqWcdfFSF14TFnMdN-qsM3JS&sz=w600" alt="PAY1515HVC#W — Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1515HVC#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">22.012.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1515VC-W.html"
  data-tech="" data-badges="" data-price="19685000"
  data-name="PAY1515VC#W PAY1515VC#W/TVBF411 Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có yếm PAY1515VC#W/TVBF411 cao cấp, chính hãng | TOTO PAY1515VC#W TVBF411 PAY1515VC#W TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1v5m6fEjwbKxf31_48CAsvz6Er0iv58t6&sz=w1600" alt="PAY1515VC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1v5m6fEjwbKxf31_48CAsvz6Er0iv58t6&sz=w600" alt="PAY1515VC#W — Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1515VC#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">19.685.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1520HV-W.html"
  data-tech="" data-badges="" data-price="16976000"
  data-name="PAY1520HV#W PAY1520HV/TVBF411 Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1520HV/TVBF411 cao cấp, chính hãng | TOTO PAY1520HV#W TVBF411 PAY1520HV TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1_1uPfXeJ205RC5cISWTX1ZT41mvj4CyC&sz=w1600" alt="PAY1520HV#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_1uPfXeJ205RC5cISWTX1ZT41mvj4CyC&sz=w600" alt="PAY1520HV#W — Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1520HV#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">16.976.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1520V-W.html"
  data-tech="" data-badges="" data-price="14747000"
  data-name="PAY1520V#W PAY1520V/TVBF411 Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1520V/TVBF411 cao cấp, chính hãng | TOTO PAY1520V#W TVBF411 PAY1520V TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1pGDM7ZsN5t7wg0u7JuRexm2gruqIxl0R&sz=w1600" alt="PAY1520V#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1pGDM7ZsN5t7wg0u7JuRexm2gruqIxl0R&sz=w600" alt="PAY1520V#W — Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1520V#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">14.747.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1525HVC-W.html"
  data-tech="" data-badges="" data-price="22012000"
  data-name="PAY1525HVC#W PAY1525HVC#W/TVBF411 Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có tay vịn. có yếm PAY1525HVC#W/TVBF411 cao cấp, chính hãng | TOTO PAY1525HVC#W TVBF411 PAY1525HVC#W TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1R-TISrsWs5LxVbF5Zxsl-fDUA4A5XMw4&sz=w1600" alt="PAY1525HVC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1R-TISrsWs5LxVbF5Zxsl-fDUA4A5XMw4&sz=w600" alt="PAY1525HVC#W — Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1525HVC#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">22.012.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1525VC-W.html"
  data-tech="" data-badges="" data-price="20441000"
  data-name="PAY1525VC#W PAY1525VC#W/TVBF411 Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có yếm PAY1525VC#W/TVBF411 cao cấp, chính hãng | TOTO PAY1525VC#W TVBF411 PAY1525VC#W TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1VW8lIYG-sONsDFZf3ky3NqTRb8Sy2A07&sz=w1600" alt="PAY1525VC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VW8lIYG-sONsDFZf3ky3NqTRb8Sy2A07&sz=w600" alt="PAY1525VC#W — Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1525VC#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">20.441.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1710HV-W.html"
  data-tech="" data-badges="" data-price="18065000"
  data-name="PAY1710HV#W PAY1710HV/TVBF411 Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1710HV/TVBF411 cao cấp, chính hãng | TOTO PAY1710HV#W TVBF411 PAY1710HV TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1UGI1fAA80sOGa4CClQb6bFNufm0skcpA&sz=w1600" alt="PAY1710HV#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1UGI1fAA80sOGa4CClQb6bFNufm0skcpA&sz=w600" alt="PAY1710HV#W — Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1710HV#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">18.065.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1710V-W.html"
  data-tech="" data-badges="" data-price="15837000"
  data-name="PAY1710V#W PAY1710V/TVBF411 Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1710V/TVBF411 cao cấp, chính hãng | TOTO PAY1710V#W TVBF411 PAY1710V TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1xHox5_9tcZ_FqqL0A-9swywPdzRcm0tH&sz=w1600" alt="PAY1710V#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xHox5_9tcZ_FqqL0A-9swywPdzRcm0tH&sz=w600" alt="PAY1710V#W — Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1710V#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">15.837.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1715HVC-W.html"
  data-tech="" data-badges="" data-price="23868000"
  data-name="PAY1715HVC#W PAY1715HVC/TVBF411 Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có tay vịn. có yếm PAY1715HVC/TVBF411 cao cấp, chính hãng | TOTO PAY1715HVC#W TVBF411 PAY1715HVC TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1c9K42_zW3-dHet_QMILKd3qWwAOczOJ1&sz=w1600" alt="PAY1715HVC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1c9K42_zW3-dHet_QMILKd3qWwAOczOJ1&sz=w600" alt="PAY1715HVC#W — Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1715HVC#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">23.868.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1715VC-W.html"
  data-tech="" data-badges="" data-price="21521000"
  data-name="PAY1715VC#W PAY1715VC/TVBF411 Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có yếm PAY1715VC/TVBF411 cao cấp, chính hãng | TOTO PAY1715VC#W TVBF411 PAY1715VC TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1LrFQELOH58xoxQjvo4IXYbN6AFJOByOo&sz=w1600" alt="PAY1715VC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LrFQELOH58xoxQjvo4IXYbN6AFJOByOo&sz=w600" alt="PAY1715VC#W — Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1715VC#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">21.521.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1717CPTNE-W.html"
  data-tech="" data-badges="" data-price="67952000"
  data-name="PAY1717CPTNE#W PAY1717CPTNE#W Bồn tắm Bồn tắm nhựa đặt sàn PAY1717CPTNE#W cao cấp, chính hãng | TOTO PAY1717CPTNE#W PAY1717CPTNE#W PAY1717CPTNE#W">
- <img src="https://drive.google.com/thumbnail?id=1JilXaIOomYx47NPbFta2DnC2owcpYJKx&sz=w1600" alt="PAY1717CPTNE#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1JilXaIOomYx47NPbFta2DnC2owcpYJKx&sz=w600" alt="PAY1717CPTNE#W" loading="lazy">
  <div class="bd"><div class="code">PAY1717CPTNE#W</div>
- <div class="nm">PAY1717CPTNE#W</div>
+ <div class="nm"></div>
  <div class="price ">67.952.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1720HV-W.html"
  data-tech="" data-badges="" data-price="18065000"
  data-name="PAY1720HV#W PAY1720HV/TVBF411 Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1720HV/TVBF411 cao cấp, chính hãng | TOTO PAY1720HV#W TVBF411 PAY1720HV TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1CgrF0nkLbDudWH2ut_DGzjI5-VRScaM3&sz=w1600" alt="PAY1720HV#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1CgrF0nkLbDudWH2ut_DGzjI5-VRScaM3&sz=w600" alt="PAY1720HV#W — Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1720HV#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">18.065.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1720V-W.html"
  data-tech="" data-badges="" data-price="15837000"
  data-name="PAY1720V#W PAY1720V/TVBF411 Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1720V/TVBF411 cao cấp, chính hãng | TOTO PAY1720V#W TVBF411 PAY1720V TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1pwHZRpK4oJog1ln-rdZU4RusFaV8iIgy&sz=w1600" alt="PAY1720V#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1pwHZRpK4oJog1ln-rdZU4RusFaV8iIgy&sz=w600" alt="PAY1720V#W — Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1720V#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">15.837.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1725HVC-W.html"
  data-tech="" data-badges="" data-price="23868000"
  data-name="PAY1725HVC#W PAY1725HVC/TVBF411 Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có tay vịn. có yếm PAY1725HVC/TVBF411 cao cấp, chính hãng | TOTO PAY1725HVC#W TVBF411 PAY1725HVC TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1RIMyIqVED1YW8pPYSOi1s1d-WcOIivRM&sz=w1600" alt="PAY1725HVC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RIMyIqVED1YW8pPYSOi1s1d-WcOIivRM&sz=w600" alt="PAY1725HVC#W — Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1725HVC#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">23.868.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1725VC-W.html"
  data-tech="" data-badges="" data-price="21521000"
  data-name="PAY1725VC#W PAY1725VC/TVBF411 Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có yếm PAY1725VC/TVBF411 cao cấp, chính hãng | TOTO PAY1725VC#W TVBF411 PAY1725VC TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1Kk4wwlA8n-53n0PemwNhmCjC8ix2xvU0&sz=w1600" alt="PAY1725VC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Kk4wwlA8n-53n0PemwNhmCjC8ix2xvU0&sz=w600" alt="PAY1725VC#W — Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1725VC#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">21.521.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1730HV-W.html"
  data-tech="" data-badges="" data-price="18065000"
  data-name="PAY1730HV#W PAY1730HV/TVBF411 Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1730HV/TVBF411 cao cấp, chính hãng | TOTO PAY1730HV#W TVBF411 PAY1730HV TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1UtFOd-ETLA5xqMz60rdK0Wzb7pELJlx4&sz=w1600" alt="PAY1730HV#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1UtFOd-ETLA5xqMz60rdK0Wzb7pELJlx4&sz=w600" alt="PAY1730HV#W — Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1730HV#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">18.065.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1730V-W.html"
  data-tech="" data-badges="" data-price="15837000"
  data-name="PAY1730V#W PAY1730V/TVBF411 Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa PAY1730V/TVBF411 cao cấp, chính hãng | TOTO PAY1730V#W TVBF411 PAY1730V TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1ifSOhhxsLWKazv9zRwtGaf7SLl4ud_YH&sz=w1600" alt="PAY1730V#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ifSOhhxsLWKazv9zRwtGaf7SLl4ud_YH&sz=w600" alt="PAY1730V#W — Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1730V#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, không yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">15.837.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1735HVC-W.html"
  data-tech="" data-badges="" data-price="23868000"
  data-name="PAY1735HVC#W PAY1735HVC/TVBF411 Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có tay vịn. có yếm PAY1735HVC/TVBF411 cao cấp, chính hãng | TOTO PAY1735HVC#W TVBF411 PAY1735HVC TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1DmnEShoe4QNZP6czStaONQe9OABs8UT4&sz=w1600" alt="PAY1735HVC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DmnEShoe4QNZP6czStaONQe9OABs8UT4&sz=w600" alt="PAY1735HVC#W — Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1735HVC#W</div>
  <div class="nm">Bồn tắm nhựa có tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">23.868.000 ₫</div></div></a><a class="card" href="../san-pham/PAY1735VC-W.html"
  data-tech="" data-badges="" data-price="21521000"
  data-name="PAY1735VC#W PAY1735VC/TVBF411 Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm Bồn tắm Bồn tắm nhựa có yếm PAY1735VC/TVBF411 cao cấp, chính hãng | TOTO PAY1735VC#W TVBF411 PAY1735VC TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1ObN4eIinfkb4Z3FW2GHKTn8PEVhk-V5O&sz=w1600" alt="PAY1735VC#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ObN4eIinfkb4Z3FW2GHKTn8PEVhk-V5O&sz=w600" alt="PAY1735VC#W — Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm" loading="lazy">
  <div class="bd"><div class="code">PAY1735VC#W</div>
  <div class="nm">Bồn tắm nhựa không tay vịn, có yếm — Bộ xả nhấn kèm ống thải bồn tắm</div>
  <div class="price ">21.521.000 ₫</div></div></a><a class="card" href="../san-pham/PJY1814HPWE-GW.html"
  data-tech="" data-badges="" data-price="207154000"
  data-name="PJY1814HPWE#GW PJY1814HPWE#GW Bồn tắm Bồn tắm đặt sàn GALALATO PJY1814HPWE#GW cao cấp, chính hãng | TOTO PJY1814HPWE#GW PJY1814HPWE#GW PJY1814HPWE#GW">
- <img src="https://drive.google.com/thumbnail?id=1fCcK7_MURhgll_Q7BcSRo3MoDABw3Cbm&sz=w1600" alt="PJY1814HPWE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fCcK7_MURhgll_Q7BcSRo3MoDABw3Cbm&sz=w600" alt="PJY1814HPWE#GW" loading="lazy">
  <div class="bd"><div class="code">PJY1814HPWE#GW</div>
- <div class="nm">PJY1814HPWE#GW</div>
+ <div class="nm"></div>
  <div class="price ">207.154.000 ₫</div></div></a><a class="card" href="../san-pham/PJY1814HPWE-MW.html"
  data-tech="" data-badges="" data-price="207154000"
  data-name="PJY1814HPWE#MW PJY1814HPWE#MW Bồn tắm Bồn tắm Galalato cao cấp đặt sàn bao gồm thanh tay vịn PJY1814HPWE#MW cao cấp, chính hãng | TOTO PJY1814HPWE#MW PJY1814HPWE#MW PJY1814HPWE#MW">
- <img src="https://drive.google.com/thumbnail?id=1ydGYlI37JosGYOsz_1SZiXc_pctvvS2b&sz=w1600" alt="PJY1814HPWE#MW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ydGYlI37JosGYOsz_1SZiXc_pctvvS2b&sz=w600" alt="PJY1814HPWE#MW" loading="lazy">
  <div class="bd"><div class="code">PJY1814HPWE#MW</div>
- <div class="nm">PJY1814HPWE#MW</div>
+ <div class="nm"></div>
  <div class="price ">207.154.000 ₫</div></div></a><a class="card" href="../san-pham/PJYD2200PWE-GW.html"
  data-tech="hydrohands zero dimension" data-badges="" data-price="552410000"
  data-name="PJYD2200PWE#GW PJYD2200PWE#GW Bồn tắm Bồn tắm không gian đặt sàn PJYD2200PWE#GW cao cấp, chính hãng | TOTO PJYD2200PWE#GW PJYD2200PWE#GW PJYD2200PWE#GW Tên Số lượng Bồn tắm 1 Tấm polyethylene xốp 5 Hướng dẫn sử dụng 1 Hướng dẫn lắp đặt 1 Dụng cụ vệ sinh cho tắm cổ 1 Bộ dụng cụ đặt bồn tắm 1 Bộ thoát nước (PP) 1 Tuốc nơ vít dẹt (nhỏ) 1 * HDSD và dụng cụ vệ sinh cho tắm cổ sẽ được giao cho khách hàng sau khi thi công xong.">
- <img src="https://drive.google.com/thumbnail?id=1Sx-tMU0nKDsWU-RaN_-wa4TyZnD1G5aT&sz=w1600" alt="PJYD2200PWE#GW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Sx-tMU0nKDsWU-RaN_-wa4TyZnD1G5aT&sz=w600" alt="PJYD2200PWE#GW" loading="lazy">
  <div class="bd"><div class="code">PJYD2200PWE#GW</div>
- <div class="nm">PJYD2200PWE#GW</div>
+ <div class="nm"></div>
  <div class="price ">552.410.000 ₫</div></div></a><a class="card" href="../san-pham/PJYD2200PWE-TBL.html"
  data-tech="hydrohands zero dimension" data-badges="New" data-price="662904000"
  data-name="PJYD2200PWE#TBL PJYD2200PWE#TBL Bồn tắm Bồn tắm đặt sàn PJYD2200PWE#TBL cao cấp, chính hãng | TOTO PJYD2200PWE#TBL PJYD2200PWE#TBL PJYD2200PWE#TBL">
- <img src="https://drive.google.com/thumbnail?id=1_NDwoRRl9BfkRiRAX_OXziBer2zPCsE0&sz=w1600" alt="PJYD2200PWE#TBL" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_NDwoRRl9BfkRiRAX_OXziBer2zPCsE0&sz=w600" alt="PJYD2200PWE#TBL" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">PJYD2200PWE#TBL</div>
- <div class="nm">PJYD2200PWE#TBL</div>
+ <div class="nm"></div>
  <div class="price ">662.904.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1610HIPTE-S.html"
  data-tech="" data-badges="" data-price="138888000"
  data-name="PPY1610HIPTE#S PPY1610HIPTE#S Bồn tắm Bồn tắm ngọc trai đặt sàn bao gồm thanh tay vịn PPY1610HIPTE#S cao cấp, chính hãng | TOTO PPY1610HIPTE#S PPY1610HIPTE#S PPY1610HIPTE#S">
- <img src="https://drive.google.com/thumbnail?id=1vLAD-YkP-YWfXdGM3zAFFR4SYjCKj2ha&sz=w1600" alt="PPY1610HIPTE#S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1vLAD-YkP-YWfXdGM3zAFFR4SYjCKj2ha&sz=w600" alt="PPY1610HIPTE#S" loading="lazy">
  <div class="bd"><div class="code">PPY1610HIPTE#S</div>
- <div class="nm">PPY1610HIPTE#S</div>
+ <div class="nm"></div>
  <div class="price ">138.888.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1610HIPTV14E-S.html"
  data-tech="" data-badges="" data-price="147842000"
  data-name="PPY1610HIPTV14E#S PPY1610HIPTV14E#S Bồn tắm Bồn tắm ngọc trai đặt sàn bao gồm thanh tay vịn PPY1610HIPTV14E#S cao cấp, chính hãng | TOTO PPY1610HIPTV14E#S PPY1610HIPTV14E#S PPY1610HIPTV14E#S">
- <img src="https://drive.google.com/thumbnail?id=1sdenqhHsgNea2Cy-GChfFa7EBzNoChfW&sz=w1600" alt="PPY1610HIPTV14E#S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sdenqhHsgNea2Cy-GChfFa7EBzNoChfW&sz=w600" alt="PPY1610HIPTV14E#S" loading="lazy">
  <div class="bd"><div class="code">PPY1610HIPTV14E#S</div>
- <div class="nm">PPY1610HIPTV14E#S</div>
+ <div class="nm"></div>
  <div class="price ">147.842.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1610HPTE-P.html"
  data-tech="" data-badges="" data-price="68020000"
  data-name="PPY1610HPTE#P PPY1610HPTE#P Bồn tắm Bồn tắm ngọc trai PPY1610HPTE#P cao cấp, chính hãng | TOTO PPY1610HPTE#P PPY1610HPTE#P PPY1610HPTE#P">
- <img src="https://drive.google.com/thumbnail?id=1xnYcgZsAcj_Pr89RoTGVmlz0LOAPc1td&sz=w1600" alt="PPY1610HPTE#P" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xnYcgZsAcj_Pr89RoTGVmlz0LOAPc1td&sz=w600" alt="PPY1610HPTE#P" loading="lazy">
  <div class="bd"><div class="code">PPY1610HPTE#P</div>
- <div class="nm">PPY1610HPTE#P</div>
+ <div class="nm"></div>
  <div class="price ">68.020.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1610HPTE-S.html"
  data-tech="" data-badges="" data-price="61747000"
  data-name="PPY1610HPTE#S PPY1610HPTE#S Bồn tắm Bồn tắm ngọc trai có tay vịn TOTO PPY1610HPTE#S cao cấp, chính hãng PPY1610HPTE#S PPY1610HPTE#S PPY1610HPTE#S">
- <img src="https://drive.google.com/thumbnail?id=19xk-OcB2yFAIR5TiGB-Ej4Z2sZZ-prFm&sz=w1600" alt="PPY1610HPTE#S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19xk-OcB2yFAIR5TiGB-Ej4Z2sZZ-prFm&sz=w600" alt="PPY1610HPTE#S" loading="lazy">
  <div class="bd"><div class="code">PPY1610HPTE#S</div>
- <div class="nm">PPY1610HPTE#S</div>
+ <div class="nm"></div>
  <div class="price ">61.747.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1610PTE-P.html"
  data-tech="" data-badges="" data-price="63563000"
  data-name="PPY1610PTE#P PPY1610PTE#P Bồn tắm Bồn tắm ngọc trai PPY1610PTE#P cao cấp, chính hãng | TOTO PPY1610PTE#P PPY1610PTE#P PPY1610PTE#P">
- <img src="https://drive.google.com/thumbnail?id=1g7jU8g3L-koYbSE5OYWEFYVELaxXtvWl&sz=w1600" alt="PPY1610PTE#P" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1g7jU8g3L-koYbSE5OYWEFYVELaxXtvWl&sz=w600" alt="PPY1610PTE#P" loading="lazy">
  <div class="bd"><div class="code">PPY1610PTE#P</div>
- <div class="nm">PPY1610PTE#P</div>
+ <div class="nm"></div>
  <div class="price ">63.563.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1610PTE-S.html"
  data-tech="" data-badges="" data-price="61099000"
  data-name="PPY1610PTE#S PPY1610PTE#S Bồn tắm Bồn tắm ngọc trai PPY1610PTE#S cao cấp, chính hãng | TOTO PPY1610PTE#S PPY1610PTE#S PPY1610PTE#S">
- <img src="https://drive.google.com/thumbnail?id=1aBoOCiM5F5QAgB-NSG8PTAkCRtPFPH5F&sz=w1600" alt="PPY1610PTE#S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1aBoOCiM5F5QAgB-NSG8PTAkCRtPFPH5F&sz=w600" alt="PPY1610PTE#S" loading="lazy">
  <div class="bd"><div class="code">PPY1610PTE#S</div>
- <div class="nm">PPY1610PTE#S</div>
+ <div class="nm"></div>
  <div class="price ">61.099.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1720HPTE.html"
  data-tech="" data-badges="" data-price="208872000"
  data-name="PPY1720HPTE PPY1720HPTE Bồn tắm Bồn tắm nằm xây PPY1720HPTE cao cấp, chính hãng | TOTO PPY1720HPTE PPY1720HPTE PPY1720HPTE Tên Số lượng Bồn tắm 1 Hướng dẫn lắp đặt 1 Hướng dẫn sử dụng 1 Hình ảnh 2D của bồn tắm nằm xây PPY1720HPTEP">
- <img src="https://drive.google.com/thumbnail?id=1480CiB2IwtkfJnf_zPIVEpZrY5wflz44&sz=w1600" alt="PPY1720HPTE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1480CiB2IwtkfJnf_zPIVEpZrY5wflz44&sz=w600" alt="PPY1720HPTE" loading="lazy">
  <div class="bd"><div class="code">PPY1720HPTE</div>
- <div class="nm">PPY1720HPTE</div>
+ <div class="nm"></div>
  <div class="price ">208.872.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1720PTE.html"
  data-tech="" data-badges="" data-price="205190000"
  data-name="PPY1720PTE PPY1720PTE Bồn tắm Bồn tắm nằm hình tròn xây PPY1720PTE cao cấp, chính hãng | TOTO PPY1720PTE PPY1720PTE PPY1720PTE Tên Số lượng Bồn tắm (Bao gồm phụ kiện kim loại bộ xả nước và chân đế ) 1 Phụ kiện xả nước thoát ngang 1 Hướng dẫn sử dụng 1 Giấy chứng nhận đạt tiêu chuẩn 1 Hình ảnh 2D của bồn tắm nằm hình tròn xây PPY1720PTEP">
- <img src="https://drive.google.com/thumbnail?id=1X2yc73Z3gD2bi2VK7MNdW_1mX5BWHPpl&sz=w1600" alt="PPY1720PTE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1X2yc73Z3gD2bi2VK7MNdW_1mX5BWHPpl&sz=w600" alt="PPY1720PTE" loading="lazy">
  <div class="bd"><div class="code">PPY1720PTE</div>
- <div class="nm">PPY1720PTE</div>
+ <div class="nm"></div>
  <div class="price ">205.190.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1750HPE-DB505R-TVBF412-PPY1750HPE.html"
  data-tech="" data-badges="" data-price="63759000"
  data-name="PPY1750HPE/DB505R/TVBF412/PPY1750HPE PPY1750HPE/DB505R-3B/TVBF412 Bồn tắm Bồn tắm ngọc trai có tay vịn PPY1750HPE/DB505R-3B/TVBF412 cao cấp, chính hãng | TOTO PPY1750HPE DB505R TVBF412 PPY1750HPE DB505R TVBF412 DB505R PPY1750HPE TVBF412">
- <img src="https://drive.google.com/thumbnail?id=17ZzbvQj569dSz9BM6F06akqncWlA2sqC&sz=w1600" alt="PPY1750HPE/DB505R/TVBF412/PPY1750HPE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17ZzbvQj569dSz9BM6F06akqncWlA2sqC&sz=w600" alt="PPY1750HPE/DB505R/TVBF412/PPY1750HPE" loading="lazy">
  <div class="bd"><div class="code">PPY1750HPE/DB505R/TVBF412/PPY1750HPE</div>
- <div class="nm">PPY1750HPE/DB505R-3B/TVBF412</div>
+ <div class="nm"></div>
  <div class="price ">63.759.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1750PE-DB505R-TVBF412-PPY1750PE.html"
  data-tech="" data-badges="" data-price="61000000"
  data-name="PPY1750PE/DB505R/TVBF412/PPY1750PE PPY1750PE/DB505R-3B/TVBF412 Bồn tắm Bồn tắm ngọc trai PPY1750PE/DB505R-3B/TVBF412 cao cấp, chính hãng | TOTO PPY1750PE DB505R TVBF412 PPY1750PE DB505R TVBF412 DB505R PPY1750PE TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1ngQAUVDLswGUK2ImWv_ZuACu01VuDNKA&sz=w1600" alt="PPY1750PE/DB505R/TVBF412/PPY1750PE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ngQAUVDLswGUK2ImWv_ZuACu01VuDNKA&sz=w600" alt="PPY1750PE/DB505R/TVBF412/PPY1750PE" loading="lazy">
  <div class="bd"><div class="code">PPY1750PE/DB505R/TVBF412/PPY1750PE</div>
- <div class="nm">PPY1750PE/DB505R-3B/TVBF412</div>
+ <div class="nm"></div>
  <div class="price ">61.000.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1780HPE-DB505R-TVBF412-PPY1780HPE.html"
  data-tech="" data-badges="" data-price="63759000"
  data-name="PPY1780HPE/DB505R/TVBF412/PPY1780HPE PPY1780HPE/DB505R-3B/TVBF412 Bồn tắm Bồn tắm ngọc trai có tay vịn PPY1780HPE/DB505R-3B/TVBF412 cao cấp, chính hãng | TOTO PPY1780HPE DB505R TVBF412 PPY1780HPE DB505R TVBF412 DB505R PPY1780HPE TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1ATsK_EaalJ4nQSBV51WiZDpQq8yaZhiw&sz=w1600" alt="PPY1780HPE/DB505R/TVBF412/PPY1780HPE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ATsK_EaalJ4nQSBV51WiZDpQq8yaZhiw&sz=w600" alt="PPY1780HPE/DB505R/TVBF412/PPY1780HPE" loading="lazy">
  <div class="bd"><div class="code">PPY1780HPE/DB505R/TVBF412/PPY1780HPE</div>
- <div class="nm">PPY1780HPE/DB505R-3B/TVBF412</div>
+ <div class="nm"></div>
  <div class="price ">63.759.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1780PE-DB505R-TVBF412-PPY1780PE.html"
  data-tech="" data-badges="" data-price="61000000"
  data-name="PPY1780PE/DB505R/TVBF412/PPY1780PE PPY1780PE/DB505R-3B/TVBF412 Bồn tắm Bồn tắm ngọc trai PPY1780PE/DB505R-3B/TVBF412 cao cấp, chính hãng | TOTO PPY1780PE DB505R TVBF412 PPY1780PE DB505R TVBF412 DB505R PPY1780PE TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1p3617hGPdd4v6H8aJ546FvGp5OukswEN&sz=w1600" alt="PPY1780PE/DB505R/TVBF412/PPY1780PE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1p3617hGPdd4v6H8aJ546FvGp5OukswEN&sz=w600" alt="PPY1780PE/DB505R/TVBF412/PPY1780PE" loading="lazy">
  <div class="bd"><div class="code">PPY1780PE/DB505R/TVBF412/PPY1780PE</div>
- <div class="nm">PPY1780PE/DB505R-3B/TVBF412</div>
+ <div class="nm"></div>
  <div class="price ">61.000.000 ₫</div></div></a><a class="card" href="../san-pham/PPY1806PWNE-P.html"
  data-tech="" data-badges="" data-price="140616000"
  data-name="PPY1806PWNE#P PPY1806PWNE#P Bồn tắm Bồn tắm ngọc trai không có tay vịn, chân mạ bạc PPY1806PWNE#P cao cấp, chính hãng | TOTO PPY1806PWNE#P PPY1806PWNE#P PPY1806PWNE#P">
- <img src="https://drive.google.com/thumbnail?id=1zs_HTToZ_lo2Y4WU8pfwT5JeXb0Wc_Gd&sz=w1600" alt="PPY1806PWNE#P" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1zs_HTToZ_lo2Y4WU8pfwT5JeXb0Wc_Gd&sz=w600" alt="PPY1806PWNE#P" loading="lazy">
  <div class="bd"><div class="code">PPY1806PWNE#P</div>
- <div class="nm">PPY1806PWNE#P</div>
+ <div class="nm"></div>
  <div class="price ">140.616.000 ₫</div></div></a><a class="card" href="../san-pham/PPYB1610LHPTE-S.html"
  data-tech="" data-badges="" data-price="172859000"
  data-name="PPYB1610LHPTE#S PPYB1610LHPTE#S Bồn tắm Bồn tắm cao cấp massage PPYB1610LHPTES PPYB1610LHPTE#S cao cấp, chính hãng | TOTO PPYB1610LHPTE#S PPYB1610LHPTES PPYB1610LHPTE#S PPYB1610LHPTE#S PPYB1610LHPTES">
- <img src="https://drive.google.com/thumbnail?id=17AUtksqckZMMddJl7Me55P9eY9EWgn3I&sz=w1600" alt="PPYB1610LHPTE#S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17AUtksqckZMMddJl7Me55P9eY9EWgn3I&sz=w600" alt="PPYB1610LHPTE#S" loading="lazy">
  <div class="bd"><div class="code">PPYB1610LHPTE#S</div>
- <div class="nm">PPYB1610LHPTE#S</div>
+ <div class="nm"></div>
  <div class="price ">172.859.000 ₫</div></div></a><a class="card" href="../san-pham/PPYB1610RHPTE-S.html"
  data-tech="" data-badges="" data-price="172859000"
  data-name="PPYB1610RHPTE#S PPYB1610RHPTE#S Bồn tắm Bồn tắm nằm massage PPYB1610RHPTE#S cao cấp, chính hãng | TOTO PPYB1610RHPTE#S PPYB1610RHPTE#S PPYB1610RHPTE#S">
- <img src="https://drive.google.com/thumbnail?id=1dGfbSDbvXbJmLR_hDJ3XeUdS5oWILyML&sz=w1600" alt="PPYB1610RHPTE#S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1dGfbSDbvXbJmLR_hDJ3XeUdS5oWILyML&sz=w600" alt="PPYB1610RHPTE#S" loading="lazy">
  <div class="bd"><div class="code">PPYB1610RHPTE#S</div>
- <div class="nm">PPYB1610RHPTE#S</div>
+ <div class="nm"></div>
  <div class="price ">172.859.000 ₫</div></div></a><a class="card" href="../san-pham/PPYB1720HPTE.html"
  data-tech="" data-badges="" data-price="338521000"
  data-name="PPYB1720HPTE PPYB1720HPTE Bồn tắm Bồn tắm sục tròn massage PPYB1720HPTE cao cấp, chính hãng | TOTO PPYB1720HPTE PPYB1720HPTE PPYB1720HPTE 1 Bồn tắm (bao gồm dây nguồn và dây nối đất) 1 Bộ điều khiển 1 Bộ phụ kiện cố định điều khiển (gồm vòng đệm màu đen, vòng chống trượt màu trắng, đai ốc) 1 Hướng dẫn lắp đặt 1 Hướng dẫn sử dụng 1 Cửa thông khí (chỉ sử dụng cho bồn tắm massage có bơm khí) 1 Đầu nối thoát nước xả thẳng">
- <img src="https://drive.google.com/thumbnail?id=1mH-wIbrp9_K3pG5cHVCC00ESQbffUy1y&sz=w1600" alt="PPYB1720HPTE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1mH-wIbrp9_K3pG5cHVCC00ESQbffUy1y&sz=w600" alt="PPYB1720HPTE" loading="lazy">
  <div class="bd"><div class="code">PPYB1720HPTE</div>
- <div class="nm">PPYB1720HPTE</div>
+ <div class="nm"></div>
  <div class="price ">338.521.000 ₫</div></div></a><a class="card" href="../san-pham/PPYK1760ZRHPNE-DB505R-TVBF412-PPYK1760ZRHPNE.html"
  data-tech="" data-badges="" data-price="179741000"
  data-name="PPYK1760ZRHPNE/DB505R/TVBF412/PPYK1760ZRHPNE PPYK1760ZRHPNE/DB505R-2B/TVBF412 Bồn tắm Bồn tắm Massage PPYK1760ZRHPNE/DB505R-2B/TVBF412 cao cấp, chính hãng | TOTO PPYK1760ZRHPNE DB505R TVBF412 PPYK1760ZRHPNE DB505R TVBF412 DB505R PPYK1760ZRHPNE TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1Fnfem4BSbHXOjMXOB7Mx16vsC1ZpI7KP&sz=w1600" alt="PPYK1760ZRHPNE/DB505R/TVBF412/PPYK1760ZRHPNE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Fnfem4BSbHXOjMXOB7Mx16vsC1ZpI7KP&sz=w600" alt="PPYK1760ZRHPNE/DB505R/TVBF412/PPYK1760ZRHPNE" loading="lazy">
  <div class="bd"><div class="code">PPYK1760ZRHPNE/DB505R/TVBF412/PPYK1760ZRHPNE</div>
- <div class="nm">PPYK1760ZRHPNE/DB505R-2B/TVBF412</div>
+ <div class="nm"></div>
  <div class="price ">179.741.000 ₫</div></div></a><a class="card" href="../san-pham/PPYK1760ZRPNE-TVBF412-DB505R-PPYK1760ZRPNE.html"
  data-tech="" data-badges="" data-price="177110000"
  data-name="PPYK1760ZRPNE/TVBF412/DB505R/PPYK1760ZRPNE PPYK1760ZRPNE/TVBF412/DB505R-2B Bồn tắm Bồn tắm Massage PPYK1760ZRPNE/TVBF412/DB505R-2B cao cấp, chính hãng | TOTO PPYK1760ZRPNE TVBF412 DB505R PPYK1760ZRPNE TVBF412 DB505R DB505R PPYK1760ZRPNE TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1Y5ftbsLCSMsbYGtS8b-zaeKfci9mnHO4&sz=w1600" alt="PPYK1760ZRPNE/TVBF412/DB505R/PPYK1760ZRPNE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Y5ftbsLCSMsbYGtS8b-zaeKfci9mnHO4&sz=w600" alt="PPYK1760ZRPNE/TVBF412/DB505R/PPYK1760ZRPNE" loading="lazy">
  <div class="bd"><div class="code">PPYK1760ZRPNE/TVBF412/DB505R/PPYK1760ZRPNE</div>
- <div class="nm">PPYK1760ZRPNE/TVBF412/DB505R-2B</div>
+ <div class="nm"></div>
  <div class="price ">177.110.000 ₫</div></div></a><a class="card" href="../san-pham/TBG01202BB.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="25665000"
  data-name="TBG01202BB TBG01202BB Bồn tắm Vòi sen bồn tắm nóng lạnh kèm sen tắm GO (4 lỗ) TBG01202BB cao cấp, chính hãng | TOTO TBG01202BB TBG01202BB TBG01202BB">
- <img src="https://drive.google.com/thumbnail?id=1GUhJq0Kxr8zcqxuNsfCnoRJGloifzGOl&sz=w1600" alt="TBG01202BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1GUhJq0Kxr8zcqxuNsfCnoRJGloifzGOl&sz=w600" alt="TBG01202BB" loading="lazy">
  <div class="bd"><div class="code">TBG01202BB</div>
- <div class="nm">TBG01202BB</div>
+ <div class="nm"></div>
  <div class="price ">25.665.000 ₫</div></div></a><a class="card" href="../san-pham/TBG01305BB.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="17840000"
  data-name="TBG01305BB TBG01305BB Bồn tắm Bộ vòi xả bồn tắm nóng lạnh kèm sen tắm GO (3 lỗ) TBG01305BB cao cấp, chính hãng | TOTO TBG01305BB TBG01305BB TBG01305BB">
- <img src="https://drive.google.com/thumbnail?id=1fqby6VWbwlRdXH8cEuZZ7FmuxfvXjT3a&sz=w1600" alt="TBG01305BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1fqby6VWbwlRdXH8cEuZZ7FmuxfvXjT3a&sz=w600" alt="TBG01305BB" loading="lazy">
  <div class="bd"><div class="code">TBG01305BB</div>
- <div class="nm">TBG01305BB</div>
+ <div class="nm"></div>
  <div class="price ">17.840.000 ₫</div></div></a><a class="card" href="../san-pham/TBG01306BA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="45802000"
  data-name="TBG01306BA TBG01306BA/TBN01105B Bồn tắm Vòi xả bồn tắm nóng lạnh kèm sen tắm GO TBG01306BA/TBN01105B cao cấp, chính hãng | TOTO TBG01306BA TBN01105B TBG01306BA TBN01105B TBG01306BA TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=1E8XiV3Cw7eU4NEZAxHxSirmWgQg1tGSV&sz=w1600" alt="TBG01306BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1E8XiV3Cw7eU4NEZAxHxSirmWgQg1tGSV&sz=w600" alt="TBG01306BA" loading="lazy">
  <div class="bd"><div class="code">TBG01306BA</div>
- <div class="nm">TBG01306BA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">45.802.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02202BB.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="22808000"
  data-name="TBG02202BB TBG02202BB Bồn tắm Vòi sen xả bồn tắm kèm sen tắm GR (4 lỗ) TBG02202BB cao cấp, chính hãng | TOTO TBG02202BB TBG02202BB TBG02202BB">
- <img src="https://drive.google.com/thumbnail?id=12rSC3YS8fO0LIdXwqlMnhf-Lf4VUqEyp&sz=w1600" alt="TBG02202BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=12rSC3YS8fO0LIdXwqlMnhf-Lf4VUqEyp&sz=w600" alt="TBG02202BB" loading="lazy">
  <div class="bd"><div class="code">TBG02202BB</div>
- <div class="nm">TBG02202BB</div>
+ <div class="nm"></div>
  <div class="price ">22.808.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02305BB.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="15856000"
  data-name="TBG02305BB TBG02305BB Bồn tắm Vòi xả bồn tắm TBG02305B nóng lạnh kèm sen tắm GR (3 lỗ) TBG02305BB cao cấp, chính hãng | TOTO TBG02305BB TBG02305B TBG02305BB TBG02305B TBG02305BB">
- <img src="https://drive.google.com/thumbnail?id=12QAPVt4sNA7wgbf0RcmAoHqfhcl6Zr9U&sz=w1600" alt="TBG02305BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=12QAPVt4sNA7wgbf0RcmAoHqfhcl6Zr9U&sz=w600" alt="TBG02305BB" loading="lazy">
  <div class="bd"><div class="code">TBG02305BB</div>
- <div class="nm">TBG02305BB</div>
+ <div class="nm"></div>
  <div class="price ">15.856.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02306BA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="38212000"
  data-name="TBG02306BA TBG02306BA/TBN01105B Bồn tắm Vòi xả bồn tắm nóng lạnh kèm sen tắm GR TBG02306BA/TBN01105B cao cấp, chính hãng | TOTO TBG02306BA TBN01105B TBG02306BA TBN01105B TBG02306BA TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=17y6qQ8uY_DBaRak8dY_85HGdhLAey0Bh&sz=w1600" alt="TBG02306BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=17y6qQ8uY_DBaRak8dY_85HGdhLAey0Bh&sz=w600" alt="TBG02306BA" loading="lazy">
  <div class="bd"><div class="code">TBG02306BA</div>
- <div class="nm">TBG02306BA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">38.212.000 ₫</div></div></a><a class="card" href="../san-pham/TBG03202BB.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="21669000"
  data-name="TBG03202BB TBG03202BB Bồn tắm Bộ vòi xả bồn tắm TBG03202B kèm sen tắm GS (4 lỗ) TBG03202BB cao cấp, chính hãng | TOTO TBG03202BB TBG03202B TBG03202BB TBG03202B TBG03202BB">
- <img src="https://drive.google.com/thumbnail?id=1VZnZ3G8Xsb2yQo1wy84mXkCjprRN3iPS&sz=w1600" alt="TBG03202BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1VZnZ3G8Xsb2yQo1wy84mXkCjprRN3iPS&sz=w600" alt="TBG03202BB" loading="lazy">
  <div class="bd"><div class="code">TBG03202BB</div>
- <div class="nm">TBG03202BB</div>
+ <div class="nm"></div>
  <div class="price ">21.669.000 ₫</div></div></a><a class="card" href="../san-pham/TBG04202BB.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="18242000"
  data-name="TBG04202BB TBG04202BB Bồn tắm Vòi sen bồn tắm nằm TBG04202B kèm sen tắm GA (4 lỗ) TBG04202BB cao cấp, chính hãng | TOTO TBG04202BB TBG04202B TBG04202BB TBG04202B TBG04202BB">
- <img src="https://drive.google.com/thumbnail?id=1USqbLW9E2tpAzPtwDkQLtI8cYY-_rX2e&sz=w1600" alt="TBG04202BB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1USqbLW9E2tpAzPtwDkQLtI8cYY-_rX2e&sz=w600" alt="TBG04202BB" loading="lazy">
  <div class="bd"><div class="code">TBG04202BB</div>
- <div class="nm">TBG04202BB</div>
+ <div class="nm"></div>
  <div class="price ">18.242.000 ₫</div></div></a><a class="card" href="../san-pham/TBG07306AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="67451000"
  data-name="TBG07306AA TBG07306AA/TBN01105B Bồn tắm Vòi xả bồn tắm TBG07306A/TBN01105B kèm sen tắm GE TBG07306AA/TBN01105B cao cấp, chính hãng | TOTO TBG07306AA TBN01105B TBG07306A TBN01105B TBG07306AA TBN01105B TBG07306A TBG07306AA TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=1ZsWqWKkZoYb4nkf0-p95EZyJHsoanwx2&sz=w1600" alt="TBG07306AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZsWqWKkZoYb4nkf0-p95EZyJHsoanwx2&sz=w600" alt="TBG07306AA" loading="lazy">
  <div class="bd"><div class="code">TBG07306AA</div>
- <div class="nm">TBG07306AA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">67.451.000 ₫</div></div></a><a class="card" href="../san-pham/TBG08305AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="27658000"
  data-name="TBG08305AA TBG08305AA Bồn tắm Vòi sen xả bồn tắm kèm sen tắm GC (3 lỗ) TBG08305AA cao cấp, chính hãng | TOTO TBG08305AA TBG08305AA TBG08305AA">
- <img src="https://drive.google.com/thumbnail?id=1x79kTXYEQeT0k0EnQtcl0qdwMQbGYL_L&sz=w1600" alt="TBG08305AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1x79kTXYEQeT0k0EnQtcl0qdwMQbGYL_L&sz=w600" alt="TBG08305AA" loading="lazy">
  <div class="bd"><div class="code">TBG08305AA</div>
- <div class="nm">TBG08305AA</div>
+ <div class="nm"></div>
  <div class="price ">27.658.000 ₫</div></div></a><a class="card" href="../san-pham/TBG08306AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="67451000"
  data-name="TBG08306AA TBG08306AA/TBN01105B Bồn tắm Vòi nước bồn tắm TBG08306A/TBN01105B kèm sen tắm GC TBG08306AA/TBN01105B cao cấp, chính hãng | TOTO TBG08306AA TBN01105B TBG08306A TBN01105B TBG08306AA TBN01105B TBG08306A TBG08306AA TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=1ZDt-IVNfaITkRP5_MalquEkkRbAOTXn3&sz=w1600" alt="TBG08306AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZDt-IVNfaITkRP5_MalquEkkRbAOTXn3&sz=w600" alt="TBG08306AA" loading="lazy">
  <div class="bd"><div class="code">TBG08306AA</div>
- <div class="nm">TBG08306AA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">67.451.000 ₫</div></div></a><a class="card" href="../san-pham/TBG09202A.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="28767000"
  data-name="TBG09202A TBG09202A Bồn tắm Vòi nước bồn tắm TBG09202A kèm sen tắm GM (4 lỗ) TBG09202A cao cấp, chính hãng | TOTO TBG09202A TBG09202A TBG09202A TBG09202A">
- <img src="https://drive.google.com/thumbnail?id=1T43PANms_VShRqZMsNFtXXdz1btixIFp&sz=w1600" alt="TBG09202A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1T43PANms_VShRqZMsNFtXXdz1btixIFp&sz=w600" alt="TBG09202A" loading="lazy">
  <div class="bd"><div class="code">TBG09202A</div>
- <div class="nm">TBG09202A</div>
+ <div class="nm"></div>
  <div class="price ">28.767.000 ₫</div></div></a><a class="card" href="../san-pham/TBG09306AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="50848000"
  data-name="TBG09306AA TBG09306AA/TBN01105B Bồn tắm Bộ vòi xả bồn tắm TBG09306A/TBN01105B nóng lạnh kèm sen tắm GM TBG09306AA/TBN01105B cao cấp, chính hãng | TOTO TBG09306AA TBN01105B TBG09306A TBN01105B TBG09306AA TBN01105B TBG09306A TBG09306AA TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=11QX87Vh1oT7DDjdzVmoqRcU4dZX6gcqb&sz=w1600" alt="TBG09306AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=11QX87Vh1oT7DDjdzVmoqRcU4dZX6gcqb&sz=w600" alt="TBG09306AA" loading="lazy">
  <div class="bd"><div class="code">TBG09306AA</div>
- <div class="nm">TBG09306AA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">50.848.000 ₫</div></div></a><a class="card" href="../san-pham/TBG10202A.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="28100000"
  data-name="TBG10202A TBG10202A Bồn tắm Vòi nóng lạnh bồn tắm nằm TBG10202A kèm sen tắm GB (4 lỗ) TBG10202A cao cấp, chính hãng | TOTO TBG10202A TBG10202A TBG10202A TBG10202A">
- <img src="https://drive.google.com/thumbnail?id=1Hj9xqvp_OYJKOnoo6WSAA1V15HRFS2x0&sz=w1600" alt="TBG10202A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Hj9xqvp_OYJKOnoo6WSAA1V15HRFS2x0&sz=w600" alt="TBG10202A" loading="lazy">
  <div class="bd"><div class="code">TBG10202A</div>
- <div class="nm">TBG10202A</div>
+ <div class="nm"></div>
  <div class="price ">28.100.000 ₫</div></div></a><a class="card" href="../san-pham/TBG10305AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="19538000"
  data-name="TBG10305AA TBG10305AA Bồn tắm Vòi xả bồn tắm nóng lạnh kèm sen tắm GB (3 lỗ) TBG10305AA cao cấp, chính hãng | TOTO TBG10305AA TBG10305AA TBG10305AA">
- <img src="https://drive.google.com/thumbnail?id=133Rf-if68LpANucWMUQJEQbpq_V2-eL_&sz=w1600" alt="TBG10305AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=133Rf-if68LpANucWMUQJEQbpq_V2-eL_&sz=w600" alt="TBG10305AA" loading="lazy">
  <div class="bd"><div class="code">TBG10305AA</div>
- <div class="nm">TBG10305AA</div>
+ <div class="nm"></div>
  <div class="price ">19.538.000 ₫</div></div></a><a class="card" href="../san-pham/TBG11201B.html"
  data-tech="" data-badges="" data-price="10564000"
  data-name="TBG11201B TBG11201B Bồn tắm Vòi nước bồn tắm TBG11201B nóng lạnh GF (3 lỗ) TBG11201B cao cấp, chính hãng | TOTO TBG11201B TBG11201B TBG11201B TBG11201B">
- <img src="https://drive.google.com/thumbnail?id=1r8GfM98Zi6rE-GKU_ketKf1iELuSFCX3&sz=w1600" alt="TBG11201B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1r8GfM98Zi6rE-GKU_ketKf1iELuSFCX3&sz=w600" alt="TBG11201B" loading="lazy">
  <div class="bd"><div class="code">TBG11201B</div>
- <div class="nm">TBG11201B</div>
+ <div class="nm"></div>
  <div class="price ">10.564.000 ₫</div></div></a><a class="card" href="../san-pham/TBG11202A.html"
  data-tech="" data-badges="" data-price="22788000"
  data-name="TBG11202A TBG11202A Bồn tắm Vòi sen bồn tắm nằm TBG11202A kèm sen tắm GF (4 lỗ) TBG11202A cao cấp, chính hãng | TOTO TBG11202A TBG11202A TBG11202A TBG11202A">
- <img src="https://drive.google.com/thumbnail?id=1u7s8kRFaGBB2DpKOO_TEAR7XUSPjF4v3&sz=w1600" alt="TBG11202A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1u7s8kRFaGBB2DpKOO_TEAR7XUSPjF4v3&sz=w600" alt="TBG11202A" loading="lazy">
  <div class="bd"><div class="code">TBG11202A</div>
- <div class="nm">TBG11202A</div>
+ <div class="nm"></div>
  <div class="price ">22.788.000 ₫</div></div></a><a class="card" href="../san-pham/TBG11306AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="41904000"
  data-name="TBG11306AA TBG11306AA/TBN01105B Bồn tắm Vòi xả bồn tắm TBG11306A/TBN01105B nóng lạnh kèm sen tắm GF TBG11306AA/TBN01105B cao cấp, chính hãng | TOTO TBG11306AA TBN01105B TBG11306A TBN01105B TBG11306AA TBN01105B TBG11306A TBG11306AA TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=1ZxkOo2JHjVB2-cP0z9IQDzGpgN7kkV3e&sz=w1600" alt="TBG11306AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1ZxkOo2JHjVB2-cP0z9IQDzGpgN7kkV3e&sz=w600" alt="TBG11306AA" loading="lazy">
  <div class="bd"><div class="code">TBG11306AA</div>
- <div class="nm">TBG11306AA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">41.904.000 ₫</div></div></a><a class="card" href="../san-pham/TBG13202A.html"
  data-tech="" data-badges="New" data-price="25550000"
  data-name="TBG13202A TBG13202A Bồn tắm Vòi xả bồn tắm nóng lạnh có kèm sen tắm GT (4 lỗ) TBG13202A cao cấp, chính hãng | TOTO TBG13202A TBG13202A TBG13202A">
- <img src="https://drive.google.com/thumbnail?id=19bLTZKCSEwdsDMGgyglBRCWZGxxuPvXM&sz=w1600" alt="TBG13202A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19bLTZKCSEwdsDMGgyglBRCWZGxxuPvXM&sz=w600" alt="TBG13202A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBG13202A</div>
- <div class="nm">TBG13202A</div>
+ <div class="nm"></div>
  <div class="price ">25.550.000 ₫</div></div></a><a class="card" href="../san-pham/TBG13305A.html"
  data-tech="" data-badges="New" data-price="17750000"
  data-name="TBG13305A TBG13305A Bồn tắm Vòi xả bồn tắm nóng lạnh có kèm sen tắm GT TBG13305A cao cấp, chính hãng | TOTO TBG13305A TBG13305A TBG13305A">
- <img src="https://drive.google.com/thumbnail?id=1Y2kiq1dfQzq9JvPUeeDAsnRGtXGcRKLh&sz=w1600" alt="TBG13305A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Y2kiq1dfQzq9JvPUeeDAsnRGtXGcRKLh&sz=w600" alt="TBG13305A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBG13305A</div>
- <div class="nm">TBG13305A</div>
+ <div class="nm"></div>
  <div class="price ">17.750.000 ₫</div></div></a><a class="card" href="../san-pham/TBG13306A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="46007000"
  data-name="TBG13306A TBG13306A/TBN01105B Bồn tắm Vòi xả bồn tắm đặt sàn GT TBG13306A/TBN01105B cao cấp, chính hãng | TOTO TBG13306A TBN01105B TBG13306A TBN01105B TBG13306A TBN01105B">
- <img src="https://drive.google.com/thumbnail?id=1wekINqzNQG_7sWgxPa7IeUZn-dosnnmC&sz=w1600" alt="TBG13306A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1wekINqzNQG_7sWgxPa7IeUZn-dosnnmC&sz=w600" alt="TBG13306A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBG13306A</div>
- <div class="nm">TBG13306A/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">46.007.000 ₫</div></div></a><a class="card" href="../san-pham/TBP02202AA.html"
  data-tech="comfort wave | massage êm dịu" data-badges="" data-price="83769000"
  data-name="TBP02202AA TBP02202AA Bồn tắm Vòi xả bồn tắm TBP02202A kèm sen tắm ZL (4 lỗ) TBP02202AA cao cấp, chính hãng | TOTO TBP02202AA TBP02202A TBP02202AA TBP02202A TBP02202AA">
- <img src="https://drive.google.com/thumbnail?id=1FsCavKWomP47rwfDdiHkR7Ixk9Mid5bP&sz=w1600" alt="TBP02202AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1FsCavKWomP47rwfDdiHkR7Ixk9Mid5bP&sz=w600" alt="TBP02202AA" loading="lazy">
  <div class="bd"><div class="code">TBP02202AA</div>
- <div class="nm">TBP02202AA</div>
+ <div class="nm"></div>
  <div class="price ">83.769.000 ₫</div></div></a><a class="card" href="../san-pham/TBP02303AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="New" data-price="128353000"
  data-name="TBP02303AA TBP02303AA/TBN01105B Bồn tắm Vòi bồn tắm nằm kèm sen tắm ZL TBP02303AA/TBN01105B cao cấp, chính hãng | TOTO TBP02303AA TBN01105B TBP02303AA TBN01105B TBN01105B TBP02303AA">
- <img src="https://drive.google.com/thumbnail?id=1-LGCBhPsSWCochLa2OXaL_9kk9s7Rhwd&sz=w1600" alt="TBP02303AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-LGCBhPsSWCochLa2OXaL_9kk9s7Rhwd&sz=w600" alt="TBP02303AA" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBP02303AA</div>
- <div class="nm">TBP02303AA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">128.353.000 ₫</div></div></a><a class="card" href="../san-pham/TBP03301AA.html"
  data-tech="comfort wave | massage êm dịu tay gạt siêu êm" data-badges="" data-price="109826000"
  data-name="TBP03301AA TBP03301AA/TBN01105B Bồn tắm Vòi xả bồn tắm kèm sen tắm ZA TBP03301AA/TBN01105B cao cấp, chính hãng | TOTO TBP03301AA TBN01105B TBP03301AA TBN01105B TBN01105B TBP03301AA">
- <img src="https://drive.google.com/thumbnail?id=1NEpIi353Pmv0M1wblpgy22RtohkOmFl0&sz=w1600" alt="TBP03301AA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1NEpIi353Pmv0M1wblpgy22RtohkOmFl0&sz=w600" alt="TBP03301AA" loading="lazy">
  <div class="bd"><div class="code">TBP03301AA</div>
- <div class="nm">TBP03301AA/TBN01105B</div>
+ <div class="nm"></div>
  <div class="price ">109.826.000 ₫</div></div></a><a class="card" href="../san-pham/TBS01202BA.html"
  data-tech="" data-badges="" data-price="14816000"
  data-name="TBS01202BA TBS01202BA Bồn tắm Vòi nóng lạnh bồn tắm nằm kèm sen tắm LB (4 lỗ) TBS01202BA cao cấp, chính hãng | TOTO TBS01202BA TBS01202BA TBS01202BA">
- <img src="https://drive.google.com/thumbnail?id=1PLVImCOgjJ_WUKlKIpntQ0S2FE6-fWfZ&sz=w1600" alt="TBS01202BA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1PLVImCOgjJ_WUKlKIpntQ0S2FE6-fWfZ&sz=w600" alt="TBS01202BA" loading="lazy">
  <div class="bd"><div class="code">TBS01202BA</div>
- <div class="nm">TBS01202BA</div>
+ <div class="nm"></div>
  <div class="price ">14.816.000 ₫</div></div></a><a class="card" href="../san-pham/TVBF411.html"
  data-tech="" data-badges="" data-price="16976000"
  data-name="TVBF411 PAY1510HV/TVBF411 Bộ xả nhấn kèm ống thải bồn tắm Đóng gói tại 8% Bồn tắm TVBF411 PAY1510HV TVBF411">
- <img src="https://drive.google.com/thumbnail?id=1Uxb_5ZNWyyDY2Aix1492FZvdK81V-BF-&sz=w1600" alt="TVBF411" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Uxb_5ZNWyyDY2Aix1492FZvdK81V-BF-&sz=w600" alt="TVBF411 — Bộ xả nhấn kèm ống thải bồn tắm Đóng gói tại 8%" loading="lazy">
  <div class="bd"><div class="code">TVBF411</div>
  <div class="nm">Bộ xả nhấn kèm ống thải bồn tắm Đóng gói tại 8%</div>
  <div class="price ">16.976.000 ₫</div></div></a><a class="card" href="../san-pham/TVBF412.html"
  data-tech="recline comfort" data-badges="New" data-price="215391000"
  data-name="TVBF412 PJY1744WPWEN#TBL/TVBF412 Bồn tắm Bồn tắm PJY1744WPWEN#TBL TVBF412 cao cấp, chính hãng | TOTO TVBF412 PJY1744WPWEN#TBL TVBF412">
- <img src="https://drive.google.com/thumbnail?id=1LR-vSSCk2_ur1I7Vnakdfp_n-s-Asm9M&sz=w1600" alt="TVBF412" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LR-vSSCk2_ur1I7Vnakdfp_n-s-Asm9M&sz=w600" alt="TVBF412" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TVBF412</div>
- <div class="nm">PJY1744WPWEN#TBL/TVBF412</div>
+ <div class="nm"></div>
  <div class="price ">215.391.000 ₫</div></div></a><a class="card" href="../san-pham/TX467SKBR.html"
  data-tech="" data-badges="" data-price="14150000"
  data-name="TX467SKBR TX467SKBR Bồn tắm Vòi bồn tắm 3 lỗ TX467SKBR cao cấp, chính hãng | TOTO TX467SKBR TX467SKBR TX467SKBR">
- <img src="https://drive.google.com/thumbnail?id=1va0XGwsN-2IjG7RWc6duEz_nQAHx1DcT&sz=w1600" alt="TX467SKBR" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1va0XGwsN-2IjG7RWc6duEz_nQAHx1DcT&sz=w600" alt="TX467SKBR" loading="lazy">
  <div class="bd"><div class="code">TX467SKBR</div>
- <div class="nm">TX467SKBR</div>
+ <div class="nm"></div>
  <div class="price ">14.150.000 ₫</div></div></a></div><script>
 function applyF(){
   var techs=[...document.querySelectorAll('.f-tech:checked')].map(e=>e.value);
@@ -562,6 +582,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

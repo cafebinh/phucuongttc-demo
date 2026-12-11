@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Phụ kiện theo bộ | TOTO Phú Cường</title>
+<meta name="description" content="Phụ kiện theo bộ TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 41 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/phu-kien-theo-bo.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/phu-kien-theo-bo.html">
+<meta property="og:title" content="Phụ kiện theo bộ | TOTO Phú Cường"><meta property="og:description" content="Phụ kiện theo bộ TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 41 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Phụ kiện theo bộ</nav><div class="wrap"><h1>Phụ kiện theo bộ</h1><p class="sub">41 sản phẩm</p><div class="filters"><h3>Công nghệ</h3>—
@@ -47,249 +67,249 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/DS708PAS.html"
  data-tech="" data-badges="" data-price="1011000"
  data-name="DS708PAS DS708PAS Phụ kiện theo bộ Lô giấy vệ sinh đơn DS708PAS cao cấp, chính hãng | TOTO DS708PAS DS708PAS">
- <img src="https://drive.google.com/thumbnail?id=1NsCq93iXBweOUT5WURmvnyel3NEaLZQz&sz=w1600" alt="DS708PAS" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1NsCq93iXBweOUT5WURmvnyel3NEaLZQz&sz=w600" alt="DS708PAS" loading="lazy">
  <div class="bd"><div class="code">DS708PAS</div>
- <div class="nm">DS708PAS</div>
+ <div class="nm"></div>
  <div class="price ">1.011.000 ₫</div></div></a><a class="card" href="../san-pham/DS708PS-W.html"
  data-tech="" data-badges="" data-price="638000"
  data-name="DS708PS#W DS708PS#W Phụ kiện theo bộ Lô giấy vệ sinh đơn DS708PS#W cao cấp, chính hãng | TOTO DS708PS#W DS708PS#W">
- <img src="https://drive.google.com/thumbnail?id=1AokLuRtvlGQsabF88y6DpE0Ch2_4lpE0&sz=w1600" alt="DS708PS#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1AokLuRtvlGQsabF88y6DpE0Ch2_4lpE0&sz=w600" alt="DS708PS#W" loading="lazy">
  <div class="bd"><div class="code">DS708PS#W</div>
- <div class="nm">DS708PS#W</div>
+ <div class="nm"></div>
  <div class="price ">638.000 ₫</div></div></a><a class="card" href="../san-pham/TS118WSB.html"
  data-tech="" data-badges="" data-price="717000"
  data-name="TS118WSB TS118WSB Phụ kiện theo bộ Móc áo đôi TS118WSB cao cấp, chính hãng | TOTO TS118WSB TS118WSB">
- <img src="https://drive.google.com/thumbnail?id=131zG1rUcGPUYIfLzlxruGCFcljuLp99C&sz=w1600" alt="TS118WSB" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=131zG1rUcGPUYIfLzlxruGCFcljuLp99C&sz=w600" alt="TS118WSB" loading="lazy">
  <div class="bd"><div class="code">TS118WSB</div>
- <div class="nm">TS118WSB</div>
+ <div class="nm"></div>
  <div class="price ">717.000 ₫</div></div></a><a class="card" href="../san-pham/TX721AN.html"
  data-tech="" data-badges="" data-price="1502000"
  data-name="TX721AN TX721AN Phụ kiện theo bộ Thanh trượt sen tắm TX721AN cao cấp, chính hãng | TOTO TX721AN TX721AN">
- <img src="https://drive.google.com/thumbnail?id=1K8-nt8WVemxyWogZw6TGuscUDQFJhSNB&sz=w1600" alt="TX721AN" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1K8-nt8WVemxyWogZw6TGuscUDQFJhSNB&sz=w600" alt="TX721AN" loading="lazy">
  <div class="bd"><div class="code">TX721AN</div>
- <div class="nm">TX721AN</div>
+ <div class="nm"></div>
  <div class="price ">1.502.000 ₫</div></div></a><a class="card" href="../san-pham/YAK201GV.html"
  data-tech="" data-badges="Sale" data-price="3427000"
  data-name="YAK201GV YAK201GV Phụ kiện theo bộ Kệ kính YAK201GV cao cấp, chính hãng | TOTO YAK201GV YAK201GV">
- <img src="https://drive.google.com/thumbnail?id=1uaYIgxKNkS_rxUoAeAUWdktxOK9SFayh&sz=w1600" alt="YAK201GV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1uaYIgxKNkS_rxUoAeAUWdktxOK9SFayh&sz=w600" alt="YAK201GV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YAK201GV</div>
- <div class="nm">YAK201GV</div>
+ <div class="nm"></div>
  <div class="price ">3.427.000 ₫</div></div></a><a class="card" href="../san-pham/YAS201V.html"
  data-tech="" data-badges="Sale" data-price="1257000"
  data-name="YAS201V YAS201V Phụ kiện theo bộ Lô xà bông YAS201V cao cấp, chính hãng | TOTO YAS201V YAS201V">
- <img src="https://drive.google.com/thumbnail?id=1QqmaWOk-z-VAQNfbRRBMZRTBmmLcytz1&sz=w1600" alt="YAS201V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QqmaWOk-z-VAQNfbRRBMZRTBmmLcytz1&sz=w600" alt="YAS201V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YAS201V</div>
- <div class="nm">YAS201V</div>
+ <div class="nm"></div>
  <div class="price ">1.257.000 ₫</div></div></a><a class="card" href="../san-pham/YAT201V.html"
  data-tech="" data-badges="Sale" data-price="1109000"
  data-name="YAT201V YAT201V Phụ kiện theo bộ Lô bàn chải YAT201V cao cấp, chính hãng | TOTO YAT201V YAT201V">
- <img src="https://drive.google.com/thumbnail?id=1pTPnlGeV_QSAuY8QgnSQ_UHar9F1cXX0&sz=w1600" alt="YAT201V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1pTPnlGeV_QSAuY8QgnSQ_UHar9F1cXX0&sz=w600" alt="YAT201V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YAT201V</div>
- <div class="nm">YAT201V</div>
+ <div class="nm"></div>
  <div class="price ">1.109.000 ₫</div></div></a><a class="card" href="../san-pham/YH116.html"
  data-tech="" data-badges="" data-price="1335000"
  data-name="YH116 YH116 Phụ kiện theo bộ Lô giấy vệ sinh đơn YH116 cao cấp, chính hãng | TOTO YH116 YH116">
- <img src="https://drive.google.com/thumbnail?id=1SznsGAGM0KJndRGpb3SheVDM9lSwlJgf&sz=w1600" alt="YH116" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1SznsGAGM0KJndRGpb3SheVDM9lSwlJgf&sz=w600" alt="YH116" loading="lazy">
  <div class="bd"><div class="code">YH116</div>
- <div class="nm">YH116</div>
+ <div class="nm"></div>
  <div class="price ">1.335.000 ₫</div></div></a><a class="card" href="../san-pham/YH406RV.html"
  data-tech="" data-badges="Sale" data-price="1090000"
  data-name="YH406RV YH406RV Phụ kiện theo bộ Lô giấy vệ sinh đơn YH406RV cao cấp, chính hãng | TOTO YH406RV YH406RV">
- <img src="https://drive.google.com/thumbnail?id=1Yhx9sRQ0G1j6gzk0YlHnQFFuh3KQXz4Y&sz=w1600" alt="YH406RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Yhx9sRQ0G1j6gzk0YlHnQFFuh3KQXz4Y&sz=w600" alt="YH406RV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YH406RV</div>
- <div class="nm">YH406RV</div>
+ <div class="nm"></div>
  <div class="price ">1.090.000 ₫</div></div></a><a class="card" href="../san-pham/YH408RV.html"
  data-tech="" data-badges="Sale" data-price="1090000"
  data-name="YH408RV YH408RV Phụ kiện theo bộ Lô giấy vệ sinh đơn YH408RV cao cấp, chính hãng | TOTO YH408RV YH408RV">
- <img src="https://drive.google.com/thumbnail?id=1S-vyZAFDwy_ZRKS1DA-P5I403RbtbhVz&sz=w1600" alt="YH408RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1S-vyZAFDwy_ZRKS1DA-P5I403RbtbhVz&sz=w600" alt="YH408RV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YH408RV</div>
- <div class="nm">YH408RV</div>
+ <div class="nm"></div>
  <div class="price ">1.090.000 ₫</div></div></a><a class="card" href="../san-pham/YH902V.html"
  data-tech="" data-badges="Sale" data-price="2140000"
  data-name="YH902V YH902V Phụ kiện theo bộ YH902V YH902V">
- <img src="https://drive.google.com/thumbnail?id=10_NWw4CxH49Kv4fqznC6Gaol81-x_78P&sz=w1600" alt="YH902V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10_NWw4CxH49Kv4fqznC6Gaol81-x_78P&sz=w600" alt="YH902V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YH902V</div>
- <div class="nm">YH902V</div>
+ <div class="nm"></div>
  <div class="price ">2.140.000 ₫</div></div></a><a class="card" href="../san-pham/YH903V.html"
  data-tech="" data-badges="Sale" data-price="2140000"
  data-name="YH903V YH903V Phụ kiện theo bộ Lô giấy vệ sinh đơn YH903V cao cấp, chính hãng | TOTO YH903V YH903V">
- <img src="https://drive.google.com/thumbnail?id=1jVuxgkP9o2Ud-Ih_IYYRIQp7FvJncd9W&sz=w1600" alt="YH903V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1jVuxgkP9o2Ud-Ih_IYYRIQp7FvJncd9W&sz=w600" alt="YH903V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YH903V</div>
- <div class="nm">YH903V</div>
+ <div class="nm"></div>
  <div class="price ">2.140.000 ₫</div></div></a><a class="card" href="../san-pham/YRH406V.html"
  data-tech="" data-badges="Sale" data-price="511000"
  data-name="YRH406V YRH406V Phụ kiện theo bộ Móc áo YRH406V cao cấp, chính hãng | TOTO YRH406V YRH406V">
- <img src="https://drive.google.com/thumbnail?id=1sl9iHuhE_Nyy9VgM9M-4u0geHAXDlCUr&sz=w1600" alt="YRH406V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sl9iHuhE_Nyy9VgM9M-4u0geHAXDlCUr&sz=w600" alt="YRH406V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YRH406V</div>
- <div class="nm">YRH406V</div>
+ <div class="nm"></div>
  <div class="price ">511.000 ₫</div></div></a><a class="card" href="../san-pham/YRH408V.html"
  data-tech="" data-badges="Sale" data-price="511000"
  data-name="YRH408V YRH408V Phụ kiện theo bộ Móc áo YRH408V cao cấp, chính hãng | TOTO YRH408V YRH408V">
- <img src="https://drive.google.com/thumbnail?id=1IXbaytdWCk6SQBZ-0299crlV0IHtglON&sz=w1600" alt="YRH408V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1IXbaytdWCk6SQBZ-0299crlV0IHtglON&sz=w600" alt="YRH408V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YRH408V</div>
- <div class="nm">YRH408V</div>
+ <div class="nm"></div>
  <div class="price ">511.000 ₫</div></div></a><a class="card" href="../san-pham/YRH902V.html"
  data-tech="" data-badges="Sale" data-price="668000"
  data-name="YRH902V YRH902V Phụ kiện theo bộ Móc áo YRH902V cao cấp, chính hãng | TOTO YRH902V YRH902V">
- <img src="https://drive.google.com/thumbnail?id=1snpeTXN2lVQ2XpOH_E3132ZHCvST9nqP&sz=w1600" alt="YRH902V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1snpeTXN2lVQ2XpOH_E3132ZHCvST9nqP&sz=w600" alt="YRH902V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YRH902V</div>
- <div class="nm">YRH902V</div>
+ <div class="nm"></div>
  <div class="price ">668.000 ₫</div></div></a><a class="card" href="../san-pham/YRH903V.html"
  data-tech="" data-badges="Sale" data-price="668000"
  data-name="YRH903V YRH903V Phụ kiện theo bộ Móc áo YRH903V cao cấp, chính hãng | TOTO YRH903V YRH903V">
- <img src="https://drive.google.com/thumbnail?id=1iW1xR_Wgl3yyGtDdvXwb3MGEy4spC8WH&sz=w1600" alt="YRH903V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1iW1xR_Wgl3yyGtDdvXwb3MGEy4spC8WH&sz=w600" alt="YRH903V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YRH903V</div>
- <div class="nm">YRH903V</div>
+ <div class="nm"></div>
  <div class="price ">668.000 ₫</div></div></a><a class="card" href="../san-pham/YS406N5V.html"
  data-tech="" data-badges="" data-price="6185000"
  data-name="YS406N5V YS406N5V Bộ 5 sản phẩm L (tròn): lô đựng giấy vệ sinh, vòng treo khăn, móc áo Phụ kiện theo bộ Bộ 5 sản phẩm L: lô đựng giấy vệ sinh, vòng treo khăn, móc áo, thanh vắt khăn &amp; thanh vắt khăn 2 tầng YS406N5V cao cấp, chính hãng | TOTO YS406N5V YS406N5V">
- <img src="https://drive.google.com/thumbnail?id=1d0oAvGFV4kCrYgsbQ5J8dZUx6FJOPcqA&sz=w1600" alt="YS406N5V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1d0oAvGFV4kCrYgsbQ5J8dZUx6FJOPcqA&sz=w600" alt="YS406N5V — Bộ 5 sản phẩm L (tròn): lô đựng giấy vệ sinh, vòng treo khăn, móc áo" loading="lazy">
  <div class="bd"><div class="code">YS406N5V</div>
  <div class="nm">Bộ 5 sản phẩm L (tròn): lô đựng giấy vệ sinh, vòng treo khăn, móc áo</div>
  <div class="price ">6.185.000 ₫</div></div></a><a class="card" href="../san-pham/YS408N5V.html"
  data-tech="" data-badges="" data-price="6185000"
  data-name="YS408N5V YS408N5V Bộ 5 sản phẩm L (vuông): lô đựng giấy vệ sinh, vòng treo khăn, móc Phụ kiện theo bộ Bộ 5 sản phẩm L: lô đựng giấy vệ sinh, vòng treo khăn, móc áo, thanh vắt khăn &amp; thanh vắt khăn 2 tầng YS408N5V cao cấp, chính hãng | TOTO YS408N5V YS408N5V">
- <img src="https://drive.google.com/thumbnail?id=157r-h8l1ACoaKJmu0PxFCtQEuoy1kQOZ&sz=w1600" alt="YS408N5V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=157r-h8l1ACoaKJmu0PxFCtQEuoy1kQOZ&sz=w600" alt="YS408N5V — Bộ 5 sản phẩm L (vuông): lô đựng giấy vệ sinh, vòng treo khăn, móc" loading="lazy">
  <div class="bd"><div class="code">YS408N5V</div>
  <div class="nm">Bộ 5 sản phẩm L (vuông): lô đựng giấy vệ sinh, vòng treo khăn, móc</div>
  <div class="price ">6.185.000 ₫</div></div></a><a class="card" href="../san-pham/YS902N3V.html"
  data-tech="" data-badges="" data-price="10839000"
  data-name="YS902N3V YS902N3V Bộ 3 sản phẩm G (tròn): lô đựng giấy vệ sinh, vòng treo khăn &amp; thanh Phụ kiện theo bộ Bộ 3 sản phẩm G: lô đựng giấy vệ sinh, vòng treo khăn &amp; thanh vắt khăn 2 tầng YS902N3V cao cấp, chính hãng | TOTO YS902N3V YS902N3V">
- <img src="https://drive.google.com/thumbnail?id=1RgTepOPYdBxRXoN9WveH7clRiTqfWdZy&sz=w1600" alt="YS902N3V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RgTepOPYdBxRXoN9WveH7clRiTqfWdZy&sz=w600" alt="YS902N3V — Bộ 3 sản phẩm G (tròn): lô đựng giấy vệ sinh, vòng treo khăn &amp; thanh" loading="lazy">
  <div class="bd"><div class="code">YS902N3V</div>
  <div class="nm">Bộ 3 sản phẩm G (tròn): lô đựng giấy vệ sinh, vòng treo khăn &amp; thanh</div>
  <div class="price ">10.839.000 ₫</div></div></a><a class="card" href="../san-pham/YS902N5V.html"
  data-tech="" data-badges="" data-price="13490000"
  data-name="YS902N5V YS902N5V Bộ 5 sản phẩm G (tròn): lô đựng giấy vệ sinh, vòng treo khăn, móc áo Phụ kiện theo bộ Bộ 5 sản phẩm G: lô đựng giấy vệ sinh, vòng treo khăn, móc áo, thanh vắt khăn &amp; thanh vắt khăn 2 tầng YS902N5V cao cấp, chính hãng | TOTO YS902N5V YS902N5V">
- <img src="https://drive.google.com/thumbnail?id=1-Sxo0XZBC4jsmpK9uLC2uzsxOrAkXrMm&sz=w1600" alt="YS902N5V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-Sxo0XZBC4jsmpK9uLC2uzsxOrAkXrMm&sz=w600" alt="YS902N5V — Bộ 5 sản phẩm G (tròn): lô đựng giấy vệ sinh, vòng treo khăn, móc áo" loading="lazy">
  <div class="bd"><div class="code">YS902N5V</div>
  <div class="nm">Bộ 5 sản phẩm G (tròn): lô đựng giấy vệ sinh, vòng treo khăn, móc áo</div>
  <div class="price ">13.490.000 ₫</div></div></a><a class="card" href="../san-pham/YS903N3V.html"
  data-tech="" data-badges="" data-price="10839000"
  data-name="YS903N3V YS903N3V Bộ 3 sản phẩm G (vuông): lô đựng giấy vệ sinh, vòng treo khăn&amp; Phụ kiện theo bộ Bộ 3 sản phẩm G: lô đựng giấy vệ sinh, vòng treo khăn &amp; Thanh vắt khăn 2 tầng YS903N3V cao cấp, chính hãng | TOTO YS903N3V YS903N3V">
- <img src="https://drive.google.com/thumbnail?id=1l-xKl2rgge_1k7Sc74eNLeiKOLOoBR3v&sz=w1600" alt="YS903N3V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1l-xKl2rgge_1k7Sc74eNLeiKOLOoBR3v&sz=w600" alt="YS903N3V — Bộ 3 sản phẩm G (vuông): lô đựng giấy vệ sinh, vòng treo khăn&amp;" loading="lazy">
  <div class="bd"><div class="code">YS903N3V</div>
  <div class="nm">Bộ 3 sản phẩm G (vuông): lô đựng giấy vệ sinh, vòng treo khăn&amp;</div>
  <div class="price ">10.839.000 ₫</div></div></a><a class="card" href="../san-pham/YS903N5V.html"
  data-tech="" data-badges="" data-price="13490000"
  data-name="YS903N5V YS903N5V Bộ 5 sản phẩm G (vuông): lô đựng giấy vệ sinh, vòng treo khăn, móc Phụ kiện theo bộ Bộ 5 sản phẩm G: lô đựng giấy vệ sinh, vòng treo khăn, móc áo, thanh vắt khăn &amp; thanh vắt khăn 2 tầng YS903N5V cao cấp, chính hãng | TOTO YS903N5V YS903N5V">
- <img src="https://drive.google.com/thumbnail?id=1g1B3U5w5Lb9smTwLonbtSXGuo3gMcJbu&sz=w1600" alt="YS903N5V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1g1B3U5w5Lb9smTwLonbtSXGuo3gMcJbu&sz=w600" alt="YS903N5V — Bộ 5 sản phẩm G (vuông): lô đựng giấy vệ sinh, vòng treo khăn, móc" loading="lazy">
  <div class="bd"><div class="code">YS903N5V</div>
  <div class="nm">Bộ 5 sản phẩm G (vuông): lô đựng giấy vệ sinh, vòng treo khăn, móc</div>
  <div class="price ">13.490.000 ₫</div></div></a><a class="card" href="../san-pham/YT406S4RV.html"
  data-tech="" data-badges="" data-price="1011000"
  data-name="YT406S4RV YT406S4RV Phụ kiện theo bộ Thanh vắt khăn đơn YT406S4RV cao cấp, chính hãng | TOTO YT406S4RV YT406S4RV">
- <img src="https://drive.google.com/thumbnail?id=1y-RXHRMnu9g3l24-sjhC1yqd6HSW-xxN&sz=w1600" alt="YT406S4RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1y-RXHRMnu9g3l24-sjhC1yqd6HSW-xxN&sz=w600" alt="YT406S4RV" loading="lazy">
  <div class="bd"><div class="code">YT406S4RV</div>
- <div class="nm">YT406S4RV</div>
+ <div class="nm"></div>
  <div class="price ">1.011.000 ₫</div></div></a><a class="card" href="../san-pham/YT406S6RV.html"
  data-tech="" data-badges="Sale" data-price="1090000"
  data-name="YT406S6RV YT406S6RV Phụ kiện theo bộ Thanh vắt khăn đơn YT406S6RV cao cấp, chính hãng | TOTO YT406S6RV YT406S6RV">
- <img src="https://drive.google.com/thumbnail?id=19vk1nX8izf_J8RMUBAcBV1yqN1oLIeB1&sz=w1600" alt="YT406S6RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=19vk1nX8izf_J8RMUBAcBV1yqN1oLIeB1&sz=w600" alt="YT406S6RV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YT406S6RV</div>
- <div class="nm">YT406S6RV</div>
+ <div class="nm"></div>
  <div class="price ">1.090.000 ₫</div></div></a><a class="card" href="../san-pham/YT406W6V.html"
  data-tech="" data-badges="" data-price="1836000"
  data-name="YT406W6V YT406W6V Phụ kiện theo bộ Thanh vắt khăn đôi L YT406W6V cao cấp, chính hãng | TOTO YT406W6V YT406W6V">
- <img src="https://drive.google.com/thumbnail?id=14THBkGUCNx-GP20JAko9Q9yz0dc_-RAv&sz=w1600" alt="YT406W6V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14THBkGUCNx-GP20JAko9Q9yz0dc_-RAv&sz=w600" alt="YT406W6V" loading="lazy">
  <div class="bd"><div class="code">YT406W6V</div>
- <div class="nm">YT406W6V</div>
+ <div class="nm"></div>
  <div class="price ">1.836.000 ₫</div></div></a><a class="card" href="../san-pham/YT408S4RV.html"
  data-tech="" data-badges="" data-price="1011000"
  data-name="YT408S4RV YT408S4RV Phụ kiện theo bộ Thanh vắt khăn YT408S4RV cao cấp, chính hãng | TOTO YT408S4RV YT408S4RV">
- <img src="https://drive.google.com/thumbnail?id=1cLxkhEGSQDmemzWXFgakXC43FB1ZH_GF&sz=w1600" alt="YT408S4RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cLxkhEGSQDmemzWXFgakXC43FB1ZH_GF&sz=w600" alt="YT408S4RV" loading="lazy">
  <div class="bd"><div class="code">YT408S4RV</div>
- <div class="nm">YT408S4RV</div>
+ <div class="nm"></div>
  <div class="price ">1.011.000 ₫</div></div></a><a class="card" href="../san-pham/YT408S6RV.html"
  data-tech="" data-badges="Sale" data-price="1090000"
  data-name="YT408S6RV YT408S6RV Phụ kiện theo bộ Thanh vắt khăn YT408S6RV cao cấp, chính hãng | TOTO YT408S6RV YT408S6RV">
- <img src="https://drive.google.com/thumbnail?id=15JO0DogCXOSLOlC3yoCjdKVshuf4tkCf&sz=w1600" alt="YT408S6RV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=15JO0DogCXOSLOlC3yoCjdKVshuf4tkCf&sz=w600" alt="YT408S6RV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YT408S6RV</div>
- <div class="nm">YT408S6RV</div>
+ <div class="nm"></div>
  <div class="price ">1.090.000 ₫</div></div></a><a class="card" href="../san-pham/YT408W6V.html"
  data-tech="" data-badges="" data-price="1836000"
  data-name="YT408W6V YT408W6V Phụ kiện theo bộ Thanh vắt khăn YT408W6V cao cấp, chính hãng | TOTO YT408W6V YT408W6V">
- <img src="https://drive.google.com/thumbnail?id=1CjjhrXqOYjGNU-I3cQwmJFd8-ZxPRoGz&sz=w1600" alt="YT408W6V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1CjjhrXqOYjGNU-I3cQwmJFd8-ZxPRoGz&sz=w600" alt="YT408W6V" loading="lazy">
  <div class="bd"><div class="code">YT408W6V</div>
- <div class="nm">YT408W6V</div>
+ <div class="nm"></div>
  <div class="price ">1.836.000 ₫</div></div></a><a class="card" href="../san-pham/YT902S4V.html"
  data-tech="" data-badges="Sale" data-price="1924000"
  data-name="YT902S4V YT902S4V Phụ kiện theo bộ YT902S4V YT902S4V">
- <img src="https://drive.google.com/thumbnail?id=1Kbpg6JPKoiunqysaTYe5DZdZMHKHnGeq&sz=w1600" alt="YT902S4V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Kbpg6JPKoiunqysaTYe5DZdZMHKHnGeq&sz=w600" alt="YT902S4V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YT902S4V</div>
- <div class="nm">YT902S4V</div>
+ <div class="nm"></div>
  <div class="price ">1.924.000 ₫</div></div></a><a class="card" href="../san-pham/YT902S6V.html"
  data-tech="" data-badges="Sale" data-price="2111000"
  data-name="YT902S6V YT902S6V Phụ kiện theo bộ Thanh vắt khăn G YT902S6V cao cấp, chính hãng | TOTO YT902S6V YT902S6V">
- <img src="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w1600" alt="YT902S6V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w600" alt="YT902S6V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YT902S6V</div>
- <div class="nm">YT902S6V</div>
+ <div class="nm"></div>
  <div class="price ">2.111.000 ₫</div></div></a><a class="card" href="../san-pham/YT903S4V.html"
  data-tech="" data-badges="" data-price="1924000"
  data-name="YT903S4V YT903S4V Phụ kiện theo bộ Thanh vắt khăn đơn YT903S4V cao cấp, chính hãng | TOTO YT903S4V YT903S4V">
- <img src="https://drive.google.com/thumbnail?id=1buIuttFreK38p5FOGBhmO98rQaC6BSyM&sz=w1600" alt="YT903S4V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1buIuttFreK38p5FOGBhmO98rQaC6BSyM&sz=w600" alt="YT903S4V" loading="lazy">
  <div class="bd"><div class="code">YT903S4V</div>
- <div class="nm">YT903S4V</div>
+ <div class="nm"></div>
  <div class="price ">1.924.000 ₫</div></div></a><a class="card" href="../san-pham/YT903S6V.html"
  data-tech="" data-badges="Sale" data-price="2111000"
  data-name="YT903S6V YT903S6V Phụ kiện theo bộ Thanh vắt khăn đơn YT903S6V cao cấp, chính hãng | TOTO YT903S6V YT903S6V">
- <img src="https://drive.google.com/thumbnail?id=1iy8oJD8c2_Sm6Vsz6E5CvpEjqPCrkgfD&sz=w1600" alt="YT903S6V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1iy8oJD8c2_Sm6Vsz6E5CvpEjqPCrkgfD&sz=w600" alt="YT903S6V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YT903S6V</div>
- <div class="nm">YT903S6V</div>
+ <div class="nm"></div>
  <div class="price ">2.111.000 ₫</div></div></a><a class="card" href="../san-pham/YTS406BV.html"
  data-tech="" data-badges="Sale" data-price="2995000"
  data-name="YTS406BV YTS406BV Phụ kiện theo bộ Thanh vắt khăn 2 tầng L YTS406BV cao cấp, chính hãng | TOTO YTS406BV YTS406BV">
- <img src="https://drive.google.com/thumbnail?id=1DINQkp9_BCJFEbxHDUZDqjtfv9m_udsS&sz=w1600" alt="YTS406BV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DINQkp9_BCJFEbxHDUZDqjtfv9m_udsS&sz=w600" alt="YTS406BV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTS406BV</div>
- <div class="nm">YTS406BV</div>
+ <div class="nm"></div>
  <div class="price ">2.995.000 ₫</div></div></a><a class="card" href="../san-pham/YTS408BV.html"
  data-tech="" data-badges="Sale" data-price="2995000"
  data-name="YTS408BV YTS408BV Phụ kiện theo bộ Thanh vắt khăn YTS408BV cao cấp, chính hãng | TOTO YTS408BV YTS408BV">
- <img src="https://drive.google.com/thumbnail?id=1U-5sLlx8kfVYY2CqpXQyethL0Km_mlts&sz=w1600" alt="YTS408BV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1U-5sLlx8kfVYY2CqpXQyethL0Km_mlts&sz=w600" alt="YTS408BV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTS408BV</div>
- <div class="nm">YTS408BV</div>
+ <div class="nm"></div>
  <div class="price ">2.995.000 ₫</div></div></a><a class="card" href="../san-pham/YTS902BV.html"
  data-tech="" data-badges="Sale" data-price="7501000"
  data-name="YTS902BV YTS902BV Phụ kiện theo bộ Thanh vắt khăn 2 tầng G YTS902BV cao cấp, chính hãng | TOTO YTS902BV YTS902BV">
- <img src="https://drive.google.com/thumbnail?id=1OPdljEF3uW901AsADRkKy_Twdi5U75-Y&sz=w1600" alt="YTS902BV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1OPdljEF3uW901AsADRkKy_Twdi5U75-Y&sz=w600" alt="YTS902BV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTS902BV</div>
- <div class="nm">YTS902BV</div>
+ <div class="nm"></div>
  <div class="price ">7.501.000 ₫</div></div></a><a class="card" href="../san-pham/YTS903BV.html"
  data-tech="" data-badges="Sale" data-price="7501000"
  data-name="YTS903BV YTS903BV Phụ kiện theo bộ Kệ kèm thanh vắt khăn YTS903BV cao cấp, chính hãng | TOTO YTS903BV YTS903BV">
- <img src="https://drive.google.com/thumbnail?id=1dS1BMpox-848o4M71fB_0Xd6wN_mf3yv&sz=w1600" alt="YTS903BV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1dS1BMpox-848o4M71fB_0Xd6wN_mf3yv&sz=w600" alt="YTS903BV" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTS903BV</div>
- <div class="nm">YTS903BV</div>
+ <div class="nm"></div>
  <div class="price ">7.501.000 ₫</div></div></a><a class="card" href="../san-pham/YTT406V.html"
  data-tech="" data-badges="Sale" data-price="795000"
  data-name="YTT406V YTT406V Phụ kiện theo bộ Vòng treo khăn L YTT406V cao cấp, chính hãng | TOTO YTT406V YTT406V">
- <img src="https://drive.google.com/thumbnail?id=1T1mxKsn7P3Ty7ixnKZIXIMhsNwiuyYX7&sz=w1600" alt="YTT406V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1T1mxKsn7P3Ty7ixnKZIXIMhsNwiuyYX7&sz=w600" alt="YTT406V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTT406V</div>
- <div class="nm">YTT406V</div>
+ <div class="nm"></div>
  <div class="price ">795.000 ₫</div></div></a><a class="card" href="../san-pham/YTT408V.html"
  data-tech="" data-badges="Sale" data-price="795000"
  data-name="YTT408V YTT408V Phụ kiện theo bộ Vòng treo khăn L YTT408V cao cấp, chính hãng | TOTO YTT408V YTT408V">
- <img src="https://drive.google.com/thumbnail?id=12wJn2O1uREWouLhGF9-jI7XOx7Ei1qpi&sz=w1600" alt="YTT408V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=12wJn2O1uREWouLhGF9-jI7XOx7Ei1qpi&sz=w600" alt="YTT408V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTT408V</div>
- <div class="nm">YTT408V</div>
+ <div class="nm"></div>
  <div class="price ">795.000 ₫</div></div></a><a class="card" href="../san-pham/YTT902V.html"
  data-tech="" data-badges="Sale" data-price="1767000"
  data-name="YTT902V YTT902V Phụ kiện theo bộ YTT902V YTT902V">
- <img src="https://drive.google.com/thumbnail?id=1BocEXlJLhIgmpydi_X2-2U2xnKZ9plG7&sz=w1600" alt="YTT902V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1BocEXlJLhIgmpydi_X2-2U2xnKZ9plG7&sz=w600" alt="YTT902V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTT902V</div>
- <div class="nm">YTT902V</div>
+ <div class="nm"></div>
  <div class="price ">1.767.000 ₫</div></div></a><a class="card" href="../san-pham/YTT903V.html"
  data-tech="" data-badges="Sale" data-price="1767000"
  data-name="YTT903V YTT903V Phụ kiện theo bộ Vòng treo khăn G YTT903V cao cấp, chính hãng | TOTO YTT903V YTT903V">
- <img src="https://drive.google.com/thumbnail?id=1pfpTIJzdDUIo9cs7ktsoQXTTP1IpmO_8&sz=w1600" alt="YTT903V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1pfpTIJzdDUIo9cs7ktsoQXTTP1IpmO_8&sz=w600" alt="YTT903V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">YTT903V</div>
- <div class="nm">YTT903V</div>
+ <div class="nm"></div>
  <div class="price ">1.767.000 ₫</div></div></a><a class="card" href="../san-pham/TS113A2V2.html"
  data-tech="" data-badges="" data-price="1217000"
  data-name="TS113A2V2 TS113A2V2 Phụ kiện theo bộ TS113A2V2 TS113A2V2">
  
  <div class="bd"><div class="code">TS113A2V2</div>
- <div class="nm">TS113A2V2</div>
+ <div class="nm"></div>
  <div class="price ">1.217.000 ₫</div></div></a></div><script>
 function applyF(){
   var techs=[...document.querySelectorAll('.f-tech:checked')].map(e=>e.value);
@@ -364,6 +384,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Van tiểu nam | TOTO Phú Cường</title>
+<meta name="description" content="Van tiểu nam TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 11 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/van-tieu-nam.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/van-tieu-nam.html">
+<meta property="og:title" content="Van tiểu nam | TOTO Phú Cường"><meta property="og:description" content="Van tiểu nam TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 11 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Van tiểu nam</nav><div class="wrap"><h1>Van tiểu nam</h1><p class="sub">11 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="tiết kiệm nước"> TIẾT KIỆM NƯỚC</label><label><input type="checkbox" class="f-tech" value="tự động xả"> TỰ ĐỘNG XẢ</label>
@@ -47,67 +67,67 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/DU601N.html"
  data-tech="" data-badges="" data-price="1973000"
  data-name="DU601N DU601N Van nhấn tiểu nam Van tiểu nam Van nhấn tiểu nam DU601N cao cấp, chính hãng | TOTO DU601N DU601N">
- <img src="https://drive.google.com/thumbnail?id=1Wi5UZRvse-Po7MInZHNIs6AK7vErpWOi&sz=w1600" alt="DU601N" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Wi5UZRvse-Po7MInZHNIs6AK7vErpWOi&sz=w600" alt="DU601N — Van nhấn tiểu nam" loading="lazy">
  <div class="bd"><div class="code">DU601N</div>
  <div class="nm">Van nhấn tiểu nam</div>
  <div class="price ">1.973.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UE.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="10937000"
  data-name="DUE126UE DUE126UEA Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với Van tiểu nam Van xả cảm ứng tiểu nam âm tường (loại dùng điện) DUE126UEA cao cấp, chính hãng | TOTO DUE126UE DUE126UEA">
- <img src="https://drive.google.com/thumbnail?id=1-hXFKq6CqbnTwBXMSWAtbYaJuuPDu55l&sz=w1600" alt="DUE126UE" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-hXFKq6CqbnTwBXMSWAtbYaJuuPDu55l&sz=w600" alt="DUE126UE — Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UE</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với</div>
  <div class="price ">10.937.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UEA.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="10937000"
  data-name="DUE126UEA DUE126UEA Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với Van tiểu nam DUE126UEA DUE126UEA">
- <img src="https://drive.google.com/thumbnail?id=1_ICha5WxCFpwrQP8LtfT6KsyT4XF-2V1&sz=w1600" alt="DUE126UEA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_ICha5WxCFpwrQP8LtfT6KsyT4XF-2V1&sz=w600" alt="DUE126UEA — Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UEA</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với</div>
  <div class="price ">10.937.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UK.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="9170000"
  data-name="DUE126UK DUE126UKA Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với Van tiểu nam Van xả cảm ứng tiểu nam âm tường (loại dùng pin) DUE126UKA cao cấp, chính hãng | TOTO DUE126UK DUE126UKA">
- <img src="https://drive.google.com/thumbnail?id=1sVo2RajupMOV7PblFUtpVEwwyu1l9j4p&sz=w1600" alt="DUE126UK" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1sVo2RajupMOV7PblFUtpVEwwyu1l9j4p&sz=w600" alt="DUE126UK — Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UK</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với</div>
  <div class="price ">9.170.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UKA.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="9170000"
  data-name="DUE126UKA DUE126UKA Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với Van tiểu nam Van xả cảm ứng tiểu nam âm tường (loại dùng pin) DUE126UKA cao cấp, chính hãng | TOTO DUE126UKA DUE126UKA">
- <img src="https://drive.google.com/thumbnail?id=16fcPeq_m7ezcE0km3wZdrrQu0W9CI9Xq&sz=w1600" alt="DUE126UKA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=16fcPeq_m7ezcE0km3wZdrrQu0W9CI9Xq&sz=w600" alt="DUE126UKA — Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UKA</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với</div>
  <div class="price ">9.170.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UPEA.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="10181000"
  data-name="DUE126UPEA DUE126UPEA Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với Van tiểu nam Van xả cảm ứng tiểu nam âm tường (loại dùng điện) DUE126UPEA cao cấp, chính hãng | TOTO DUE126UPEA DUE126UPEA">
- <img src="https://drive.google.com/thumbnail?id=1DztZea72ER_lEx3iBeoL3vNBZ4RZ1Vvx&sz=w1600" alt="DUE126UPEA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1DztZea72ER_lEx3iBeoL3vNBZ4RZ1Vvx&sz=w600" alt="DUE126UPEA — Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UPEA</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (220V) (dùng cho tiểu nam với</div>
  <div class="price ">10.181.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UPK.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="8188000"
  data-name="DUE126UPK DUE126UPKA Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với Van tiểu nam Van xả cảm ứng tiểu nam âm tường (loại dùng pin) DUE126UPKA cao cấp, chính hãng | TOTO DUE126UPK DUE126UPKA">
- <img src="https://drive.google.com/thumbnail?id=1H5wph0Q9RW29N4fJVkOvSNjDeIrDOHGx&sz=w1600" alt="DUE126UPK" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1H5wph0Q9RW29N4fJVkOvSNjDeIrDOHGx&sz=w600" alt="DUE126UPK — Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UPK</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với</div>
  <div class="price ">8.188.000 ₫</div></div></a><a class="card" href="../san-pham/DUE126UPKA.html"
  data-tech="tự động xả tiết kiệm nước" data-badges="" data-price="8188000"
  data-name="DUE126UPKA DUE126UPKA Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với Van tiểu nam Van xả cảm ứng tiểu nam âm tường (loại dùng pin) DUE126UPKA cao cấp, chính hãng | TOTO DUE126UPKA DUE126UPKA">
- <img src="https://drive.google.com/thumbnail?id=1rpewqzF62dKLyU1JffK7nw2AJ2P0fYWN&sz=w1600" alt="DUE126UPKA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1rpewqzF62dKLyU1JffK7nw2AJ2P0fYWN&sz=w600" alt="DUE126UPKA — Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với" loading="lazy">
  <div class="bd"><div class="code">DUE126UPKA</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (dùng pin) (dùng cho tiểu nam với</div>
  <div class="price ">8.188.000 ₫</div></div></a><a class="card" href="../san-pham/DUE137PBK.html"
  data-tech="tự động xả" data-badges="" data-price="6745000"
  data-name="DUE137PBK DUE137PBK Van cảm ứng tiểu nam (dùng pin) (dùng cho tiểu nam với đường cấp Van tiểu nam Van cảm ứng tiểu nam dương tường (Dùng cho tiểu nam với đường cấp nước phía trên) DUE137PBK cao cấp, chính hãng | TOTO DUE137PBK DUE137PBK">
- <img src="https://drive.google.com/thumbnail?id=14PVi5Y5WuXSkXGX6g5eh6WW_GFalcaY3&sz=w1600" alt="DUE137PBK" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14PVi5Y5WuXSkXGX6g5eh6WW_GFalcaY3&sz=w600" alt="DUE137PBK — Van cảm ứng tiểu nam (dùng pin) (dùng cho tiểu nam với đường cấp" loading="lazy">
  <div class="bd"><div class="code">DUE137PBK</div>
  <div class="nm">Van cảm ứng tiểu nam (dùng pin) (dùng cho tiểu nam với đường cấp</div>
  <div class="price ">6.745.000 ₫</div></div></a><a class="card" href="../san-pham/TTUE602AN.html"
  data-tech="tự động xả" data-badges="" data-price="10319000"
  data-name="TTUE602AN TTUE602AN Van cảm ứng tiểu nam âm tường (220V) Van tiểu nam Van cảm ứng tiểu nam âm tường TTUE602AN cao cấp, chính hãng | TOTO TTUE602AN TTUE602AN">
- <img src="https://drive.google.com/thumbnail?id=1-INgloVujSHjLzvAj-2WO60_FyuPOn5f&sz=w1600" alt="TTUE602AN" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1-INgloVujSHjLzvAj-2WO60_FyuPOn5f&sz=w600" alt="TTUE602AN — Van cảm ứng tiểu nam âm tường (220V)" loading="lazy">
  <div class="bd"><div class="code">TTUE602AN</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (220V)</div>
  <div class="price ">10.319.000 ₫</div></div></a><a class="card" href="../san-pham/TTUE602DN.html"
  data-tech="tự động xả" data-badges="" data-price="9160000"
  data-name="TTUE602DN TTUE602DN Van cảm ứng tiểu nam âm tường (dùng pin) Van tiểu nam Van cảm ứng tiểu nam âm tường TTUE602DN cao cấp, chính hãng | TOTO TTUE602DN TTUE602DN">
- <img src="https://drive.google.com/thumbnail?id=1i1rDnY-r5FvP9p8NGNnf7GhU9NXT7HSy&sz=w1600" alt="TTUE602DN" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1i1rDnY-r5FvP9p8NGNnf7GhU9NXT7HSy&sz=w600" alt="TTUE602DN — Van cảm ứng tiểu nam âm tường (dùng pin)" loading="lazy">
  <div class="bd"><div class="code">TTUE602DN</div>
  <div class="nm">Van cảm ứng tiểu nam âm tường (dùng pin)</div>
  <div class="price ">9.160.000 ₫</div></div></a></div><script>
@@ -184,6 +204,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

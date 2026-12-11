@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>TTLR302F | TOTO Phú Cường</title>
-<link rel="stylesheet" href="../assets/site.css"></head><body>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>TTLR302F — Vòi thấp REI-S | TOTO Phú Cường</title>
+<meta name="description" content="TTLR302F — Vòi thấp REI-S. Giá bán lẻ đề xuất 3.319.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/san-pham/TTLR302F.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/san-pham/TTLR302F.html">
+<meta property="og:title" content="TTLR302F — Vòi thấp REI-S | TOTO Phú Cường"><meta property="og:description" content="TTLR302F — Vòi thấp REI-S. Giá bán lẻ đề xuất 3.319.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><meta property="og:type" content="product"><meta property="og:locale" content="vi_VN"><meta property="og:image" content="https://drive.google.com/thumbnail?id=1NC8XxzCIM0CrdIdBpRD1yv88uUF6liwl&sz=w1200">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "TTLR302F — Vòi thấp REI-S", "sku": "TTLR302F", "brand": {"@type": "Brand", "name": "TOTO"}, "description": "TTLR302F — Vòi thấp REI-S. Giá bán lẻ đề xuất 3.319.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534.", "image": "https://drive.google.com/thumbnail?id=1NC8XxzCIM0CrdIdBpRD1yv88uUF6liwl&sz=w1200", "offers": {"@type": "Offer", "url": "https://phucuongttc-demo.vercel.app/san-pham/TTLR302F.html", "priceCurrency": "VND", "price": 3319000}}</script></head><body>
 
 <header class="main"><div class="hwrap">
 <a class="brand" href="../index.html">SIÊU THỊ NỘI THẤT <span>PHÚ CƯỜNG</span></a>
@@ -20,28 +23,45 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/voi-sen.html">Vòi, sen</a> &gt; TTLR302F</nav><div class="wrap"><script>window.PROD={ma:"TTLR302F",ten:"Vòi thấp REI-S",gia:3319000,dir:"TTLR302F",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
- <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1NC8XxzCIM0CrdIdBpRD1yv88uUF6liwl&sz=w1600">
- <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1NC8XxzCIM0CrdIdBpRD1yv88uUF6liwl&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1wGlWp_1s0s8cBNl6IM8aryVYXlArU9OD&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
- <div><div><span class="badge sale">Sale</span></div><h1>TTLR302F-1NR</h1>
+ <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1NC8XxzCIM0CrdIdBpRD1yv88uUF6liwl&sz=w1200" alt="TTLR302F — Vòi thấp REI-S">
+ <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1NC8XxzCIM0CrdIdBpRD1yv88uUF6liwl&sz=w200" alt="TTLR302F — Vòi thấp REI-S" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1wGlWp_1s0s8cBNl6IM8aryVYXlArU9OD&sz=w200" alt="TTLR302F — Vòi thấp REI-S" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"></div></div>
+ <div><div><span class="badge sale">Sale</span></div><h1>TTLR302F — Vòi thấp REI-S</h1>
  <p><b>Mã sản phẩm:</b> TTLR302F</p>
  
  <p class="price" style="font-size:23px">Giá bán lẻ đề xuất: 3.319.000 ₫</p>
@@ -61,25 +81,25 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
  <h2>Sản phẩm tương tự</h2><div class="grid"><a class="card" href="../san-pham/TBG01001B.html"
  data-tech="" data-badges="" data-price="3063000"
  data-name="TBG01001B TBG01001B Vòi, sen Vòi xả bồn GO TBG01001B cao cấp, chính hãng | TOTO TBG01001B TBG01001B TBG01001B">
- <img src="https://drive.google.com/thumbnail?id=1TfiHsM7Rh5FXd1jglCII1Bp7kldu53d1&sz=w1600" alt="TBG01001B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1TfiHsM7Rh5FXd1jglCII1Bp7kldu53d1&sz=w600" alt="TBG01001B" loading="lazy">
  <div class="bd"><div class="code">TBG01001B</div>
- <div class="nm">TBG01001B</div>
+ <div class="nm"></div>
  <div class="price ">3.063.000 ₫</div></div></a><a class="card" href="../san-pham/TBG01302VA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="6392000"
  data-name="TBG01302VA TBG01302VA Bộ sen vòi nóng lạnh GO — Bát sen massage 4 chế độ Vòi, sen Sen tắm nóng lạnh GO TBG01302VA cao cấp, chính hãng | TOTO TBG01302VA TBG01302VA">
- <img src="https://drive.google.com/thumbnail?id=1xihMlOY9sNjQpkPkD9HXuWs9zrH5Oj1Q&sz=w1600" alt="TBG01302VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xihMlOY9sNjQpkPkD9HXuWs9zrH5Oj1Q&sz=w600" alt="TBG01302VA — Bộ sen vòi nóng lạnh GO — Bát sen massage 4 chế độ" loading="lazy">
  <div class="bd"><div class="code">TBG01302VA</div>
  <div class="nm">Bộ sen vòi nóng lạnh GO — Bát sen massage 4 chế độ</div>
  <div class="price ">6.392.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02001B.html"
  data-tech="" data-badges="Sale" data-price="2710000"
  data-name="TBG02001B TBG02001B Vòi, sen Vòi xả bồn GR TBG02001B cao cấp, chính hãng | TOTO TBG02001B TBG02001B TBG02001B">
- <img src="https://drive.google.com/thumbnail?id=168FQP0ykMyN6vxTtjb8qdG_mhsg4lEQ_&sz=w1600" alt="TBG02001B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=168FQP0ykMyN6vxTtjb8qdG_mhsg4lEQ_&sz=w600" alt="TBG02001B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBG02001B</div>
- <div class="nm">TBG02001B</div>
+ <div class="nm"></div>
  <div class="price ">2.710.000 ₫</div></div></a><a class="card" href="../san-pham/TBG02302VA.html"
  data-tech="tay gạt siêu êm" data-badges="" data-price="5940000"
  data-name="TBG02302VA TBG02302VA Bộ sen vòi nóng lạnh GR — Bát sen massage 4 chế độ Vòi, sen TBG02302VA TBG02302VA TBG02302VA#PARENT">
- <img src="https://drive.google.com/thumbnail?id=1By165ymovslxrCHisGPEioIupC1c1peK&sz=w1600" alt="TBG02302VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1By165ymovslxrCHisGPEioIupC1c1peK&sz=w600" alt="TBG02302VA — Bộ sen vòi nóng lạnh GR — Bát sen massage 4 chế độ" loading="lazy">
  <div class="bd"><div class="code">TBG02302VA</div>
  <div class="nm">Bộ sen vòi nóng lạnh GR — Bát sen massage 4 chế độ</div>
  <div class="price ">5.940.000 ₫</div></div></a></div>
@@ -153,6 +173,8 @@ document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

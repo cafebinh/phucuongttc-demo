@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>TBG10304VA | TOTO Phú Cường</title>
-<link rel="stylesheet" href="../assets/site.css"></head><body>
+<meta name="description" content="TBG10304VA. Giá bán lẻ đề xuất 10.142.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/san-pham/TBG10304VA.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/san-pham/TBG10304VA.html">
+<meta property="og:title" content="TBG10304VA | TOTO Phú Cường"><meta property="og:description" content="TBG10304VA. Giá bán lẻ đề xuất 10.142.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><meta property="og:type" content="product"><meta property="og:locale" content="vi_VN"><meta property="og:image" content="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w1200">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "TBG10304VA", "sku": "TBG10304VA", "brand": {"@type": "Brand", "name": "TOTO"}, "description": "TBG10304VA. Giá bán lẻ đề xuất 10.142.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534.", "image": "https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w1200", "offers": {"@type": "Offer", "url": "https://phucuongttc-demo.vercel.app/san-pham/TBG10304VA.html", "priceCurrency": "VND", "price": 10142000}}</script></head><body>
 
 <header class="main"><div class="hwrap">
 <a class="brand" href="../index.html">SIÊU THỊ NỘI THẤT <span>PHÚ CƯỜNG</span></a>
@@ -20,28 +23,45 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
-<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm</a> &gt; TBG10304VA</nav><div class="wrap"><script>window.PROD={ma:"TBG10304VA",ten:"TBG10304VA/TBN01001B",gia:10142000,dir:"TBG10304VA",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
- <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w1600">
- <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1Tp2UfzVgj_S25oZoQIhUVMZou_2NKA9-&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
- <div><div></div><h1>TBG10304VA/TBN01001B</h1>
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm</a> &gt; TBG10304VA</nav><div class="wrap"><script>window.PROD={ma:"TBG10304VA",ten:"",gia:10142000,dir:"TBG10304VA",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
+ <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w1200" alt="TBG10304VA">
+ <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1SZYEkaqpOxEZbKq2xEcblOp3nnMHU7aD&sz=w200" alt="TBG10304VA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1Tp2UfzVgj_S25oZoQIhUVMZou_2NKA9-&sz=w200" alt="TBG10304VA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"></div></div>
+ <div><div></div><h1>TBG10304VA</h1>
  <p><b>Mã sản phẩm:</b> TBG10304VA</p>
  
  <p class="price" style="font-size:23px">Giá bán lẻ đề xuất: 10.142.000 ₫</p>
@@ -56,39 +76,39 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
  
  </div>
  <div class="tabpane"><ul><li>Công nghệ gạt êm ái</li><li>Thiết kế sang trọng, tinh tế</li><li>Lớp mạ Nickel dày gấp 3 lần, chống ăn mòn cao</li></ul></div>
- <div class="tabpane"><p>TBG10304VA/TBN01001B. Công nghệ gạt êm ái. Thiết kế sang trọng, tinh tế. Lớp mạ Nickel dày gấp 3 lần, chống ăn mòn cao.</p>
+ <div class="tabpane"><p>Công nghệ gạt êm ái. Thiết kế sang trọng, tinh tế. Lớp mạ Nickel dày gấp 3 lần, chống ăn mòn cao.</p>
  </div></div>
  <h2>Sản phẩm tương tự</h2><div class="grid"><a class="card" href="../san-pham/TBG150H0A.html"
  data-tech="" data-badges="New" data-price="9190000"
  data-name="TBG150H0A TBG150H0A Vòi, sen Vòi xả bồn TBG150H0A cao cấp, chính hãng | TOTO TBG150H0A TBG150H0A TBG150H0A">
- <img src="https://drive.google.com/thumbnail?id=1uuFjzokYR4KnAg37xN5qkSt8fOm9v-My&sz=w1600" alt="TBG150H0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1uuFjzokYR4KnAg37xN5qkSt8fOm9v-My&sz=w600" alt="TBG150H0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBG150H0A</div>
- <div class="nm">TBG150H0A</div>
+ <div class="nm"></div>
  <div class="price ">9.190.000 ₫</div></div></a><a class="card" href="../san-pham/TBG152G0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="63681000"
  data-name="TBG152G0A TBG152G0A Vòi, sen Vòi xả bồn TBG152G0A cao cấp, chính hãng | TOTO TBG152G0A TBG152G0A TBG152G0A">
- <img src="https://drive.google.com/thumbnail?id=11JIJKsSZKaCtfJqY8w6TV6bEGE14Ju0L&sz=w1600" alt="TBG152G0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=11JIJKsSZKaCtfJqY8w6TV6bEGE14Ju0L&sz=w600" alt="TBG152G0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBG152G0A</div>
- <div class="nm">TBG152G0A</div>
+ <div class="nm"></div>
  <div class="price ">63.681.000 ₫</div></div></a><a class="card" href="../san-pham/TBG153F0A.html"
  data-tech="" data-badges="" data-price="44251000"
  data-name="TBG153F0A TBG153F0A Vòi, sen Vòi xả bồn TBG153F0A cao cấp, chính hãng | TOTO TBG153F0A TBG153F0A TBG153F0A">
- <img src="https://drive.google.com/thumbnail?id=1IE5EPvYv2O85aStvW2nswP7T8cfqHDhF&sz=w1600" alt="TBG153F0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1IE5EPvYv2O85aStvW2nswP7T8cfqHDhF&sz=w600" alt="TBG153F0A" loading="lazy">
  <div class="bd"><div class="code">TBG153F0A</div>
- <div class="nm">TBG153F0A</div>
+ <div class="nm"></div>
  <div class="price ">44.251.000 ₫</div></div></a><a class="card" href="../san-pham/TBG152E0A.html"
  data-tech="tay gạt siêu êm" data-badges="New" data-price="29563000"
  data-name="TBG152E0A TBG152E0A Vòi, sen Vòi xả bồn TBG152E0A cao cấp, chính hãng | TOTO TBG152E0A TBG152E0A TBG152E0A">
- <img src="https://drive.google.com/thumbnail?id=1Juv2irXxP-4mNJjcAlzO19y8pX-G41Fw&sz=w1600" alt="TBG152E0A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Juv2irXxP-4mNJjcAlzO19y8pX-G41Fw&sz=w600" alt="TBG152E0A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBG152E0A</div>
- <div class="nm">TBG152E0A</div>
+ <div class="nm"></div>
  <div class="price ">29.563.000 ₫</div></div></a></div>
  <p class="src">Nguồn dữ liệu: trang sản phẩm TOTO Việt Nam (https://vn.toto.com/tbg10304va-tbn01001b-5969/), thu thập ngày 2026-12-02. Giá niêm yết theo giá đề xuất của TOTO Việt Nam.</p>
  <script>function tab(i){document.querySelectorAll('.tabpane').forEach((p,j)=>p.classList.toggle('on',i==j));
 document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('on',i==j));}</script><script>
 (function(){
   try{
-    var item={c:"TBG10304VA",n:"TBG10304VA/TBN01001B",
+    var item={c:"TBG10304VA",n:"",
       p:"10.142.000 ₫",u:"TBG10304VA.html",
       i:(document.getElementById('mainimg')||{}).src||''};
     var r=JSON.parse(localStorage.getItem('pc_recent')||'[]').filter(function(x){return x.c!==item.c;});
@@ -153,6 +173,8 @@ document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

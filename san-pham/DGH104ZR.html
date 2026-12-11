@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>DGH104ZR | TOTO Phú Cường</title>
-<link rel="stylesheet" href="../assets/site.css"></head><body>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DGH104ZR — Bát sen mạ , đóng gói | TOTO Phú Cường</title>
+<meta name="description" content="DGH104ZR — Bát sen mạ , đóng gói. Giá bán lẻ đề xuất 1.031.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/san-pham/DGH104ZR.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/san-pham/DGH104ZR.html">
+<meta property="og:title" content="DGH104ZR — Bát sen mạ , đóng gói | TOTO Phú Cường"><meta property="og:description" content="DGH104ZR — Bát sen mạ , đóng gói. Giá bán lẻ đề xuất 1.031.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><meta property="og:type" content="product"><meta property="og:locale" content="vi_VN"><meta property="og:image" content="https://drive.google.com/thumbnail?id=19t76J0N2609BDu7OujlKFNHFtorwH2Vn&sz=w1200">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "DGH104ZR — Bát sen mạ , đóng gói", "sku": "DGH104ZR", "brand": {"@type": "Brand", "name": "TOTO"}, "description": "DGH104ZR — Bát sen mạ , đóng gói. Giá bán lẻ đề xuất 1.031.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534.", "image": "https://drive.google.com/thumbnail?id=19t76J0N2609BDu7OujlKFNHFtorwH2Vn&sz=w1200", "offers": {"@type": "Offer", "url": "https://phucuongttc-demo.vercel.app/san-pham/DGH104ZR.html", "priceCurrency": "VND", "price": 1031000}}</script></head><body>
 
 <header class="main"><div class="hwrap">
 <a class="brand" href="../index.html">SIÊU THỊ NỘI THẤT <span>PHÚ CƯỜNG</span></a>
@@ -20,28 +23,45 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/bat-sen.html">Bát sen</a> &gt; DGH104ZR</nav><div class="wrap"><script>window.PROD={ma:"DGH104ZR",ten:"Bát sen mạ , đóng gói",gia:1031000,dir:"DGH104ZR",img:"img/anh-01.png"};</script><div class="layout"><div class="gal">
- <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=19t76J0N2609BDu7OujlKFNHFtorwH2Vn&sz=w1600">
- <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=19t76J0N2609BDu7OujlKFNHFtorwH2Vn&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
- <div><div></div><h1>DGH104ZR</h1>
+ <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=19t76J0N2609BDu7OujlKFNHFtorwH2Vn&sz=w1200" alt="DGH104ZR — Bát sen mạ , đóng gói">
+ <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=19t76J0N2609BDu7OujlKFNHFtorwH2Vn&sz=w200" alt="DGH104ZR — Bát sen mạ , đóng gói" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"></div></div>
+ <div><div></div><h1>DGH104ZR — Bát sen mạ , đóng gói</h1>
  <p><b>Mã sản phẩm:</b> DGH104ZR</p>
  
  <p class="price" style="font-size:23px">Giá bán lẻ đề xuất: 1.031.000 ₫</p>
@@ -61,25 +81,25 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
  <h2>Sản phẩm tương tự</h2><div class="grid"><a class="card" href="../san-pham/TBW01035V.html"
  data-tech="comfort wave | massage êm dịu warm spa | bát sen mist spa" data-badges="New Sale" data-price="4330000"
  data-name="TBW01035V TBW01035V Bát sen cầm tay dòng G — Bát sen massage 3 chế độ Bát sen TBW01035V TBW01035V">
- <img src="https://drive.google.com/thumbnail?id=1MRxXoRe3Jb4kCo6ZXD3Oe4bZt-iOA8SZ&sz=w1600" alt="TBW01035V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1MRxXoRe3Jb4kCo6ZXD3Oe4bZt-iOA8SZ&sz=w600" alt="TBW01035V — Bát sen cầm tay dòng G — Bát sen massage 3 chế độ" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">TBW01035V</div>
  <div class="nm">Bát sen cầm tay dòng G — Bát sen massage 3 chế độ</div>
  <div class="price ">4.330.000 ₫</div></div></a><a class="card" href="../san-pham/TBW01010V.html"
  data-tech="active wave | xoáy sâu mạnh mẽ comfort wave | massage êm dịu warm spa | sen tắm" data-badges="Sale" data-price="4114000"
  data-name="TBW01010V TBW01010V Bát sen massage 3 chế độ Bát sen Bát sen tay TBW01010V cao cấp, chính hãng | TOTO TBW01010V TBW01010V">
- <img src="https://drive.google.com/thumbnail?id=1EtaZ_AS8QC4tfj05Eg2qfuXUFSzAnkv3&sz=w1600" alt="TBW01010V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1EtaZ_AS8QC4tfj05Eg2qfuXUFSzAnkv3&sz=w600" alt="TBW01010V — Bát sen massage 3 chế độ" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBW01010V</div>
  <div class="nm">Bát sen massage 3 chế độ</div>
  <div class="price ">4.114.000 ₫</div></div></a><a class="card" href="../san-pham/TBW02006V.html"
  data-tech="active wave | xoáy sâu mạnh mẽ comfort wave | massage êm dịu warm spa | sen tắm" data-badges="Sale" data-price="4114000"
  data-name="TBW02006V TBW02006V Bát sen massage 3 chế độ Bát sen Bát sen tay TBW02006V cao cấp, chính hãng | TOTO TBW02006V TBW02006V">
- <img src="https://drive.google.com/thumbnail?id=1iIK61dy8BeoJb8eF0Ed3arhC1OXUku7-&sz=w1600" alt="TBW02006V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1iIK61dy8BeoJb8eF0Ed3arhC1OXUku7-&sz=w600" alt="TBW02006V — Bát sen massage 3 chế độ" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBW02006V</div>
  <div class="nm">Bát sen massage 3 chế độ</div>
  <div class="price ">4.114.000 ₫</div></div></a><a class="card" href="../san-pham/TBW01008V.html"
  data-tech="comfort wave | massage êm dịu" data-badges="Sale" data-price="3319000"
  data-name="TBW01008V TBW01008V Bát sen mạ Bát sen Bát sen tay TBW01008V cao cấp, chính hãng | TOTO TBW01008V TBW01008V">
- <img src="https://drive.google.com/thumbnail?id=1KUm7QyNyK3l2tCpgJw-Is-XM5mSMIrDc&sz=w1600" alt="TBW01008V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1KUm7QyNyK3l2tCpgJw-Is-XM5mSMIrDc&sz=w600" alt="TBW01008V — Bát sen mạ" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBW01008V</div>
  <div class="nm">Bát sen mạ</div>
  <div class="price ">3.319.000 ₫</div></div></a></div>
@@ -153,6 +173,8 @@ document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phucuongttc-demo.vercel.app/sitemap.xml

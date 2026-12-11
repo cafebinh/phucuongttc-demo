@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Gói 85 triệu — G5A để bàn | TOTO Phú Cường</title>
+<meta name="description" content="Gói 85 triệu — G5A để bàn: tổng gói 85.526.000 ₫ theo giá niêm yết TOTO tại Phú Cường, Hưng Yên — thay mã, chỉnh số lượng, in báo giá. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/goi/goi-85.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/goi/goi-85.html">
+<meta property="og:title" content="Gói 85 triệu — G5A để bàn | TOTO Phú Cường"><meta property="og:description" content="Gói 85 triệu — G5A để bàn: tổng gói 85.526.000 ₫ theo giá niêm yết TOTO tại Phú Cường, Hưng Yên — thay mã, chỉnh số lượng, in báo giá. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,30 +23,47 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../goi-ngan-sach.html">Gói ngân sách</a> &gt; Gói 85 triệu — G5A để bàn</nav><div class="wrap"><div id="pkgmain-wrap"><div class="layout"><div><div class="galwrap"><div class="gmain">
-<img class="main" id="pkgmain" src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1">
+<img class="main" id="pkgmain" src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1200" alt="TCF76311GAA#NW1">
 <button class="galnav prev" onclick="pkgStep(-1)" aria-label="Ảnh trước">‹</button>
 <button class="galnav next" onclick="pkgStep(1)" aria-label="Ảnh sau">›</button>
 <div class="gcap" id="pkgcap">Ảnh: TCF76311GAA#NW1 — bấm ảnh nhỏ bên cạnh hoặc gạt qua lại để xem các ảnh của gói này.</div>
-</div><div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,0)" class="on"><img src="https://drive.google.com/thumbnail?id=16ooae4c7Ibywu9mkWsDM9wFrCipwfpW3&sz=w1600" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,1)" class=""><img src="https://drive.google.com/thumbnail?id=16uGvT1UMEOQPeIOmR4xxFiozhahcWvDf&sz=w1600" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,2)" class=""><img src="https://drive.google.com/thumbnail?id=1QpKp30trol_XUL2QWwd4tlX-7mX7DwiO&sz=w1600" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,3)" class=""><img src="https://drive.google.com/thumbnail?id=1eg3qbsxSySts9aggra2997vWP9DezjtV&sz=w1600" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,4)" class=""><img src="https://drive.google.com/thumbnail?id=1Lna3-MP8els1f0vYC-mZcsFsQezFYByM&sz=w1600" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,5)" class=""><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" data-cap="LT328CTR#XW" data-slot="1" onclick="pkgShow(this,6)" class=""><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" data-cap="TVLM102NSR" data-slot="2" onclick="pkgShow(this,7)" class=""><img src="https://drive.google.com/thumbnail?id=1fWERjMka5LQKjO1fOLZKj1E2NGxg6c-e&sz=w1600" data-cap="TBW12400V" data-slot="3" onclick="pkgShow(this,8)" class=""></div></div></div><div class="pkginfo"><h1 style="margin-top:0">Gói 85 triệu — G5A để bàn</h1>
+</div><div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w200" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,0)" class="on"><img src="https://drive.google.com/thumbnail?id=16ooae4c7Ibywu9mkWsDM9wFrCipwfpW3&sz=w200" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,1)" class=""><img src="https://drive.google.com/thumbnail?id=16uGvT1UMEOQPeIOmR4xxFiozhahcWvDf&sz=w200" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,2)" class=""><img src="https://drive.google.com/thumbnail?id=1QpKp30trol_XUL2QWwd4tlX-7mX7DwiO&sz=w200" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,3)" class=""><img src="https://drive.google.com/thumbnail?id=1eg3qbsxSySts9aggra2997vWP9DezjtV&sz=w200" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,4)" class=""><img src="https://drive.google.com/thumbnail?id=1Lna3-MP8els1f0vYC-mZcsFsQezFYByM&sz=w200" data-cap="TCF76311GAA#NW1" data-slot="0" onclick="pkgShow(this,5)" class=""><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w200" data-cap="LT328CTR#XW" data-slot="1" onclick="pkgShow(this,6)" class=""><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w200" data-cap="TVLM102NSR" data-slot="2" onclick="pkgShow(this,7)" class=""><img src="https://drive.google.com/thumbnail?id=1fWERjMka5LQKjO1fOLZKj1E2NGxg6c-e&sz=w200" data-cap="TBW12400V" data-slot="3" onclick="pkgShow(this,8)" class=""></div></div></div><div class="pkginfo"><h1 style="margin-top:0">Gói 85 triệu — G5A để bàn</h1>
 <p class="sub">G5A + sen nhiệt độ dáng vuông + chậu để bàn.</p>
 <div class="total" id="pkgtotal" style="font-size:24px;font-weight:800;color:#b00020;margin:12px 0 4px">Tổng gói: 85.526.000 ₫</div>
 <p class="sub" style="margin:0 0 8px">Combo gồm 4 mã sản phẩm — bấm <b>Thay mã</b> ở từng món để mở đúng danh mục và chọn mã khác, tổng gói tự cập nhật:</p>
@@ -68,7 +88,7 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <p class="src">Giá từng món là giá niêm yết — giá bán thực tế theo tư vấn khi chốt đơn. In mẫu Phú Cường để chốt combo với showroom, hoặc mẫu đại lý để đại lý gửi khách của mình.</p></div></div>
 <h2>Từng sản phẩm trong gói — xem chi tiết</h2>
 <p class="sub">Bấm vào từng món để xem thông số, bản vẽ và tài liệu của món đó.</p>
-<div class="grid"><a class="card" data-slot="0" href="../san-pham/TCF76311GAA-NW1.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w1600" alt="TCF76311GAA#NW1" loading="lazy"><div class="bd"><div class="code">TCF76311GAA#NW1</div><div class="nm">Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp</div><div class="price">66.508.000 ₫</div></div></a><a class="card" data-slot="1" href="../san-pham/LT328CTR-XW.html"><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w1600" alt="LT328CTR#XW" loading="lazy"><div class="bd"><div class="code">LT328CTR#XW</div><div class="nm">Chậu đặt trên bàn</div><div class="price">2.250.000 ₫</div></div></a><a class="card" data-slot="2" href="../san-pham/TVLM102NSR.html"><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w1600" alt="TVLM102NSR" loading="lazy"><div class="bd"><div class="code">TVLM102NSR</div><div class="nm">Vòi chậu gật gù nóng lạnh NEW STANDARD</div><div class="price">2.268.000 ₫</div></div></a><a class="card" data-slot="3" href="../san-pham/TBW12400V.html"><img src="https://drive.google.com/thumbnail?id=1fWERjMka5LQKjO1fOLZKj1E2NGxg6c-e&sz=w1600" alt="TBW12400V" loading="lazy"><div class="bd"><div class="code">TBW12400V</div><div class="nm">Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ</div><div class="price">14.500.000 ₫</div></div></a></div>
+<div class="grid"><a class="card" data-slot="0" href="../san-pham/TCF76311GAA-NW1.html"><img src="https://drive.google.com/thumbnail?id=1Ez4gEUjSsM50I1Jbs5-sFH1PtNfY1Dld&sz=w600" alt="TCF76311GAA#NW1" loading="lazy"><div class="bd"><div class="code">TCF76311GAA#NW1</div><div class="nm">Bàn cầu thông minh dòng G5A (220V) kèm nắp rửa điện tử WASHLET tích hợp</div><div class="price">66.508.000 ₫</div></div></a><a class="card" data-slot="1" href="../san-pham/LT328CTR-XW.html"><img src="https://drive.google.com/thumbnail?id=1egNnwIYbN4_MwKxzn1iDxZCW2ZirKIip&sz=w600" alt="LT328CTR#XW" loading="lazy"><div class="bd"><div class="code">LT328CTR#XW</div><div class="nm">Chậu đặt trên bàn</div><div class="price">2.250.000 ₫</div></div></a><a class="card" data-slot="2" href="../san-pham/TVLM102NSR.html"><img src="https://drive.google.com/thumbnail?id=1aCyZsXiAXBp3GpoZjqOx9kEMEr6pRZdW&sz=w600" alt="TVLM102NSR" loading="lazy"><div class="bd"><div class="code">TVLM102NSR</div><div class="nm">Vòi chậu gật gù nóng lạnh NEW STANDARD</div><div class="price">2.268.000 ₫</div></div></a><a class="card" data-slot="3" href="../san-pham/TBW12400V.html"><img src="https://drive.google.com/thumbnail?id=1fWERjMka5LQKjO1fOLZKj1E2NGxg6c-e&sz=w600" alt="TBW12400V" loading="lazy"><div class="bd"><div class="code">TBW12400V</div><div class="nm">Sen cây nhiệt độ kèm vòi xả bồn dòng L — bát sen dáng vuông 1 chế độ</div><div class="price">14.500.000 ₫</div></div></a></div>
 <p class="src"><a href="../goi-ngan-sach.html">Xem tất cả các gói theo ngân sách</a></p></div>
 <div id="quote"></div>
 
@@ -133,8 +153,8 @@ function pcApplySwaps(){
     box.innerHTML = '<h3 style="margin:16px 0 4px">Sản phẩm chọn thêm ngoài combo</h3>' + rowsHtml +
       '<div style="font-weight:800;margin-top:8px">Tổng chọn thêm: ' + fmtVND(exTotal) + (exLH.length ? ' (+ giá liên hệ: ' + exLH.join(', ') + ')' : '') + '</div>';
   } else box.innerHTML = '';
-  PKG_CUR.forEach(function(sl, i){ var ci = document.querySelector('.grid .card[data-slot="' + i + '"] img'); if(ci && ci.src){ var pi = new Image(); pi.src = ci.src.replace('sz=w1600', 'sz=w400'); } });
-  ex.forEach(function(x){ if(x.imgsrc){ var pi2 = new Image(); pi2.src = x.imgsrc.replace('sz=w1600', 'sz=w400'); } });
+  PKG_CUR.forEach(function(sl, i){ var ci = document.querySelector('.grid .card[data-slot="' + i + '"] img'); if(ci && ci.src){ var pi = new Image(); pi.src = ci.src.replace(/sz=w[0-9]+/, 'sz=w400'); } });
+  ex.forEach(function(x){ if(x.imgsrc){ var pi2 = new Image(); pi2.src = x.imgsrc.replace(/sz=w[0-9]+/, 'sz=w400'); } });
   var grand = document.getElementById('pkggrand');
   if(ex.length){ grand.style.display = ''; grand.textContent = 'Tổng báo giá (combo + chọn thêm): ' + fmtVND(total + exTotal); }
   else grand.style.display = 'none';
@@ -162,7 +182,7 @@ function pcPrintQuote(){
   ex.forEach(function(x){ if(x.gia != null) exTotal += x.gia * (x.qty || 1); });
   var lienHeQ = PKG_CUR.concat(ex).filter(function(sl){ return sl.gia == null; }).map(function(sl){ return sl.ma; });
   function cardImg(i){ var c = document.querySelector('.grid .card[data-slot="' + i + '"] img'); return c ? c.src : ''; }
-  var imgCell = function(src){ return src ? '<img src="' + src.replace('sz=w1600', 'sz=w400') + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
+  var imgCell = function(src){ return src ? '<img src="' + src.replace(/sz=w[0-9]+/, 'sz=w400') + '" style="width:64px;height:64px;object-fit:contain">' : ''; };
   var rows = PKG_CUR.map(function(sl, i){ var qn = pcQtyOf(i); var lt = sl.gia == null ? 'Giá liên hệ' : fmtVND(sl.gia * qn); return '<tr><td>' + (i + 1) + '</td><td>' + imgCell(cardImg(i)) + '</td><td>' + sl.ma + '</td><td>' + (sl.ten || '') + (sw[i] ? '<br><i>(đã thay mã theo lựa chọn)</i>' : '') + '</td><td class="n">' + qn + '</td><td class="n">' + fmtVND(sl.gia) + '</td><td class="n">' + lt + '</td></tr>'; }).join('');
   var now = new Date(); var ds = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear();
   var qcode = (tpl === 'dl' ? 'BGDL-' : 'BG-') + ('0' + now.getDate()).slice(-2) + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + PKG_CODE;
@@ -272,6 +292,8 @@ pcApplySwaps();
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

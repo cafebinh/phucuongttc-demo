@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiểu nam | TOTO Phú Cường</title>
+<meta name="description" content="Tiểu nam TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 18 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/tieu-nam.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/tieu-nam.html">
+<meta property="og:title" content="Tiểu nam | TOTO Phú Cường"><meta property="og:description" content="Tiểu nam TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 18 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Tiểu nam</nav><div class="wrap"><h1>Tiểu nam</h1><p class="sub">18 sản phẩm</p><div class="filters"><h3>Công nghệ</h3><label><input type="checkbox" class="f-tech" value="men chống bám bẩn cefiontect"> MEN CHỐNG BÁM BẨN CEFIONTECT</label><label><input type="checkbox" class="f-tech" value="tiết kiệm nước"> TIẾT KIỆM NƯỚC</label><label><input type="checkbox" class="f-tech" value="tự động xả"> TỰ ĐỘNG XẢ</label>
@@ -47,111 +67,111 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/A100.html"
  data-tech="" data-badges="" data-price="3574000"
  data-name="A100 A100 Tiểu nam Vách ngăn tiểu nam bằng sứ A100 cao cấp, chính hãng | TOTO A100 A100 A100">
- <img src="https://drive.google.com/thumbnail?id=1cB1Kxeh-ZJ07hGhY0kptapmOknsWcsWW&sz=w1600" alt="A100" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1cB1Kxeh-ZJ07hGhY0kptapmOknsWcsWW&sz=w600" alt="A100" loading="lazy">
  <div class="bd"><div class="code">A100</div>
- <div class="nm">A100</div>
+ <div class="nm"></div>
  <div class="price ">3.574.000 ₫</div></div></a><a class="card" href="../san-pham/AW115J.html"
  data-tech="" data-badges="" data-price="3574000"
  data-name="AW115J AW115J Tiểu nam Vách ngăn tiểu nam bằng sứ AW115J cao cấp, chính hãng | TOTO AW115J AW115J AW115J">
- <img src="https://drive.google.com/thumbnail?id=1IYQDnXzG7v6hzNb2Rs2qWDKy3IOAQ6AM&sz=w1600" alt="AW115J" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1IYQDnXzG7v6hzNb2Rs2qWDKy3IOAQ6AM&sz=w600" alt="AW115J" loading="lazy">
  <div class="bd"><div class="code">AW115J</div>
- <div class="nm">AW115J</div>
+ <div class="nm"></div>
  <div class="price ">3.574.000 ₫</div></div></a><a class="card" href="../san-pham/DU601SRR.html"
  data-tech="" data-badges="" data-price="1973000"
  data-name="DU601SRR DU601SRR Van nhấn tiểu nam Tiểu nam Van nhấn tiểu nam DU601SRR cao cấp, chính hãng | TOTO DU601SRR DU601SRR">
- <img src="https://drive.google.com/thumbnail?id=1M7OALAY-oEAkZdK3CXWboqa76spZafQS&sz=w1600" alt="DU601SRR" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1M7OALAY-oEAkZdK3CXWboqa76spZafQS&sz=w600" alt="DU601SRR — Van nhấn tiểu nam" loading="lazy">
  <div class="bd"><div class="code">DU601SRR</div>
  <div class="nm">Van nhấn tiểu nam</div>
  <div class="price ">1.973.000 ₫</div></div></a><a class="card" href="../san-pham/DUE110PSK.html"
  data-tech="tự động xả" data-badges="" data-price="6745000"
  data-name="DUE110PSK DUE110PSK Van xả tự động tiểu nam (dùng pin) Tiểu nam Van cảm ứng tiểu nam (Dùng cho tiểu nam với đường cấp nước phía trên) DUE110PSK cao cấp, chính hãng | TOTO DUE110PSK DUE110PSK">
- <img src="https://drive.google.com/thumbnail?id=1iHIGUP1lwnthYn1ZzZmebyCFfnMGRuIr&sz=w1600" alt="DUE110PSK" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1iHIGUP1lwnthYn1ZzZmebyCFfnMGRuIr&sz=w600" alt="DUE110PSK — Van xả tự động tiểu nam (dùng pin)" loading="lazy">
  <div class="bd"><div class="code">DUE110PSK</div>
  <div class="nm">Van xả tự động tiểu nam (dùng pin)</div>
  <div class="price ">6.745.000 ₫</div></div></a><a class="card" href="../san-pham/T114CU22R-MLA.html"
  data-tech="" data-badges="" data-price="22031000"
  data-name="T114CU22R#MLA T114CU22R#MLA/T110D3R(x4) Tiểu nam Thanh tay vịn dành cho tiểu nam T114CU22R#MLA/T110D3R(x4) cao cấp, chính hãng | TOTO T114CU22R#MLA T110D3R X4 T114CU22R#MLA T110D3R X4 T110D3R T114CU22R#MLA X4">
- <img src="https://drive.google.com/thumbnail?id=1LUKFlo97vqmk82xVya4uXScGmM2y5PEj&sz=w1600" alt="T114CU22R#MLA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1LUKFlo97vqmk82xVya4uXScGmM2y5PEj&sz=w600" alt="T114CU22R#MLA — T110D3R(x4)" loading="lazy">
  <div class="bd"><div class="code">T114CU22R#MLA</div>
- <div class="nm">T114CU22R#MLA/T110D3R(x4)</div>
+ <div class="nm">T110D3R(x4)</div>
  <div class="price ">22.031.000 ₫</div></div></a><a class="card" href="../san-pham/T60S.html"
  data-tech="" data-badges="" data-price="1973000"
  data-name="T60S T60S Tiểu nam Van nhấn tiểu nam T60S cao cấp, chính hãng | TOTO T60S T60S T60S">
- <img src="https://drive.google.com/thumbnail?id=15GGlx6Bg20GN8-2b3nTY3J85UxtAuk_Y&sz=w1600" alt="T60S" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=15GGlx6Bg20GN8-2b3nTY3J85UxtAuk_Y&sz=w600" alt="T60S" loading="lazy">
  <div class="bd"><div class="code">T60S</div>
- <div class="nm">T60S</div>
+ <div class="nm"></div>
  <div class="price ">1.973.000 ₫</div></div></a><a class="card" href="../san-pham/UT445H-W.html"
  data-tech="tiết kiệm nước" data-badges="" data-price="4497000"
  data-name="UT445H#W UT445H Tiểu nam Bồn tiểu nam đứng UT445H (treo tường) UT445H cao cấp, chính hãng | TOTO UT445H#W UT445H">
- <img src="https://drive.google.com/thumbnail?id=1QhtN1kCLFOwe3eqIsaAQ58N717XzE4xC&sz=w1600" alt="UT445H#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QhtN1kCLFOwe3eqIsaAQ58N717XzE4xC&sz=w600" alt="UT445H#W" loading="lazy">
  <div class="bd"><div class="code">UT445H#W</div>
- <div class="nm">UT445H</div>
+ <div class="nm"></div>
  <div class="price ">4.497.000 ₫</div></div></a><a class="card" href="../san-pham/UT447HR-W.html"
  data-tech="" data-badges="" data-price="5979000"
  data-name="UT447HR#W UT447HR Tiểu nam Tiểu nam treo tường (đường cấp nước phía sau) UT447HR cao cấp, chính hãng | TOTO UT447HR#W UT447HR">
- <img src="https://drive.google.com/thumbnail?id=1bSy1gThsb9alwS8GwKEI0jnH_YR2rEbo&sz=w1600" alt="UT447HR#W" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1bSy1gThsb9alwS8GwKEI0jnH_YR2rEbo&sz=w600" alt="UT447HR#W" loading="lazy">
  <div class="bd"><div class="code">UT447HR#W</div>
- <div class="nm">UT447HR</div>
+ <div class="nm"></div>
  <div class="price ">5.979.000 ₫</div></div></a><a class="card" href="../san-pham/UT500T-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="10869000"
  data-name="UT500T#XW UT500T Tiểu nam Tiểu nam treo tường UT500T cao cấp, chính hãng | TOTO UT500T#XW UT500T">
- <img src="https://drive.google.com/thumbnail?id=1OLmBoaRFxkalitmIKwRQkQWanazKDeVI&sz=w1600" alt="UT500T#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1OLmBoaRFxkalitmIKwRQkQWanazKDeVI&sz=w600" alt="UT500T#XW" loading="lazy">
  <div class="bd"><div class="code">UT500T#XW</div>
- <div class="nm">UT500T</div>
+ <div class="nm"></div>
  <div class="price ">10.869.000 ₫</div></div></a><a class="card" href="../san-pham/UT508T-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="7059000"
  data-name="UT508T#XW UT508T Tiểu nam Bồn tiểu nam đặt sàn UT508T UT508T cao cấp, chính hãng | TOTO UT508T#XW UT508T">
- <img src="https://drive.google.com/thumbnail?id=1c6XRjLHl_51HGHGw4i6r4AW1E68RTS8z&sz=w1600" alt="UT508T#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1c6XRjLHl_51HGHGw4i6r4AW1E68RTS8z&sz=w600" alt="UT508T#XW" loading="lazy">
  <div class="bd"><div class="code">UT508T#XW</div>
- <div class="nm">UT508T</div>
+ <div class="nm"></div>
  <div class="price ">7.059.000 ₫</div></div></a><a class="card" href="../san-pham/UT557T-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="6019000"
  data-name="UT557T#XW UT557T Tiểu nam Bồn tiểu nam treo tường UT557T UT557T cao cấp, chính hãng | TOTO UT557T#XW UT557T">
- <img src="https://drive.google.com/thumbnail?id=1qcPppEzQ9BjTrAku5ilsIcVmtExG-fM1&sz=w1600" alt="UT557T#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1qcPppEzQ9BjTrAku5ilsIcVmtExG-fM1&sz=w600" alt="UT557T#XW" loading="lazy">
  <div class="bd"><div class="code">UT557T#XW</div>
- <div class="nm">UT557T</div>
+ <div class="nm"></div>
  <div class="price ">6.019.000 ₫</div></div></a><a class="card" href="../san-pham/UT560T-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="6019000"
  data-name="UT560T#XW UT560T Tiểu nam Bồn tiểu nam treo tường UT560T UT560T cao cấp, chính hãng | TOTO UT560T#XW UT560T">
- <img src="https://drive.google.com/thumbnail?id=1S8b8mQbt6L1H0qTyatrXIKmkkMCSuDgj&sz=w1600" alt="UT560T#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1S8b8mQbt6L1H0qTyatrXIKmkkMCSuDgj&sz=w600" alt="UT560T#XW" loading="lazy">
  <div class="bd"><div class="code">UT560T#XW</div>
- <div class="nm">UT560T</div>
+ <div class="nm"></div>
  <div class="price ">6.019.000 ₫</div></div></a><a class="card" href="../san-pham/UT570T-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="7059000"
  data-name="UT570T#XW UT570T Tiểu nam Bồn tiểu nam treo tường UT570T UT570T cao cấp, chính hãng | TOTO UT570T#XW UT570T">
- <img src="https://drive.google.com/thumbnail?id=10y1dw0kED0PDQl7tY50-pOgARvTfEm28&sz=w1600" alt="UT570T#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=10y1dw0kED0PDQl7tY50-pOgARvTfEm28&sz=w600" alt="UT570T#XW" loading="lazy">
  <div class="bd"><div class="code">UT570T#XW</div>
- <div class="nm">UT570T</div>
+ <div class="nm"></div>
  <div class="price ">7.059.000 ₫</div></div></a><a class="card" href="../san-pham/UT901H-XW.html"
  data-tech="men chống bám bẩn cefiontect tiết kiệm nước" data-badges="" data-price="12135000"
  data-name="UT901H#XW UT901H Tiểu nam UT901H#XW UT901H">
- <img src="https://drive.google.com/thumbnail?id=16DBVXucJNJqL5c27dAVBikEg7I0wlSt2&sz=w1600" alt="UT901H#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=16DBVXucJNJqL5c27dAVBikEg7I0wlSt2&sz=w600" alt="UT901H#XW" loading="lazy">
  <div class="bd"><div class="code">UT901H#XW</div>
- <div class="nm">UT901H</div>
+ <div class="nm"></div>
  <div class="price ">12.135.000 ₫</div></div></a><a class="card" href="../san-pham/UT904HN-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="6853000"
  data-name="UT904HN#XW UT904HN Tiểu nam Tiểu nam treo tường (Đường cấp nước phía sau) UT904HN cao cấp, chính hãng | TOTO UT904HN#XW UT904HN">
- <img src="https://drive.google.com/thumbnail?id=1QtUMgnapaKH7WZBAUgSY_Y9zxei83jWd&sz=w1600" alt="UT904HN#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1QtUMgnapaKH7WZBAUgSY_Y9zxei83jWd&sz=w600" alt="UT904HN#XW" loading="lazy">
  <div class="bd"><div class="code">UT904HN#XW</div>
- <div class="nm">UT904HN</div>
+ <div class="nm"></div>
  <div class="price ">6.853.000 ₫</div></div></a><a class="card" href="../san-pham/UT904HR-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="5793000"
  data-name="UT904HR#XW UT904HR Tiểu nam Tiểu nam treo tường (Đường cấp nước phía sau) UT904HR cao cấp, chính hãng | TOTO UT904HR#XW UT904HR">
- <img src="https://drive.google.com/thumbnail?id=131RCXTGSsP25YmuHzNm29zgfLmdBbXpR&sz=w1600" alt="UT904HR#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=131RCXTGSsP25YmuHzNm29zgfLmdBbXpR&sz=w600" alt="UT904HR#XW" loading="lazy">
  <div class="bd"><div class="code">UT904HR#XW</div>
- <div class="nm">UT904HR</div>
+ <div class="nm"></div>
  <div class="price ">5.793.000 ₫</div></div></a><a class="card" href="../san-pham/UT904N-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="5164000"
  data-name="UT904N#XW UT904N Tiểu nam Tiểu nam treo tường (Đường cấp nước phía trên) UT904N cao cấp, chính hãng | TOTO UT904N#XW UT904N">
- <img src="https://drive.google.com/thumbnail?id=1lDTjG0plA4kK35dkwF4Ft82ZujjLhh4a&sz=w1600" alt="UT904N#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1lDTjG0plA4kK35dkwF4Ft82ZujjLhh4a&sz=w600" alt="UT904N#XW" loading="lazy">
  <div class="bd"><div class="code">UT904N#XW</div>
- <div class="nm">UT904N</div>
+ <div class="nm"></div>
  <div class="price ">5.164.000 ₫</div></div></a><a class="card" href="../san-pham/UT904R-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="" data-price="4801000"
  data-name="UT904R#XW UT904R Tiểu nam Tiểu nam treo tường (Đường cấp nước phía trên) UT904R cao cấp, chính hãng | TOTO UT904R#XW UT904R">
- <img src="https://drive.google.com/thumbnail?id=1GkFg3I-b7Fq07KR2Wv-R7WkPou8m2WJz&sz=w1600" alt="UT904R#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1GkFg3I-b7Fq07KR2Wv-R7WkPou8m2WJz&sz=w600" alt="UT904R#XW" loading="lazy">
  <div class="bd"><div class="code">UT904R#XW</div>
- <div class="nm">UT904R</div>
+ <div class="nm"></div>
  <div class="price ">4.801.000 ₫</div></div></a></div><script>
 function applyF(){
   var techs=[...document.querySelectorAll('.f-tech:checked')].map(e=>e.value);
@@ -226,6 +246,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

@@ -1,5 +1,8 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Vòi bếp | TOTO Phú Cường</title>
+<meta name="description" content="Vòi bếp TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 5 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/danh-muc/voi-bep.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/danh-muc/voi-bep.html">
+<meta property="og:title" content="Vòi bếp | TOTO Phú Cường"><meta property="og:description" content="Vòi bếp TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên — 5 sản phẩm, giá niêm yết theo giá đề xuất của TOTO Việt Nam. Hotline 0912 056 534."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css"></head><body>
 
 <header class="main"><div class="hwrap">
@@ -20,22 +23,39 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
 <nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; Vòi bếp</nav><div class="wrap"><h1>Vòi bếp</h1><p class="sub">5 sản phẩm</p><div class="filters"><h3>Công nghệ</h3>—
@@ -47,31 +67,31 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
 <div class="grid"><a class="card" href="../san-pham/DK307ARR.html"
  data-tech="" data-badges="" data-price="4143000"
  data-name="DK307ARR DK307ARR Vòi bếp nóng lạnh 8% Vòi bếp Vòi bếp nóng lạnh DK307ARR cao cấp, chính hãng | TOTO DK307ARR DK307ARR">
- <img src="https://drive.google.com/thumbnail?id=1xMU3w8EYkKEnmNTlVlXU4fndWpHq2Ecb&sz=w1600" alt="DK307ARR" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1xMU3w8EYkKEnmNTlVlXU4fndWpHq2Ecb&sz=w600" alt="DK307ARR — Vòi bếp nóng lạnh 8%" loading="lazy">
  <div class="bd"><div class="code">DK307ARR</div>
  <div class="nm">Vòi bếp nóng lạnh 8%</div>
  <div class="price ">4.143.000 ₫</div></div></a><a class="card" href="../san-pham/TTKC301FV.html"
  data-tech="" data-badges="" data-price="3593000"
  data-name="TTKC301FV TTKC301FV Vòi bếp nóng lạnh CRES Lắp ráp tại 8% Vòi bếp TTKC301FV TTKC301FV">
- <img src="https://drive.google.com/thumbnail?id=1RoB5gHMDWR-ej0OrX4cKZbSAPb6n-SWo&sz=w1600" alt="TTKC301FV" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1RoB5gHMDWR-ej0OrX4cKZbSAPb6n-SWo&sz=w600" alt="TTKC301FV — Vòi bếp nóng lạnh CRES Lắp ráp tại 8%" loading="lazy">
  <div class="bd"><div class="code">TTKC301FV</div>
  <div class="nm">Vòi bếp nóng lạnh CRES Lắp ráp tại 8%</div>
  <div class="price ">3.593.000 ₫</div></div></a><a class="card" href="../san-pham/TX603KM.html"
  data-tech="" data-badges="" data-price="2219000"
  data-name="TX603KM TX603KM Vòi bếp nước lạnh In-đô-nê-xi-a 8% Vòi bếp Vòi bếp nước lạnh TX603KM cao cấp, chính hãng | TOTO TX603KM TX603KM">
- <img src="https://drive.google.com/thumbnail?id=1pwyGS6Pj56gSPQRXe3WNIhDqV_bJFk8R&sz=w1600" alt="TX603KM" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1pwyGS6Pj56gSPQRXe3WNIhDqV_bJFk8R&sz=w600" alt="TX603KM — Vòi bếp nước lạnh In-đô-nê-xi-a 8%" loading="lazy">
  <div class="bd"><div class="code">TX603KM</div>
  <div class="nm">Vòi bếp nước lạnh In-đô-nê-xi-a 8%</div>
  <div class="price ">2.219.000 ₫</div></div></a><a class="card" href="../san-pham/TX605KESBR.html"
  data-tech="" data-badges="" data-price="5204000"
  data-name="TX605KESBR TX605KESBR Vòi bếp nóng lạnh Vòi bếp Vòi bếp nóng lạnh TX605KESBR cao cấp, chính hãng | TOTO TX605KESBR TX605KESBR">
- <img src="https://drive.google.com/thumbnail?id=1pOQkvJM01ZrOp1kLT22n-wqCJbH_38iT&sz=w1600" alt="TX605KESBR" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1pOQkvJM01ZrOp1kLT22n-wqCJbH_38iT&sz=w600" alt="TX605KESBR — Vòi bếp nóng lạnh" loading="lazy">
  <div class="bd"><div class="code">TX605KESBR</div>
  <div class="nm">Vòi bếp nóng lạnh</div>
  <div class="price ">5.204.000 ₫</div></div></a><a class="card" href="../san-pham/TX606KES.html"
  data-tech="" data-badges="" data-price="4939000"
  data-name="TX606KES TX606KES Vòi bếp nước lạnh In-đô-nê-xi-a 8% Vòi bếp Vòi bếp nước lạnh TX606KES cao cấp, chính hãng | TOTO TX606KES TX606KES">
- <img src="https://drive.google.com/thumbnail?id=1k322qhg9yIMyT86bxvEpxr5BHMqMrqxZ&sz=w1600" alt="TX606KES" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1k322qhg9yIMyT86bxvEpxr5BHMqMrqxZ&sz=w600" alt="TX606KES — Vòi bếp nước lạnh In-đô-nê-xi-a 8%" loading="lazy">
  <div class="bd"><div class="code">TX606KES</div>
  <div class="nm">Vòi bếp nước lạnh In-đô-nê-xi-a 8%</div>
  <div class="price ">4.939.000 ₫</div></div></a></div><script>
@@ -148,6 +168,8 @@ document.getElementById('fprice').addEventListener('input',applyF);
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

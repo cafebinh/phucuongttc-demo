@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>YT902S6V | TOTO Phú Cường</title>
-<link rel="stylesheet" href="../assets/site.css"></head><body>
+<meta name="description" content="YT902S6V. Giá bán lẻ đề xuất 2.111.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/san-pham/YT902S6V.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/san-pham/YT902S6V.html">
+<meta property="og:title" content="YT902S6V | TOTO Phú Cường"><meta property="og:description" content="YT902S6V. Giá bán lẻ đề xuất 2.111.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><meta property="og:type" content="product"><meta property="og:locale" content="vi_VN"><meta property="og:image" content="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w1200">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "YT902S6V", "sku": "YT902S6V", "brand": {"@type": "Brand", "name": "TOTO"}, "description": "YT902S6V. Giá bán lẻ đề xuất 2.111.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534.", "image": "https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w1200", "offers": {"@type": "Offer", "url": "https://phucuongttc-demo.vercel.app/san-pham/YT902S6V.html", "priceCurrency": "VND", "price": 2111000}}</script></head><body>
 
 <header class="main"><div class="hwrap">
 <a class="brand" href="../index.html">SIÊU THỊ NỘI THẤT <span>PHÚ CƯỜNG</span></a>
@@ -20,27 +23,44 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
-<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/phu-kien-theo-bo.html">Phụ kiện theo bộ</a> &gt; YT902S6V</nav><div class="wrap"><script>window.PROD={ma:"YT902S6V",ten:"YT902S6V",gia:2111000,dir:"YT902S6V",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
- <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w1600">
- <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1jlGGDbv8k2zZabEc79Bb2o194a3asW4z&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1eDjArkU9sw5kpQGGI9shnqlApVwFR3We&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1-RYeR-4YID_LT09MWVUh9YLSxc_VVgYe&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1Fm_WNAl4bOJe92pjR8LxdKX57NbPAKQT&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1R7_xcMH7UXgZiG47vkdH6GdZXlNl7KkO&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=11NhXoIf6xPAgI28s5ZENeQX8haagcjYO&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1pqK6KNqLPl2VNtGBK4YcmraiujjN-DU1&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1kSKWlnkOg4D5f8raY97ntkw8ApEqUOkE&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1sMeNrUlYYyL9dfqulMixlH_INojX3MIj&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/phu-kien-theo-bo.html">Phụ kiện theo bộ</a> &gt; YT902S6V</nav><div class="wrap"><script>window.PROD={ma:"YT902S6V",ten:"",gia:2111000,dir:"YT902S6V",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
+ <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w1200" alt="YT902S6V">
+ <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=1B9QFOp4oHeIPLv1nPsvEXso775-Uv7mb&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1jlGGDbv8k2zZabEc79Bb2o194a3asW4z&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1eDjArkU9sw5kpQGGI9shnqlApVwFR3We&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1-RYeR-4YID_LT09MWVUh9YLSxc_VVgYe&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1Fm_WNAl4bOJe92pjR8LxdKX57NbPAKQT&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1R7_xcMH7UXgZiG47vkdH6GdZXlNl7KkO&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=11NhXoIf6xPAgI28s5ZENeQX8haagcjYO&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1pqK6KNqLPl2VNtGBK4YcmraiujjN-DU1&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1kSKWlnkOg4D5f8raY97ntkw8ApEqUOkE&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1sMeNrUlYYyL9dfqulMixlH_INojX3MIj&sz=w200" alt="YT902S6V" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"></div></div>
  <div><div><span class="badge sale">Sale</span></div><h1>YT902S6V</h1>
  <p><b>Mã sản phẩm:</b> YT902S6V</p>
  <p>628 x 44 x 25 mm</p>
@@ -56,39 +76,39 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
  
  <div class="dl"><h3>Tải xuống</h3><a href="https://drive.google.com/file/d/1WZxHwRFOZhpEmW2apEIM_jYqsPy0ILsZ/view" download>⬇ Thông số kỹ thuật (PDF)</a><a href="https://drive.google.com/file/d/1QChWjl9m_bTw6KcBzYXzctso8CHzHJtp/view" download>⬇ Hướng dẫn lắp đặt (PDF)</a><a href="https://drive.google.com/file/d/1fIMFV11NjpHNWt8Yv3ItKTLAoA0hHSlP/view" download>⬇ Hướng dẫn sử dụng (PDF)</a></div></div>
  <div class="tabpane"><ul><li>Đang cập nhật</li></ul></div>
- <div class="tabpane"><p>YT902S6V. </p>
+ <div class="tabpane"><p></p>
  </div></div>
  <h2>Sản phẩm tương tự</h2><div class="grid"><a class="card" href="../san-pham/LW1315CBVN-XW.html"
  data-tech="men chống bám bẩn cefiontect" data-badges="New Sale" data-price="4500000"
  data-name="LW1315CBVN#XW LW1315CBVN#XW Chậu bán âm bàn Chậu bán âm bàn LW1315CBVN#XW LW1315CBVN LW1315CBVN#XW">
- <img src="https://drive.google.com/thumbnail?id=1tMp46qJSfp0qxrgeuNf04_mYTzT7fz-J&sz=w1600" alt="LW1315CBVN#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1tMp46qJSfp0qxrgeuNf04_mYTzT7fz-J&sz=w600" alt="LW1315CBVN#XW — Chậu bán âm bàn" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">LW1315CBVN#XW</div>
  <div class="nm">Chậu bán âm bàn</div>
  <div class="price ">4.500.000 ₫</div></div></a><a class="card" href="../san-pham/MS857CDW26-XW.html"
  data-tech="xả xoáy tornado tiết kiệm nước men chống bám bẩn cefiontect thiết kế vành kín phun sương premist sưởi ấm bệ ngồi khử mùi" data-badges="New Sale" data-price="17722000"
  data-name="MS857CDW26#XW MS857CDW26#XW Bàn cầu nắp rửa WASHLET Bàn cầu một khối kèm nắp rửa điện tử WASHLET dòng S1 - TCF23661GAA MS857CDW26#XW cao cấp, chính hãng | TOTO MS857CDW26#XW S1 TCF23661GAA MS857CDW26#XW MS857CDW26#XW S1 TCF23661GAA">
- <img src="https://drive.google.com/thumbnail?id=1aXVb75GEQsAG_ZfLgrFrbP4xvGdkK0Zr&sz=w1600" alt="MS857CDW26#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1aXVb75GEQsAG_ZfLgrFrbP4xvGdkK0Zr&sz=w600" alt="MS857CDW26#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS857CDW26#XW</div>
- <div class="nm">MS857CDW26#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.722.000 ₫</div></div></a><a class="card" href="../san-pham/MS889DRE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="17103000"
  data-name="MS889DRE6#XW MS889DRE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER TCW11S MS889DRE6#XW cao cấp, chính hãng | TOTO MS889DRE6#XW TCW11S MS889DRE6#XW MS889DRE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1HWK5ITb2YYhw-eBiN_llCZgH6Mp4fr0H&sz=w1600" alt="MS889DRE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1HWK5ITb2YYhw-eBiN_llCZgH6Mp4fr0H&sz=w600" alt="MS889DRE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS889DRE6#XW</div>
- <div class="nm">MS889DRE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.103.000 ₫</div></div></a><a class="card" href="../san-pham/MS887RE6-XW.html"
  data-tech="men chống bám bẩn cefiontect thiết kế vành kín xả xoáy tornado tiết kiệm nước" data-badges="New Sale" data-price="17103000"
  data-name="MS887RE6#XW MS887RE6#XW Bàn cầu nắp rửa ECO-WASHER Bàn cầu một khối kèm nắp rửa cơ ECOWASHER TCW11S MS887RE6#XW cao cấp, chính hãng | TOTO MS887RE6#XW TCW11S MS887RE6#XW MS887RE6#XW TCW11S">
- <img src="https://drive.google.com/thumbnail?id=1Gx1Nn6ALNL64H0fPt0QFq-zP27zfy4aw&sz=w1600" alt="MS887RE6#XW" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1Gx1Nn6ALNL64H0fPt0QFq-zP27zfy4aw&sz=w600" alt="MS887RE6#XW" loading="lazy">
  <div class="bd"><span class="badge ">New</span><span class="badge sale">Sale</span><div class="code">MS887RE6#XW</div>
- <div class="nm">MS887RE6#XW</div>
+ <div class="nm"></div>
  <div class="price ">17.103.000 ₫</div></div></a></div>
  <p class="src">Nguồn dữ liệu: trang sản phẩm TOTO Việt Nam (https://vn.toto.com/yt902s6v/), thu thập ngày 2026-12-02. Giá niêm yết theo giá đề xuất của TOTO Việt Nam.</p>
  <script>function tab(i){document.querySelectorAll('.tabpane').forEach((p,j)=>p.classList.toggle('on',i==j));
 document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('on',i==j));}</script><script>
 (function(){
   try{
-    var item={c:"YT902S6V",n:"YT902S6V",
+    var item={c:"YT902S6V",n:"",
       p:"2.111.000 ₫",u:"YT902S6V.html",
       i:(document.getElementById('mainimg')||{}).src||''};
     var r=JSON.parse(localStorage.getItem('pc_recent')||'[]').filter(function(x){return x.c!==item.c;});
@@ -153,6 +173,8 @@ document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';

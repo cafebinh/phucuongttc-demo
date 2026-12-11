@@ -1,6 +1,9 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://drive.google.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>TBG04304BA | TOTO Phú Cường</title>
-<link rel="stylesheet" href="../assets/site.css"></head><body>
+<meta name="description" content="TBG04304BA. Giá bán lẻ đề xuất 7.462.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><link rel="canonical" href="https://phucuongttc-demo.vercel.app/san-pham/TBG04304BA.html"><meta property="og:url" content="https://phucuongttc-demo.vercel.app/san-pham/TBG04304BA.html">
+<meta property="og:title" content="TBG04304BA | TOTO Phú Cường"><meta property="og:description" content="TBG04304BA. Giá bán lẻ đề xuất 7.462.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534."><meta property="og:type" content="product"><meta property="og:locale" content="vi_VN"><meta property="og:image" content="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w1200">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "TBG04304BA", "sku": "TBG04304BA", "brand": {"@type": "Brand", "name": "TOTO"}, "description": "TBG04304BA. Giá bán lẻ đề xuất 7.462.000 ₫. TOTO chính hãng tại Siêu thị Nội thất Phú Cường, Hưng Yên. Hotline 0912 056 534.", "image": "https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w1200", "offers": {"@type": "Offer", "url": "https://phucuongttc-demo.vercel.app/san-pham/TBG04304BA.html", "priceCurrency": "VND", "price": 7462000}}</script></head><body>
 
 <header class="main"><div class="hwrap">
 <a class="brand" href="../index.html">SIÊU THỊ NỘI THẤT <span>PHÚ CƯỜNG</span></a>
@@ -20,28 +23,45 @@
 <a class="nl" href="../danh-muc/nap-cau.html">Nắp cầu</a>
 <a class="nl" href="../tao-bao-gia.html">Tạo báo giá</a>
 </div></nav>
-<script src="../assets/search-index.js"></script>
 <script>
 var PC_PREFIX="../";
+var PC_INDEX=null, pcIndexCbs=null;
+function pcLoadIndex(cb){
+  if(window.PC_INDEX){ if(cb)cb(); return; }
+  if(pcIndexCbs){ if(cb)pcIndexCbs.push(cb); return; }
+  pcIndexCbs=cb?[cb]:[];
+  var sc=document.createElement('script');
+  sc.src=PC_PREFIX+'assets/search-index.js';
+  sc.onload=function(){ var cbs=pcIndexCbs; pcIndexCbs=null; cbs.forEach(function(f){f();}); };
+  sc.onerror=function(){ pcIndexCbs=null; };
+  document.head.appendChild(sc);
+}
 function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
 (function(){
   var inp=document.getElementById('q'), box=document.getElementById('suggest');
   if(!inp||!box) return;
-  inp.addEventListener('input',function(){
+  function render(){
     var q=pcNorm(inp.value).trim();
-    if(q.length<2){box.style.display='none';return;}
+    if(q.length<2||!window.PC_INDEX){box.style.display='none';return;}
     var qn=q.replace(/[^a-z0-9]/g,'');var hit=PC_INDEX.filter(function(x){return pcNorm(x.c+' '+x.n+' '+(x.k||'')).includes(q);}).sort(function(a,b){function rank(x){var code=pcNorm(x.c).replace(/[^a-z0-9]/g,'');if(code===qn||code===qn+'w'||code===qn+'xw')return 0;if(code.indexOf(qn)===0)return 1;return 2;}return rank(a)-rank(b);}).slice(0,8);
     if(!hit.length){box.style.display='none';return;}
     box.innerHTML=hit.map(function(x){return '<a href="'+PC_PREFIX+x.u+'"><span><span class="c">'+x.c+'</span><br><span class="n">'+x.n+'</span></span><span class="p">'+x.p+'</span></a>';}).join('');
     box.style.display='block';
+  }
+  inp.addEventListener('focus',function(){ pcLoadIndex(null); });
+  inp.addEventListener('input',function(){
+    if(pcNorm(inp.value).trim().length<2){box.style.display='none';return;}
+    if(window.PC_INDEX) render(); else pcLoadIndex(render);
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==inp)box.style.display='none';});
+  function napNen(){ if(window.requestIdleCallback) requestIdleCallback(function(){pcLoadIndex(null);},{timeout:3000}); else setTimeout(function(){pcLoadIndex(null);},2000); }
+  if(document.readyState==='complete') napNen(); else window.addEventListener('load',napNen);
 })();
 </script>
-<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm</a> &gt; TBG04304BA</nav><div class="wrap"><script>window.PROD={ma:"TBG04304BA",ten:"TBG04304BA/TBN01001B",gia:7462000,dir:"TBG04304BA",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
- <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w1600">
- <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1d6UqzyJBUtTv4rxNuJTJxqzi-76tRG_i&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1jcRO1eWkh1XP_OKSflcx2KeIgJsVZvQA&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1PqAkfhTk9IjaToMJwpk9w9awWAUQgxO3&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1XGfhOsQGIVDNT5mk0p2EpQ2vaqH4jocr&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1fLRemZT6tQI-RVA1LzeuQi43BXE2EO0_&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=12UEbH5y366N_F4c90rOsIrTt1nE4D5tv&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1sGHoK-ngAxFIE5g10hPTTCR2U3ulBWBd&sz=w1600" onclick="document.getElementById('mainimg').src=this.src"></div></div>
- <div><div><span class="badge sale">Sale</span></div><h1>TBG04304BA/TBN01001B</h1>
+<nav class="crumb"><a href="../index.html">Trang chủ</a> &gt; <a href="../danh-muc/phu-kien-phong-tam.html">Phụ kiện phòng tắm</a> &gt; TBG04304BA</nav><div class="wrap"><script>window.PROD={ma:"TBG04304BA",ten:"",gia:7462000,dir:"TBG04304BA",img:"img/anh-01.jpg"};</script><div class="layout"><div class="gal">
+ <img class="main" id="mainimg" src="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w1200" alt="TBG04304BA">
+ <div class="thumbs"><img src="https://drive.google.com/thumbnail?id=15cWDQGvkYC8PuDV8VTGhGHu7gcjJWBSe&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1d6UqzyJBUtTv4rxNuJTJxqzi-76tRG_i&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1jcRO1eWkh1XP_OKSflcx2KeIgJsVZvQA&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1PqAkfhTk9IjaToMJwpk9w9awWAUQgxO3&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1XGfhOsQGIVDNT5mk0p2EpQ2vaqH4jocr&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1fLRemZT6tQI-RVA1LzeuQi43BXE2EO0_&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=12UEbH5y366N_F4c90rOsIrTt1nE4D5tv&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"><img src="https://drive.google.com/thumbnail?id=1sGHoK-ngAxFIE5g10hPTTCR2U3ulBWBd&sz=w200" alt="TBG04304BA" loading="lazy" onclick="document.getElementById('mainimg').src=this.src"></div></div>
+ <div><div><span class="badge sale">Sale</span></div><h1>TBG04304BA</h1>
  <p><b>Mã sản phẩm:</b> TBG04304BA</p>
  
  <p class="price" style="font-size:23px">Giá bán lẻ đề xuất: 7.462.000 ₫</p>
@@ -56,39 +76,39 @@ function pcNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u030
  
  <div class="dl"><h3>Tải xuống</h3><a href="https://drive.google.com/file/d/17Y7y8V3SDHyTDoJMBolIeWfl3jMWoSNf/view" download>⬇ Thông số kỹ thuật (PDF)</a><a href="https://drive.google.com/file/d/10KUFI-5s6gzdA6SvjhqmXIr7jJtE8h6U/view" download>⬇ Hướng dẫn sử dụng (PDF)</a><a href="https://drive.google.com/file/d/1cHq_tEgA37XVxPMhLnJmmPlADccT-Nes/view" download>⬇ Hướng dẫn lắp đặt (PDF)</a></div></div>
  <div class="tabpane"><ul><li>Công nghệ gạt êm ái</li><li>Thiết kế sang trọng, tinh tế</li><li>Lớp mạ Nickel dày gấp 3 lần, chống ăn mòn cao</li></ul></div>
- <div class="tabpane"><p>TBG04304BA/TBN01001B. Công nghệ gạt êm ái. Thiết kế sang trọng, tinh tế. Lớp mạ Nickel dày gấp 3 lần, chống ăn mòn cao.</p>
+ <div class="tabpane"><p>Công nghệ gạt êm ái. Thiết kế sang trọng, tinh tế. Lớp mạ Nickel dày gấp 3 lần, chống ăn mòn cao.</p>
  </div></div>
  <h2>Sản phẩm tương tự</h2><div class="grid"><a class="card" href="../san-pham/TBV11150A.html"
  data-tech="" data-badges="New" data-price="27450000"
  data-name="TBV11150A TBV11150A/TBN11HC0A Chưa phân loại Bảng điều khiển sen âm 5 đường nước dòng G TBV11150A/TBN11HC0A cao cấp, chính hãng | TOTO TBV11150A TBN11HC0A TBV11150A TBN11HC0A TBN11HC0A TBV11150A">
- <img src="https://drive.google.com/thumbnail?id=1PTTgEUaPVLJYM_rV5Ey-OoAtPeIZerLz&sz=w1600" alt="TBV11150A" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1PTTgEUaPVLJYM_rV5Ey-OoAtPeIZerLz&sz=w600" alt="TBV11150A" loading="lazy">
  <div class="bd"><span class="badge ">New</span><div class="code">TBV11150A</div>
- <div class="nm">TBV11150A/TBN11HC0A</div>
+ <div class="nm"></div>
  <div class="price ">27.450.000 ₫</div></div></a><a class="card" href="../san-pham/TBG11303V.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="Sale" data-price="7265000"
  data-name="TBG11303V TBG11303V/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GF kèm phụ kiện âm tường TBG11303V/TBN01001B cao cấp, chính hãng | TOTO TBG11303V TBN01001B TBG11303V TBN01001B TBG11303V TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=14AAQwWDTNa3QOe60kpr4uybP_KriEpbk&sz=w1600" alt="TBG11303V" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=14AAQwWDTNa3QOe60kpr4uybP_KriEpbk&sz=w600" alt="TBG11303V" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBG11303V</div>
- <div class="nm">TBG11303V/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">7.265.000 ₫</div></div></a><a class="card" href="../san-pham/TBS04304B.html"
  data-tech="" data-badges="Sale" data-price="4025000"
  data-name="TBS04304B TBS04304B Chưa phân loại Van gật gù điều chỉnh nóng lạnh LF kèm nút chuyển hướng TBS04304B cao cấp, chính hãng | TOTO TBS04304B TBS04304B TBS04304B">
- <img src="https://drive.google.com/thumbnail?id=1_h6_LXBfljo36fjgo47rpNooPZrHWcBV&sz=w1600" alt="TBS04304B" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1_h6_LXBfljo36fjgo47rpNooPZrHWcBV&sz=w600" alt="TBS04304B" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBS04304B</div>
- <div class="nm">TBS04304B</div>
+ <div class="nm"></div>
  <div class="price ">4.025.000 ₫</div></div></a><a class="card" href="../san-pham/TBG09303VA.html"
  data-tech="tay gạt siêu êm phụ kiện âm tường" data-badges="Sale" data-price="8512000"
  data-name="TBG09303VA TBG09303VA/TBN01001B Phụ kiện phòng tắm Van gật gù điều chỉnh nóng lạnh GM kèm phụ kiện âm tường TBG09303VA/TBN01001B cao cấp, chính hãng | TOTO TBG09303VA TBN01001B TBG09303VA TBN01001B TBG09303VA TBN01001B">
- <img src="https://drive.google.com/thumbnail?id=1V8-5AhqsZ66n-e5RWsGsjW6ly16x9o7z&sz=w1600" alt="TBG09303VA" loading="lazy">
+ <img src="https://drive.google.com/thumbnail?id=1V8-5AhqsZ66n-e5RWsGsjW6ly16x9o7z&sz=w600" alt="TBG09303VA" loading="lazy">
  <div class="bd"><span class="badge sale">Sale</span><div class="code">TBG09303VA</div>
- <div class="nm">TBG09303VA/TBN01001B</div>
+ <div class="nm"></div>
  <div class="price ">8.512.000 ₫</div></div></a></div>
  <p class="src">Nguồn dữ liệu: trang sản phẩm TOTO Việt Nam (https://vn.toto.com/tbg04304ba-tbn01001b-6053/), thu thập ngày 2026-12-02. Giá niêm yết theo giá đề xuất của TOTO Việt Nam.</p>
  <script>function tab(i){document.querySelectorAll('.tabpane').forEach((p,j)=>p.classList.toggle('on',i==j));
 document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('on',i==j));}</script><script>
 (function(){
   try{
-    var item={c:"TBG04304BA",n:"TBG04304BA/TBN01001B",
+    var item={c:"TBG04304BA",n:"",
       p:"7.462.000 ₫",u:"TBG04304BA.html",
       i:(document.getElementById('mainimg')||{}).src||''};
     var r=JSON.parse(localStorage.getItem('pc_recent')||'[]').filter(function(x){return x.c!==item.c;});
@@ -153,6 +173,8 @@ document.querySelectorAll('.tabbtns button').forEach((b,j)=>b.classList.toggle('
   function fmtQ(v){ return v == null ? 'Giá liên hệ' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫'; }
   function getQ(){ try{ return JSON.parse(localStorage.getItem('pc_quote')||'[]'); }catch(e){ return []; } }
   function setQ(q){ localStorage.setItem('pc_quote', JSON.stringify(q)); }
+  document.addEventListener('error', function(e){ var t = e.target;
+    if(t && t.tagName === 'IMG' && t.closest && t.closest('.extrarow')) t.style.display = 'none'; }, true);
   var parts = location.pathname.split('/').filter(function(x){ return x; });
   var depth = Math.max(0, parts.length - 1);
   var prefix = ''; for(var i=0;i<depth;i++) prefix += '../';
