@@ -170,8 +170,9 @@ function pcPrintQuote(){
   var sub = customized ? ('Điều chỉnh từ ' + PKG_TIEU_DE) : (PKG_TIEU_DE + ' (nguyên bản)');
   var headHtml = tpl === 'dl'
     ? '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px">' + (d.ten ? '<div style="font-size:22px;font-weight:800;color:#0a1e3f">' + d.ten + '</div>' : '') + (d.dc ? '<div>' + d.dc + '</div>' : '') + '<div>Điện thoại: <b>' + d.sdt + '</b></div></div>'
-    : '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">SIÊU THỊ NỘI THẤT PHÚ CƯỜNG</div>' +
-      '<div>Đại lý TOTO chính hãng — Hotline: 0912 056 534</div></div>';
+    : '<div style="border-bottom:3px solid #0a1e3f;padding-bottom:8px"><div style="font-size:22px;font-weight:800;color:#0a1e3f">CÔNG TY TNHH KT &amp; TM PHÚ CƯỜNG</div>' +
+      '<div>Địa chỉ: Số 748 Nguyễn Văn Linh, phường Phố Hiến, tỉnh Hưng Yên.</div>' +
+      '<div>Hotline: 0912056534</div></div>';
   var html = headHtml +
     '<h1 style="text-align:center;margin-top:16px">' + title + '</h1>' +
     '<div>' + sub + ' &nbsp;|&nbsp; Mã báo giá: <b>' + qcode + '</b> &nbsp;|&nbsp; Ngày báo giá: ' + ds + '</div>' +
